@@ -327,7 +327,6 @@ body{font-variant-numeric:tabular-nums}
 .fab{padding:12px 16px;font-size:14px;bottom:calc(84px + env(safe-area-inset-bottom))}
 :focus-visible{outline:2px solid var(--key-tx);outline-offset:2px}
 @media (prefers-color-scheme:dark){.hero{background:#2FCF6A}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* 시안 B · 라임이 */
 .buddy{position:relative;display:flex;align-items:flex-end;justify-content:flex-end;gap:8px;height:80px;margin:2px 20px -16px;z-index:0;pointer-events:none}
@@ -337,7 +336,6 @@ body{font-variant-numeric:tabular-nums}
 .bub:after{content:"";position:absolute;right:-5px;bottom:10px;width:10px;height:10px;background:var(--card);transform:rotate(45deg);border-radius:2px}
 .bsvg{width:92px;height:78px;flex:0 0 92px;margin-right:10px}
 .hero{position:relative;z-index:1}
-@media (prefers-reduced-motion:reduce){.bub{transition:none}}
 
 /* 다듬기 */
 .si{flex:0 0 auto;vertical-align:-4px;margin-right:10px;color:var(--tx2)}
@@ -349,6 +347,61 @@ body{font-variant-numeric:tabular-nums}
 .ce .cic i{font-size:10.5px;font-weight:800;color:var(--tx2)}
 .ce.k-earn .cic i{color:var(--key-tx)}
 .ht{transition:none}
+
+/* 3단계 · 움직임과 손맛 (Emil Design Eng) */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1);color-scheme:light dark}
+/* 탭 전환: 하루 수십 번 보는 움직임이라 짧고 조용하게 */
+.pg.on{animation:fo .16s var(--ease-out)}
+.pg.inR{animation:inR .2s var(--ease-out)}.pg.inL{animation:inL .2s var(--ease-out)}
+@keyframes inR{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes fo{from{opacity:0}to{opacity:1}}
+/* 바텀시트: 아래에서 자기 높이만큼 올라오고, 배경은 같이 어두워짐 */
+.md.on{animation:fo .2s ease}
+.sheet{animation:sheetUp .42s var(--ease-drawer);overscroll-behavior:contain}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+/* 펼치기·접기 */
+.det.on{animation:detIn .2s var(--ease-out)}
+@keyframes detIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+/* 토스트: 같은 방향으로 들어오고 나감 */
+.toast{transition:opacity .3s ease,transform .4s var(--ease-out)}
+/* 누르는 느낌: 눌렀다는 걸 바로 알려주는 0.97 */
+.chip,.cta,.fab,.srow,.rcard,.ic,.seg button,.tk button,.tyc button,.spm button,.grc button,.ck,.gedit,.pedit,.addw,.gnone,.sgx,.eye,.dxs button,.tb button,.qt,.ptc{transition:transform .16s var(--ease-out),background-color .2s ease,color .2s ease,opacity .2s ease}
+.chip:active,.cta:active,.fab:active,.srow:active,.rcard:active,.ic:active,.seg button:active,.tk button:active,.tyc button:active,.spm button:active,.grc button:active,.ck:active,.gedit:active,.pedit:active,.addw:active,.gnone:active,.sgx:active,.eye:active,.dxs button:active,.ptc:active{transform:scale(.97)}
+.fab:active{transform:scale(.96)}
+.tb button:active svg{transform:scale(.9)}.tb button svg{transition:transform .16s var(--ease-out)}
+.row,.ar,.ce{transition:background-color .15s ease}
+.row:active,.ar:active{background:var(--card)}
+.cta:disabled:active,.sgx:disabled:active{transform:none}
+/* 마우스가 있는 기기에서만 hover */
+@media (hover:hover) and (pointer:fine){
+  .chip:hover,.ic:hover,.srow:hover,.gedit:hover,.pedit:hover{filter:brightness(.97)}
+  .cta:hover,.fab:hover,.sgx:hover{filter:brightness(1.04)}
+  .row:hover,.ar:hover{background:var(--card)}
+}
+/* 라임이: 처음 열 때 한 번만 쏙 올라오고, 말풍선은 살짝 뒤에 */
+.bsvg{animation:peek .5s var(--ease-out) .1s both}
+@keyframes peek{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.bub{transition:opacity .3s var(--ease-out) .25s,transform .3s var(--ease-out) .25s}
+/* 숫자 카드가 바뀔 때 눈에 덜 걸리게 */
+.hero .v,.mini b,.acct b,.gtop b{transition:color .2s ease}
+/* 움직임 줄이기: 이동은 빼고 페이드만 남김 */
+@media (prefers-reduced-motion:reduce){
+  .pg.on,.pg.inR,.pg.inL,.det.on,.sheet,.qt.fade span,.qt.fade small,.spl.on,.bsvg{animation:fo .15s ease!important}
+  .toast,.bub{transition:opacity .2s ease!important;transform:translateX(-50%)!important}
+  .bub{transform:none!important}
+  .top small i.lv,#rf.spin svg,.ptr.spin svg,.ld *{animation:none!important}
+  .chip:active,.cta:active,.fab:active,.srow:active,.rcard:active,.ic:active,.seg button:active{transform:none}
+  .sw .swr{transition:none}
+}
+/* 4단계 · 기본기 (Web Interface Guidelines) */
+button,.row,.ar,a{touch-action:manipulation}
+.scroll{overscroll-behavior-y:contain;scroll-padding-top:80px}
+h1,h2,h3,h4{text-wrap:balance}
+.sgs,.note,.rcard small,.gnone small,.foot,.hint{text-wrap:pretty}
+.nm,.an,.av,.rt{min-width:0}
+.nm span,.an span{overflow-wrap:anywhere}
+[role="button"]:focus-visible,.row:focus-visible,.ar:focus-visible{outline:2px solid var(--key-tx);outline-offset:-2px;border-radius:10px}
 </style>
 </head>
 <body>
@@ -360,7 +413,7 @@ body{font-variant-numeric:tabular-nums}
       <button class="ic" id="rf" aria-label="새로고침" onclick="quick()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button></div>
     </div>
     <div class="ptr" id="ptr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></div>
-    <div class="err" id="err"><span><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></span><div><b id="errT">시세를 못 불러왔어요</b><small id="errS">마지막 값을 보여주는 중이에요</small></div><button onclick="reloadAll(true)">다시 시도</button></div>
+    <div class="err" id="err" role="alert"><span><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></span><div><b id="errT">시세를 못 불러왔어요</b><small id="errS">마지막 값을 보여주는 중이에요</small></div><button onclick="reloadAll(true)">다시 시도</button></div>
 
     <!-- HOME -->
     <section class="pg on" id="p_home">
@@ -479,14 +532,14 @@ body{font-variant-numeric:tabular-nums}
   </nav>
 
   <div class="md" id="md" onclick="if(event.target===this)cl()">
-    <div class="sheet">
+    <div class="sheet" role="dialog" aria-modal="true">
       <div class="grab"></div>
       <h3>잔고 업데이트</h3>
       <p class="sub">증권사 앱에 보이는 수량·평단만 그대로 입력하세요</p>
       <label class="fl">종목</label>
       <div class="tk" id="uSel"></div>
       <div id="uNew" style="display:none">
-        <label class="fl">티커</label>
+        <label class="fl" for="uT">티커</label>
         <input class="in" id="uT" placeholder="예: NVDA" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false">
         <div class="ninfo" id="uI"></div>
         <label class="fl">테마 <span class="opt">선택</span></label>
@@ -494,8 +547,8 @@ body{font-variant-numeric:tabular-nums}
         <label class="fl">역할 <span class="opt">선택</span></label>
         <div class="chips wrap" id="uRl"></div>
       </div>
-      <div class="two"><div><label class="fl">보유 수량</label><input class="in" id="uQ" inputmode="decimal"></div><div><label class="fl">평단 (USD)</label><input class="in" id="uA" inputmode="decimal"></div></div>
-      <div id="uSpW" style="display:none"><label class="fl">매도가 (USD · 선택)</label><input class="in" id="uSp" inputmode="decimal" placeholder="비우면 종가로 기록"></div>
+      <div class="two"><div><label class="fl" for="uQ">보유 수량</label><input class="in" id="uQ" name="uQ" autocomplete="off" inputmode="decimal"></div><div><label class="fl" for="uA">평단 (USD)</label><input class="in" id="uA" name="uA" autocomplete="off" inputmode="decimal"></div></div>
+      <div id="uSpW" style="display:none"><label class="fl" for="uSp">매도가 (USD · 선택)</label><input class="in" id="uSp" name="uSp" autocomplete="off" inputmode="decimal" placeholder="비우면 종가로 기록"></div>
       <div class="diff" id="uD">변동 없음</div>
       <button class="cta" id="uGo" onclick="balGo()">업데이트</button>
       <p class="hint">수량을 0으로 하면 전량 매도로 기록돼요 · 여러 종목은 캡처를 Claude에게 보내도 돼요</p>
@@ -503,37 +556,37 @@ body{font-variant-numeric:tabular-nums}
   </div>
 
   <div class="md" id="md3" onclick="if(event.target===this)wClose()">
-    <div class="sheet">
+    <div class="sheet" role="dialog" aria-modal="true">
       <div class="grab"></div>
       <h3 id="wH">관심종목 추가</h3>
-      <label class="fl">티커</label>
+      <label class="fl" for="wT">티커</label>
       <input class="in" id="wT" placeholder="예: NVDA" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false">
       <div class="ninfo" id="wI"></div>
-      <label class="fl">메모 <span class="opt">선택 · 왜 보는지</span></label>
-      <input class="in" id="wM" maxlength="60" placeholder="예: 실적 확인 후 진입 검토">
+      <label class="fl" for="wM">메모 <span class="opt">선택 · 왜 보는지</span></label>
+      <input class="in" id="wM" name="wM" autocomplete="off" maxlength="60" placeholder="예: 실적 확인 후 진입 검토">
       <button class="cta" id="wGo" onclick="wSave()" disabled>추가하기</button>
       <button class="cta ghost" id="wDel" onclick="wDelGo()" style="display:none">관심종목에서 빼기</button>
     </div>
   </div>
 
   <div class="md" id="md9" onclick="if(event.target===this)dxClose()">
-    <div class="sheet"><div class="grab"></div><div id="dxDt"></div></div>
+    <div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="dxDt"></div></div>
   </div>
 
   <div class="md" id="md4" onclick="if(event.target===this)this.classList.remove('on')">
-    <div class="sheet">
+    <div class="sheet" role="dialog" aria-modal="true">
       <div class="grab"></div>
       <h3 id="pH">연금 잔고 수정</h3>
       <p class="sub">증권사 앱에 보이는 수량·평단(원)을 그대로 입력하세요</p>
       <div class="tk" id="pSel"></div>
-      <div class="two" id="pQA"><div><label class="fl" id="pQL">보유 수량</label><input class="in" id="pQ" inputmode="decimal"></div><div id="pAW"><label class="fl">평단 (원)</label><input class="in" id="pA" inputmode="decimal"></div></div>
+      <div class="two" id="pQA"><div><label class="fl" for="pQ" id="pQL">보유 수량</label><input class="in" id="pQ" name="pQ" autocomplete="off" inputmode="decimal"></div><div id="pAW"><label class="fl" for="pA">평단 (원)</label><input class="in" id="pA" name="pA" autocomplete="off" inputmode="decimal"></div></div>
       <button class="cta" id="pGo" onclick="penGo()">저장</button>
       <p class="hint">새 상품 추가는 시트 '연금' 탭에 한 줄 넣거나 Claude에게 말해 주세요</p>
     </div>
   </div>
 
   <div class="md full" id="md5" onclick="if(event.target===this)this.classList.remove('on')">
-    <div class="sheet">
+    <div class="sheet" role="dialog" aria-modal="true">
       <div class="grab"></div>
       <div class="rh"><h3>월간 리포트</h3><button class="ic" onclick="$('md5').classList.remove('on')" aria-label="닫기">✕</button></div>
       <div class="chips" id="rch"></div>
@@ -542,12 +595,12 @@ body{font-variant-numeric:tabular-nums}
   </div>
 
   <div class="md" id="md6" onclick="if(event.target===this)this.classList.remove('on')">
-    <div class="sheet">
+    <div class="sheet" role="dialog" aria-modal="true">
       <div class="grab"></div>
       <h3 id="tH">올해 연금 납입액</h3>
       <p class="sub">홈택스·증권사 앱의 올해 납입 합계를 넣어주세요</p>
-      <label class="fl">연금저축 납입 (원)</label><input class="in" id="tP" inputmode="numeric">
-      <label class="fl">IRP · DC 개인 추가납입 (원)</label><input class="in" id="tI" inputmode="numeric">
+      <label class="fl" for="tP">연금저축 납입 (원)</label><input class="in" id="tP" name="tP" autocomplete="off" inputmode="numeric">
+      <label class="fl" for="tI">IRP · DC 개인 추가납입 (원)</label><input class="in" id="tI" name="tI" autocomplete="off" inputmode="numeric">
       <label class="fl">총급여</label>
       <div class="seg" id="tS"><button data-v="false">5,500만 원 이하 (16.5%)</button><button data-v="true">초과 (13.2%)</button></div>
       <button class="cta" id="tGo" onclick="ptcGo()">저장</button>
@@ -556,12 +609,12 @@ body{font-variant-numeric:tabular-nums}
   </div>
 
   <div class="md" id="md7" onclick="if(event.target===this)this.classList.remove('on')">
-    <div class="sheet">
+    <div class="sheet" role="dialog" aria-modal="true">
       <div class="grab"></div>
       <h3>목표 자산</h3>
       <p class="sub">언제까지 얼마를 모을지 정해보세요</p>
-      <div class="two"><div><label class="fl">목표 금액 (만 원)</label><input class="in" id="gA" inputmode="numeric" placeholder="예: 30000"></div><div><label class="fl">목표 시점</label><input class="in" id="gD" type="month"></div></div>
-      <label class="fl">매달 추가 투자 예정 (만 원 · 선택)</label><input class="in" id="gM" inputmode="numeric" placeholder="예: 100">
+      <div class="two"><div><label class="fl" for="gA">목표 금액 (만 원)</label><input class="in" id="gA" name="gA" autocomplete="off" inputmode="numeric" placeholder="예: 30000"></div><div><label class="fl" for="gD">목표 시점</label><input class="in" id="gD" type="month"></div></div>
+      <label class="fl" for="gM">매달 추가 투자 예정 (만 원 · 선택)</label><input class="in" id="gM" name="gM" autocomplete="off" inputmode="numeric" placeholder="예: 100">
       <label class="fl">계산 범위</label>
       <div class="seg" id="gP"><button data-v="true">연금 포함</button><button data-v="false">미국주식만</button></div>
       <button class="cta" id="gGo" onclick="goalGo()">저장</button>
@@ -570,7 +623,7 @@ body{font-variant-numeric:tabular-nums}
   </div>
 
   <div class="md full" id="md8" onclick="if(event.target===this)this.classList.remove('on')">
-    <div class="sheet">
+    <div class="sheet" role="dialog" aria-modal="true">
       <div class="grab"></div>
       <div class="rh"><h3>내 뱃지</h3><button class="ic" onclick="$('md8').classList.remove('on')" aria-label="닫기">✕</button></div>
       <p class="sub" id="bSub"></p>
@@ -579,7 +632,7 @@ body{font-variant-numeric:tabular-nums}
   </div>
 
   <div class="md" id="md2" onclick="if(event.target===this)this.classList.remove('on')">
-    <div class="sheet">
+    <div class="sheet" role="dialog" aria-modal="true">
       <div class="grab"></div>
       <h3>설정</h3>
       <button class="srow" onclick="$('md2').classList.remove('on');openRpt()"><span><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>월간 리포트</span><em>›</em></button>
@@ -615,7 +668,7 @@ body{font-variant-numeric:tabular-nums}
       <g id="splE"><rect x="150" y="196" width="22" height="46" rx="11" fill="#0B1F12"/><rect x="226" y="176" width="22" height="46" rx="11" fill="#0B1F12"/></g>
     </svg>
   </div>
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 <script>
 var API='https://script.google.com/macros/s/AKfycbyZIqiFgh-C_1v7vuxIvbFLXgLS-DvHw5_Qtne2bKJ6dEF8bI77yuXAD6B5lQjFCXfK-Q/exec';
@@ -1189,7 +1242,7 @@ function dxDet(){var d=DXD,hg=d.h52&&d.p?(d.p/d.h52-1)*100:null,inW=(WL||[]).som
   if(d.rec){var r=d.rec,tt=(r.b+r.h+r.s)||1;h+='<div class="sub2"><span>애널리스트 '+tt+'명</span><span class="ab"><span style="flex:'+(r.b||.01)+';background:var(--key)"></span><span style="flex:'+(r.h||.01)+';background:#C3C8CF"></span><span style="flex:'+(r.s||.01)+';background:#7C8591"></span></span><span class="abl">매수 '+Math.round(r.b/tt*100)+'%</span></div>'}
   if(inW)h+='<button class="cta ghost" style="margin-top:18px" disabled>관심종목에 있어요</button>';
   else h+='<label class="fl" style="margin-top:18px">관심에 담기 · 유형</label><div class="tyc" id="dxTy">'+['core','theme','risk'].map(function(k){return '<button data-k="'+k+'">'+TYL[k]+'</button>'}).join('')+'</div>'+
-    '<label class="fl">관심 이유 한 줄</label><input class="in" id="dxM" maxlength="60" placeholder="예: 전력 장비 수요, 4분기 연속 실적 비트"><button class="cta" id="dxAdd" onclick="dxAdd()">관심종목에 담기</button>';
+    '<label class="fl" for="dxM">관심 이유 한 줄</label><input class="in" id="dxM" name="dxM" autocomplete="off" maxlength="60" placeholder="예: 전력 장비 수요, 4분기 연속 실적 비트"><button class="cta" id="dxAdd" onclick="dxAdd()">관심종목에 담기</button>';
   $('dxDt').innerHTML=h+'</div>';var T=$('dxTy');if(T)T.onclick=function(e){var b=e.target.closest('button');if(!b)return;DXTY=b.dataset.k;[].forEach.call(T.children,function(x){x.classList.toggle('on',x===b)})}}
 function dxAdd(){var d=DXD;if(!d)return;var m=$('dxM').value.trim();if(!DXTY){toast('유형을 골라주세요');return}if(!m){toast('관심 이유를 한 줄 적어주세요');return}var b=$('dxAdd');b.disabled=true;
   post({a:'wadd',tk:d.t,memo:m,ty:DXTY}).then(function(j){b.disabled=false;if(j.ok){toast(j.msg);dxClose();CAL=null;loadWatch()}else toast(j.err||'저장 실패')}).catch(function(e){b.disabled=false;if(e.message!=='auth')toast('저장하지 못했어요')})}
@@ -1210,6 +1263,13 @@ function dxAdd(){var d=DXD;if(!d)return;var m=$('dxM').value.trim();if(!DXTY){to
     if(PRIV)t=t.replace(/<b>[^<]*<\/b>/,'오늘');
     $('bEye').innerHTML=EY[k];var b=$('bub');b.innerHTML=t;requestAnimationFrame(function(){b.classList.add('on')})}
   var _rh=renderHome;renderHome=function(){_rh();buddy()};if(M)buddy()})();
+</script>
+<script>
+/* 4단계 · 탭으로 쓰는 줄(div)도 키보드로 열 수 있게 */
+(function(){function mark(){[].forEach.call(document.querySelectorAll('#sc div[onclick],#sc li[onclick]'),function(el){if(!el.hasAttribute('tabindex')){el.tabIndex=0;el.setAttribute('role','button')}})}
+  document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.getAttribute&&e.target.getAttribute('role')==='button'&&e.target.tagName!=='BUTTON'){e.preventDefault();e.target.click()}
+    if(e.key==='Escape'){var m=document.querySelector('.md.on');if(m){if(m.id==='md')cl();else m.classList.remove('on')}}});
+  new MutationObserver(mark).observe(document.getElementById('sc'),{childList:true,subtree:true});mark()})();
 </script>
 </body>
 </html>
