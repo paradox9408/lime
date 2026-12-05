@@ -410,6 +410,17 @@ h1,h2,h3,h4{text-wrap:balance}
 .grab{width:40px;height:5px;border-radius:3px;margin:0 auto 16px;cursor:grab;position:relative}
 .grab:before{content:"";position:absolute;inset:-14px -60px}
 @media (prefers-reduced-motion:reduce){.md .sheet,.md.on .sheet{transform:none!important;transition:none!important}}
+
+/* 조정장 플랜 다듬기 */
+.sgs{line-height:1.6}
+.sgi{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.sgi i,.sgi .sgm i{display:inline-flex;align-items:center;line-height:1.2;font-style:normal;font-size:12.5px;font-weight:600;color:var(--tx2);background:var(--bg);border-radius:999px;padding:5px 10px;white-space:nowrap}.sgi b{color:var(--tx);font-weight:800}.sgi .sgm{display:contents}.sgi .sgm i{color:var(--mu)}.sgi .sgm i.warm{color:#B7791F}.sgi .sgm i.hot{color:var(--up);font-weight:700}
+.lad{height:58px;margin:30px 6px 0}
+.lad .ln{background:linear-gradient(90deg,var(--ln) 0,var(--ln) var(--z),rgba(49,130,246,.28) var(--z),rgba(49,130,246,.28) var(--pk),var(--ln) var(--pk))}
+.lad .mk small{display:block;font-size:10px;color:var(--mu);font-weight:500;margin-top:1px}
+.lad .cur{top:-20px;text-align:center;z-index:2}.lad .cur span{display:block;font-size:11px;font-weight:800;color:var(--key-tx);margin-bottom:2px}
+.lad .cur{top:-11px}.lad .cur span{line-height:15px;margin-bottom:2px}
+.lad .cur:after{width:12px;height:12px;border-width:2px;box-shadow:0 0 0 1px var(--key-tx)}
+.lad .mk i{width:7px;height:7px}
 </style>
 </head>
 <body>
@@ -448,13 +459,13 @@ h1,h2,h3,h4{text-wrap:balance}
           <div class="sgh"><span>조정장 매수 플랜</span><span class="mu2" id="sgA"></span></div>
           <div class="sgb" id="sgb">-</div>
           <div class="sgs" id="sgs"></div>
-          <button class="sgx" id="sgx" onclick="doStep()"></button>
+          <div class="sgi" id="sgi" style="display:none"></div>
           <div class="lad" id="lad"></div>
           <details class="sgd"><summary>자세히 보기</summary>
             <div class="sgc"><svg id="sgc" viewBox="0 0 320 120" preserveAspectRatio="none"></svg><div class="tip2" id="tip2"></div></div>
             <div class="sgl"><span><i style="background:var(--tx)"></i>나스닥</span><span><i style="background:var(--key)"></i>50주선</span><span><i style="background:#B8BEC7"></i>120주선</span><span class="mu2">최근 60주</span></div>
             <ul class="stp" id="stp"></ul>
-            <p class="sgf">내가 정한 규칙 · 주봉 확정 종가 기준 · 매매 신호 아님</p>
+            <p class="sgf">내가 정한 규칙 · 주봉 확정 종가 기준 · 매매 신호 아님<br>매수 구간에서 잔고 업데이트로 QLD를 사면 단계가 자동 체크돼요</p>
           </details>
         </div>
       </div>
@@ -902,21 +913,30 @@ function spark(m){if(SPM!=='v')return sparkCmp();var tr=(D.trend||[]).slice(),to
   box.onmouseleave=box.ontouchend=function(){tip.style.opacity=0;xh.setAttribute('opacity',0);dot.setAttribute('opacity',0)}}
 
 /* 조정장 매수 플랜 */
+function planNow(){var P=D&&D.plan;if(!P)return null;var cur=(M&&M.idx&&M.idx.ndx&&M.idx.ndx.p)||P.cur,L=[P.l1,P.l2,P.l3],n=DONE[0]?(DONE[1]?(DONE[2]?3:2):1):0;
+  return {P:P,cur:cur,L:L,n:n,trig:function(k){return k===0?(!!P.hit1||cur<=L[0]):cur<=L[k]}}}
+function kk(v){return (v/1000).toFixed(1)+'k'}
+var mpre=0;function mood(){var o=[],m=M||{},v=m.idx&&m.idx.vix&&m.idx.vix.p;
+  if(v)o.push('<i class="'+(v>=30?'hot':v>=20?'warm':'')+'">VIX '+f(v,0)+'</i>');
+  if(DX&&DX.nl!=null){var br=DX.br||[],pv=br.length>1?br[br.length-2].nl:null,dl=pv!=null?DX.nl-pv:null;o.push('<i>주도주 '+DX.nl+(dl?(dl>0?' ▲':' ▼')+Math.abs(dl):'')+'</i>')}
+  if(CAL){var td=new Date(),ts=td.getFullYear()+'-'+('0'+(td.getMonth()+1)).slice(-2)+'-'+('0'+td.getDate()).slice(-2),e=CAL.filter(function(x){return x.k==='macro'&&x.d>=ts})[0];
+    if(e){var dd=Math.round((new Date(e.d+'T00:00:00')-new Date(ts+'T00:00:00'))/864e5),nm={fomc:'FOMC',cpi:'CPI',job:'고용',pce:'PCE'}[e.id]||'지표';o.push('<i class="'+(dd<=3?'warm':'')+'">'+nm+' '+(dd?'D-'+dd:'오늘')+'</i>')}}
+  if(!mpre&&TOK){mpre=1;if(!CAL)api('cal').then(function(j){if(j.ok&&!CAL){CAL=j.d;if(D)plan()}}).catch(function(){});if(!DX)api('dx').then(function(j){if(j.ok&&!DX){DX=j.d;sset('lime_dx',JSON.stringify(DX));if(D)plan()}}).catch(function(){})}
+  return o.length?'<span class="sgm">'+o.join('')+'</span>':''}
+function sinceD(md){if(!md)return null;var a=String(md).split('/');if(a.length<2)return null;var now=new Date(),d=new Date(now.getFullYear(),+a[0]-1,+a[1]);if(d>now)d.setFullYear(d.getFullYear()-1);return Math.floor((now-d)/864e5)}
 function plan(){var P=D.plan;if(!P){$('sg').style.display='none';return}$('sg').style.display='';
-  var cur=(M.idx.ndx&&M.idx.ndx.p)||P.cur,L=[P.l1,P.l2,P.l3],A=P.amt||[70,70,60],b=$('sgb'),t=$('sgs'),x=$('sgx');
-  $('sgA').textContent='주봉 종가 · '+P.asOf;
-  var n=DONE[0]?(DONE[1]?(DONE[2]?3:2):1):0;
-  function trig(k){return k===0?(!!P.hit1||cur<=L[0]):cur<=L[k]}
-  x.style.display='none';
-  if(n>0&&cur>=P.peak){b.textContent='QLD 정리 타이밍';t.innerHTML='나스닥이 전고점 <b>'+f(P.peak,0)+'</b>을 회복했어요'}
-  else if(n===3){b.textContent='다 샀어요 · 회복 대기';t.innerHTML='나스닥 <b>'+f(P.peak,0)+'</b> 회복하면 QLD 정리 · 지금부터 '+pc((P.peak/cur-1)*100)}
-  else if(trig(n)){b.textContent=(n+1)+'차 매수 타이밍';t.innerHTML=(n===0&&P.hit1&&cur>L[0]?P.hit1+' 주봉이 50주선 아래로 마감했어요 · 아직 실행 전':'나스닥이 '+(n+1)+'차 기준 <b>'+f(L[n],0)+'</b> 아래예요');x.style.display='block';x.textContent=(n+1)+'차 매수하기 · QLD 1/3 →'}
-  else if(n===0){b.textContent='지금은 관망';t.innerHTML='나스닥 <b>'+f(L[0],0)+'</b> (50주선) 오면 QLD 1/3 1차 매수 · 지금부터 '+pc((L[0]/cur-1)*100)}
-  else{b.textContent=(n+1)+'차 대기 중';t.innerHTML='나스닥 <b>'+f(L[n],0)+'</b> 오면 QLD 1/3 추가 · 지금부터 '+pc((L[n]/cur-1)*100)}
+  var pn=planNow(),cur=pn.cur,L=pn.L,n=pn.n,trig=pn.trig,b=$('sgb'),t=$('sgs'),x=$('sgi');
+  $('sgA').textContent='기준선 '+P.asOf+' 주봉';
+  var dd=(cur/P.peak-1)*100,now='나스닥 <b>'+f(cur,0)+'</b> · 고점 대비 <b>'+pc(dd)+'</b>',ch=[];
+  if(n>0&&cur>=P.peak){b.textContent='QLD 정리 구간';t.innerHTML='나스닥이 전고점 <b>'+f(P.peak,0)+'</b>을 회복했어요'}
+  else if(n===3){b.textContent='회복 대기';t.innerHTML=now;ch.push('고점까지 '+pc((P.peak/cur-1)*100))}
+  else if(trig(n)){b.textContent=(n+1)+'차 매수 구간';t.innerHTML=now;ch.push('<b>QLD 1/3</b>');if(n===0&&P.hit1&&cur>L[0])ch.push(P.hit1+' 주봉 50주선 이탈');else if(n<2)ch.push((n+2)+'차까지 '+pc((L[n+1]/cur-1)*100))}
+  else{b.textContent=n===0?'지금은 관망':(n+1)+'차 대기 중';t.innerHTML=now;ch.push((n+1)+'차까지 '+pc((L[n]/cur-1)*100))}
+  x.innerHTML=ch.map(function(v){return '<i>'+v+'</i>'}).join('')+mood();x.style.display='';
   var lo=L[2]*0.97,hi=P.peak*1.01;function px(v){return Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100)).toFixed(1)+'%'}
-  var el=$('lad');el.style.setProperty('--z',px(cur));
+  var el=$('lad');el.style.setProperty('--z',px(cur));el.style.setProperty('--pk',px(P.peak));
   var lv=[[L[2],'3차',DONE[2]],[L[1],'2차',DONE[1]],[L[0],'1차',DONE[0]],[P.peak,'고점',false]];
-  el.innerHTML='<div class="ln"></div>'+lv.map(function(l){return '<div class="mk'+(l[2]?' hit':'')+'" style="left:'+px(l[0])+'"><i></i>'+l[1]+'</div>'}).join('')+'<div class="cur" style="left:'+px(cur)+'"></div>';
+  el.innerHTML='<div class="ln"></div>'+lv.map(function(l){return '<div class="mk'+(l[2]?' hit':'')+'" style="left:'+px(l[0])+'"><i></i>'+l[1]+'<small>'+kk(l[0])+'</small></div>'}).join('')+'<div class="cur" style="left:'+px(cur)+'"><span>지금</span></div>';
   var ST=[['1차 · 50주선 '+f(L[0],0),'QLD 1/3 + 하락 큰 개별주 물타기'],['2차 · 50주선 −5% '+f(L[1],0),'QLD 1/3'],['3차 · 120주선 '+f(L[2],0),'QLD 1/3'],['정리 · 전고점 '+f(P.peak,0)+' 회복','QLD 매도']];
   $('stp').innerHTML=ST.map(function(s,i){var d=i<3&&DONE[i],dist=[L[0],L[1],L[2],P.peak][i]/cur-1,em;
     if(i<3)em='<button class="ck'+(d?' on':'')+'" onclick="tgStep('+i+')">'+(d?'✓ 실행함':(trig(i)?'조건 충족':pc(dist*100)))+'</button>';else em='<em>'+pc(dist*100)+'</em>';
@@ -1164,7 +1184,8 @@ function uDiff(){var D_=$('uD'),go_=$('uGo');
 $('uQ').oninput=uDiff;$('uA').oninput=uDiff;
 function balGo(){var b=$('uGo'),n=isNew(),lb=n?'추가하기':'업데이트';b.disabled=true;b.textContent=n?'추가하는 중… (최대 20초)':'저장 중…';
   var o=n?{a:'add',tk:NI.tk,q:$('uQ').value,avg:$('uA').value,th:NTH,role:NRL}:{a:'bal',tk:US,q:$('uQ').value,avg:$('uA').value,sp:$('uSp').value};
-  post(o).then(function(j){b.textContent=lb;if(j.ok){var ps=PSTEP,tk=o.tk;cl();toast(j.msg||'저장했어요');if(ps!=null&&tk==='QLD')setStep(ps,true);reloadAll(true)}else{b.disabled=false;toast(j.err||'저장 실패')}})
+  var pq=((M&&M.H)||[]).filter(function(h){return h.t==='QLD'})[0],qBuy=o.tk==='QLD'&&+o.q>(pq?pq.q:0);
+  post(o).then(function(j){b.textContent=lb;if(j.ok){var ps=PSTEP,tk=o.tk;cl();toast(j.msg||'저장했어요');if(ps!=null&&tk==='QLD')setStep(ps,true);else if(qBuy){var pn=planNow();if(pn&&pn.n<3&&pn.trig(pn.n))setStep(pn.n,true)}reloadAll(true)}else{b.disabled=false;toast(j.err||'저장 실패')}})
   .catch(function(e){b.textContent=lb;b.disabled=false;if(e.message!=='auth')toast('저장하지 못했어요')})}
 
 
