@@ -465,6 +465,12 @@ h1,h2,h3,h4{text-wrap:balance}
 .btr>div{display:flex;flex-direction:column;align-items:center}.btr span{flex:1;width:60%;max-width:18px;display:flex;flex-direction:column-reverse;gap:1px}.btr span i{display:block;border-radius:2px}
 .btr small{font-size:10px;color:var(--mu);margin-top:4px;height:14px}.btr svg{position:absolute;left:0;right:0;top:0;height:calc(100% - 18px);width:100%;pointer-events:none}
 .btl{display:flex;justify-content:space-between;font-size:11px;color:var(--mu);margin:6px 0 0}.btl i{display:inline-block;width:12px;height:2px;background:var(--tx);vertical-align:middle;margin-right:5px}
+
+.lvg{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}.lvg small{display:block;font-size:12px;color:var(--tx2);margin:0 0 3px 2px}.lvg .in{padding:11px 12px}
+.lvt{cursor:pointer}.lvt u{text-decoration:none;font-size:11.5px;color:var(--key-tx);font-weight:700;margin-left:4px}
+.lvd{display:none;background:var(--card);border-radius:12px;padding:4px 12px;margin:2px 0 6px}.lvd.on{display:block}.lvd div{padding:6px 0;font-size:13px}.lvd p{font-size:12px;color:var(--tx2);margin:4px 0 6px}
+
+.bsp{font-size:12px;color:var(--mu);margin:-6px 0 8px}
 </style>
 </head>
 <body>
@@ -694,8 +700,9 @@ h1,h2,h3,h4{text-wrap:balance}
       <div class="grab"></div>
       <h3>이번 달 돈 흐름</h3>
       <p class="sub">들어온 돈을 어디에 나눴는지 원 단위로 적어요</p>
-      <label class="fl" for="bM">월</label><input class="in" id="bM" type="month">
-      <div class="two"><div><label class="fl" for="b_inc">수입</label><input class="in" id="b_inc" inputmode="numeric" autocomplete="off"></div><div><label class="fl" for="b_live">생활비</label><input class="in" id="b_live" inputmode="numeric" autocomplete="off"></div></div>
+      <label class="fl" for="bM">월급 받은 달 <span class="opt">25일~다음 달 24일 기준</span></label><input class="in" id="bM" type="month">
+      <label class="fl" for="b_inc">수입</label><input class="in" id="b_inc" inputmode="numeric" autocomplete="off">
+      <label class="fl">생활비 <span class="opt" id="bLT"></span></label><div class="lvg" id="bLV"></div>
       <div class="two"><div><label class="fl" for="b_save">적금</label><input class="in" id="b_save" inputmode="numeric" autocomplete="off"></div><div><label class="fl" for="b_inv">투자</label><input class="in" id="b_inv" inputmode="numeric" autocomplete="off"></div></div>
       <div class="two"><div><label class="fl" for="b_emg">비상금</label><input class="in" id="b_emg" inputmode="numeric" autocomplete="off"></div><div><label class="fl" for="b_div">배당·분배금</label><input class="in" id="b_div" inputmode="numeric" autocomplete="off"></div></div>
       <button class="cta" id="bGo" onclick="budGo()">저장</button>
@@ -1433,19 +1440,28 @@ function ygGo(){var b=$('ygGo'),a=wv($('ygA').value);b.disabled=true;
 
 /* 월 돈 흐름 */
 var BK=[['live','생활비','var(--mu)'],['save','적금','var(--s1)'],['inv','투자','var(--key)'],['emg','비상금','var(--s4)']];
-function ymNow(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)}
-function budCard(){var w=$('budW'),B=(D&&D.bud)||{},ym=ymNow(),r=B[ym],mo=+ym.slice(5),h='<div class="sh"><h2>'+mo+'월 돈 흐름</h2><button class="gedit" onclick="budOpen()">'+(r?'수정':'기록')+'</button></div>';
+var PAYDAY=25;function ymNow(){var d=new Date();if(d.getDate()<PAYDAY)d=new Date(d.getFullYear(),d.getMonth()-1,1);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)}
+function ymSpan(ym){var y=+ym.slice(0,4),m=+ym.slice(5),n=m===12?1:m+1;return m+'/'+PAYDAY+'~'+n+'/'+(PAYDAY-1)}
+function budCard(){var w=$('budW'),B=(D&&D.bud)||{},cur=ymNow(),ym=cur,old=false;if(!(B[ym]&&B[ym].inc)){var pk=Object.keys(B).sort().filter(function(k){return k<cur&&B[k].inc}).pop();if(pk){ym=pk;old=true}}
+  var r=B[ym],mo=+ym.slice(5),h='<div class="sh"><h2>'+mo+'월 월급 돈 흐름</h2><button class="gedit" onclick="budOpen()">'+(r&&!old?'수정':'기록')+'</button></div><p class="bsp">'+ymSpan(ym)+(old?' · 지난 기록이에요. 이번 기록은 \'기록\'을 눌러 적어요':'')+'</p>';
   if(!r||!r.inc){var pv=Object.keys(B).sort().pop();h+='<button class="gnone" onclick="budOpen()"><span>💸</span><div><b>이번 달 돈 흐름을 적어보세요</b><small>수입을 생활비·적금·투자·비상금으로 어떻게 나눴는지 기록해요'+(pv?' · 마지막 기록 '+(+pv.slice(5))+'월':'')+'</small></div><em>›</em></button>'}
   else{var used=0;BK.forEach(function(k){used+=r[k[0]]||0});var rest=r.inc-used;
     h+='<div class="gtop"><b>'+won(r.inc)+'</b><span>수입</span><em>저축률 '+Math.round(((r.save||0)+(r.inv||0)+(r.emg||0))/r.inc*100)+'%</em></div>';
     h+='<div class="bbar">'+BK.map(function(k){var v=r[k[0]]||0;return v?'<i style="flex:'+v+';background:'+k[2]+'"></i>':''}).join('')+(rest>0?'<i style="flex:'+rest+';background:var(--card)"></i>':'')+'</div>';
-    h+='<div class="blg">'+BK.map(function(k){var v=r[k[0]]||0;return '<div><span><i style="background:'+k[2]+'"></i>'+k[1]+'</span><b>'+won(v)+'</b><em>'+Math.round(v/r.inc*100)+'%</em></div>'}).join('')+'<div><span>'+(rest>=0?'남은 돈':'초과')+'</span><b class="'+(rest<0?'dn':'')+'">'+won(Math.abs(rest))+'</b><em></em></div></div>'}
+    var pk=Object.keys(B).sort().filter(function(k){return k<ym}).pop(),pl=pk&&B[pk].lv,lvh='';
+    if(r.lv){var L=LVC.filter(function(c){return r.lv[c[0]]}).sort(function(a,b){return r.lv[b[0]]-r.lv[a[0]]}),big=null;
+      L.forEach(function(c){var v=r.lv[c[0]],p=pl&&pl[c[0]];if(p){var d=(v/p-1)*100;if(Math.abs(d)>=15&&(!big||Math.abs(d)>Math.abs(big[1])))big=[c[0],d]}});
+      lvh='<div class="lvd" id="lvd">'+L.map(function(c){var v=r.lv[c[0]];return '<div><span>'+c[1]+' '+c[0]+'</span><b>'+won(v)+'</b><em>'+Math.round(v/(r.live||1)*100)+'%</em></div>'}).join('')+(big?'<p>'+big[0]+' · 지난달보다 <b class="'+(big[1]>0?'up':'dn')+'">'+pc(big[1],0)+'</b></p>':'')+'</div>'}
+    h+='<div class="blg">'+BK.map(function(k){var v=r[k[0]]||0,ex=k[0]==='live'&&lvh;return '<div'+(ex?' class="lvt" onclick="$(\'lvd\').classList.toggle(\'on\')"':'')+'><span><i style="background:'+k[2]+'"></i>'+k[1]+(ex?' <u>항목별 ›</u>':'')+'</span><b>'+won(v)+'</b><em>'+Math.round(v/r.inc*100)+'%</em></div>'+(ex?lvh:'')}).join('')+'<div><span>'+(rest>=0?'남은 돈':'초과')+'</span><b class="'+(rest<0?'dn':'')+'">'+won(Math.abs(rest))+'</b><em></em></div></div>'}
   var ks=Object.keys(B).sort().slice(-6).filter(function(k){return B[k].inc}),y=ym.slice(0,4),dv=0;Object.keys(B).forEach(function(k){if(k.slice(0,4)===y)dv+=B[k].div||0});
   var sub=[];if(ks.length>1){var a=0;ks.forEach(function(k){a+=B[k].inv||0});sub.push('최근 '+ks.length+'개월 평균 투자 <b>'+won(a/ks.length)+'</b>')}if(dv)sub.push(y+' 배당·분배금 <b>'+won(dv)+'</b>');
   if(sub.length)h+='<div class="gsub"><span>'+sub.join(' · ')+'</span></div>';h+=budTrend(B);w.innerHTML=h}
-function budFill(){var r=((D&&D.bud)||{})[$('bM').value]||{};['inc','live','save','inv','emg','div'].forEach(function(k){$('b_'+k).value=fw(r[k])})}
+var LVC=[['주거','🏠'],['식비','🍚'],['교통','🚇'],['통신·구독','📱'],['쇼핑','🛍️'],['데이트·여가','💝'],['경조사·선물','🎁'],['기타','📦']];
+function lvSum(){var t=0;[].forEach.call($('bLV').querySelectorAll('input'),function(i){t+=wv(i.value)});$('bLT').textContent=t?'합계 '+fw(t)+'원':'';return t}
+function budFill(){var r=((D&&D.bud)||{})[$('bM').value]||{},lv=r.lv||(r.live?{'기타':r.live}:{});['inc','save','inv','emg','div'].forEach(function(k){$('b_'+k).value=fw(r[k])});
+  $('bLV').innerHTML=LVC.map(function(c){return '<div><small>'+c[1]+' '+c[0]+'</small><input class="in" data-w data-c="'+c[0]+'" inputmode="numeric" autocomplete="off" value="'+fw(lv[c[0]])+'" oninput="lvSum()"></div>'}).join('');lvSum()}
 function budOpen(){$('bM').value=ymNow();$('bM').onchange=budFill;budFill();$('md12').classList.add('on')}
-function budGo(){var b=$('bGo'),o={a:'budset',ym:$('bM').value};['inc','live','save','inv','emg','div'].forEach(function(k){o[k]=wv($('b_'+k).value)});
+function budGo(){var b=$('bGo'),o={a:'budset',ym:$('bM').value};['inc','save','inv','emg','div'].forEach(function(k){o[k]=wv($('b_'+k).value)});o.lv={};[].forEach.call($('bLV').querySelectorAll('input'),function(i){var v=wv(i.value);if(v)o.lv[i.dataset.c]=v});o.live=lvSum();
   if(!o.inc){toast('수입을 넣어주세요');return}b.disabled=true;post(o).then(function(j){b.disabled=false;if(j.ok){$('md12').classList.remove('on');toast(j.msg);reloadAll(true)}else toast(j.err||'저장 실패')}).catch(function(e){b.disabled=false;if(e.message!=='auth')toast('저장하지 못했어요')})}
 
 /* 적금·예금 */
@@ -1470,7 +1486,7 @@ function budTrend(B){var ks=Object.keys(B).sort().filter(function(k){return B[k]
 function wv(v){return Math.round(parseFloat(String(v||'').replace(/[^\d.]/g,''))||0)}
 function fw(n){return n?Math.round(n).toLocaleString('en-US'):''}
 document.addEventListener('input',function(e){var t=e.target;if(!t.hasAttribute||!t.hasAttribute('data-w'))return;var n=wv(t.value);t.value=n?n.toLocaleString('en-US'):''});
-['gA','gM','ygA','b_inc','b_live','b_save','b_inv','b_emg','b_div'].forEach(function(id){var e=$(id);if(e)e.setAttribute('data-w','')});
+['gA','gM','ygA','b_inc','b_save','b_inv','b_emg','b_div'].forEach(function(id){var e=$(id);if(e)e.setAttribute('data-w','')});
 </script>
 </body>
 </html>
