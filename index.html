@@ -429,6 +429,9 @@ h1,h2,h3,h4{text-wrap:balance}
 @keyframes wv{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-7px)}}
 @media (prefers-reduced-motion:reduce){.ptr.spin span{animation:pl 1.2s ease-in-out infinite!important}@keyframes pl{50%{opacity:.35}}}
 
+
+.lt i.hs{background:#FFF4D6;color:#9A6B00}
+@media (prefers-color-scheme:dark){.lt i.hs{background:#3A2A10;color:#FFD08A}}
 </style>
 </head>
 <body>
@@ -1250,12 +1253,12 @@ function loadDX(){if(DX)renderDX();else $('dxB').innerHTML='<div class="sk"><i s
 function rsn(v){return v==null?'<span class="rsn">-</span>':'<span class="rsn'+(v>=80?' h':'')+'">'+v+'</span>'}
 function dxRow(t,mode){var o=DX.I[t];if(!o)return '';var L=(o.L||[]).filter(function(k){return LS[k]}),sub;
   if(mode==='fall'||mode==='pull')sub='고점 대비 '+pc(o.hg);else if(mode==='acc')sub='매출 성장 '+pc(o.revQ,0)+' · 가속 +'+f(o.acc,1)+'%p';else if(mode==='sur')sub='평균 서프라이즈 '+pc(o.sur);else if(mode==='qual')sub='영업이익률 '+f(o.opm,0)+'% · 매출 '+pc(o.revT,0);else if(mode==='val')sub='PER '+f(o.pe,1)+' · 매출 '+pc(o.revT,0);else sub=(o.sub||'')+(o.hg!=null?' · 고점 '+pc(o.hg):'');
-  return '<div class="row" onclick="dxOpen(\''+esc(t)+'\')">'+lgo({t:t,logo:o.logo})+'<div class="nm"><b>'+esc(t)+(o.my?' <i class="wty">보유</i>':'')+'</b><span>'+esc(sub)+'</span>'+(mode==='five'&&L.length?'<div class="lt">'+L.map(function(k){return '<i class="k">'+LS[k]+'</i>'}).join('')+'</div>':'')+'</div><div class="rt">'+rsn(o.rs)+(o.wk?'<small class="hi">주도 '+o.wk+'주째</small>':'')+'</div></div>'}
+  return '<div class="row" onclick="dxOpen(\''+esc(t)+'\')">'+lgo({t:t,logo:o.logo})+'<div class="nm"><b>'+esc(t)+(o.my?' <i class="wty">보유</i>':'')+'</b><span>'+esc(sub)+'</span>'+(mode==='five'&&(L.length||o.same)?'<div class="lt">'+L.map(function(k){return '<i class="k">'+LS[k]+'</i>'}).join('')+(o.same?'<i class="hs">보유 업종 · '+esc(o.same)+'</i>':'')+'</div>':'')+'</div><div class="rt">'+rsn(o.rs)+(o.wk?'<small class="hi">주도 '+o.wk+'주째</small>':'')+'</div></div>'}
 function renderDX(){var d=DX,h='';if(!d)return;
   if(d.cov<90)h+='<div class="note" style="margin:0 0 4px">📡 데이터 모으는 중 <b>'+d.cov+'%</b> · 처음엔 하루 정도 걸려요. 모인 종목부터 보여줘요</div>';
   var nlb=d.br&&d.br.length>1?d.br[d.br.length-2].nl:null,dl=nlb!=null?d.nl-nlb:null;
   h+='<div class="dxsec"><div class="sh"><h2>시장 체력</h2><span class="mu2">'+esc(d.at)+' 기준</span></div><div class="dxm"><div><small>주도주 수</small><b>'+d.nl+'개</b>'+(dl!=null?'<em class="'+c(dl)+'">지난주 '+(dl>=0?'+':'')+dl+'</em>':'')+'</div><div><small>신고가 근처 (고점 −5%)</small><b>'+f(d.nh,1)+'%</b></div></div>'+(d.wks<2?'<p class="foot" style="padding:8px 0 0;text-align:left">주도주 변화와 추세는 기록이 2주 쌓이면 보여요 (매주 토요일 저장)</p>':'')+'</div>';
-  if(d.five.length)h+='<div class="dxsec"><div class="sh"><h2>이번 주 발굴 5선</h2><span class="mu2">렌즈 2개 이상 · 보유 제외</span></div>'+d.five.map(function(t){return dxRow(t,'five')}).join('')+'</div>';
+  if(d.five.length)h+='<div class="dxsec"><div class="sh"><h2>이번 주 발굴 5선</h2><span class="mu2">렌즈 점수순 · 같은 업종 최대 2개</span></div>'+d.five.map(function(t){return dxRow(t,'five')}).join('')+'</div>';
   if(d.inds.length)h+='<div class="dxsec"><div class="sh"><h2>주도 업종</h2><span class="mu2">업종 주도력 중앙값</span></div>'+d.inds.map(function(x,i){return '<div class="ind"><span class="k">'+(i+1)+'</span><div class="nm"><b>'+esc(x.k)+'</b><span>'+x.n+'종목'+(x.nl?' · 주도주 '+x.ld.map(esc).join(', ')+(x.nl>x.ld.length?' 외 '+(x.nl-x.ld.length):''):'')+'</span></div><div class="rt"><span class="rsbar"><i style="width:'+x.rs+'%"></i></span>'+rsn(x.rs)+'</div></div>'}).join('')+'</div>';
   var held={};if(M&&M.H)M.H.forEach(function(x){held[x.t]=1});var my=(d.my||[]).filter(function(t){return !M||held[t]});
   if(my.length)h+='<div class="dxsec"><div class="sh"><h2>내 종목 주도력</h2><span class="mu2">높을수록 시장보다 강함</span></div>'+my.map(function(t){var o=d.I[t];var st=o.L.indexOf('lead')>=0?'주도주'+(o.wk?' '+o.wk+'주째':''):o.L.indexOf('pull')>=0?'주도주 눌림':o.rs>=70?'시장보다 강함':o.rs>=40?'시장 수준':'시장보다 약함';
