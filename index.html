@@ -460,7 +460,7 @@ h1,h2,h3,h4{text-wrap:balance}
 .gedit::after,.chip::after,.grc button::after,.spm button::after,.tk button::after,.seg button::after{content:"";position:absolute;inset:-6px -2px}
 .ck::after,.eye::after{content:"";position:absolute;inset:-10px}.ic::after{content:"";position:absolute;inset:-4px}
 
-.svr{display:grid;grid-template-columns:1fr 96px 36px;gap:6px;margin-bottom:6px}.svr button{border:0;background:none;color:var(--mu);font-size:16px;cursor:pointer}
+.svr{display:grid;grid-template-columns:1fr 130px 36px;gap:6px;margin-bottom:6px}.svr button{border:0;background:none;color:var(--mu);font-size:16px;cursor:pointer}
 .btr{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;height:110px;margin-top:14px}
 .btr>div{display:flex;flex-direction:column;align-items:center}.btr span{flex:1;width:60%;max-width:18px;display:flex;flex-direction:column-reverse;gap:1px}.btr span i{display:block;border-radius:2px}
 .btr small{font-size:10px;color:var(--mu);margin-top:4px;height:14px}.btr svg{position:absolute;left:0;right:0;top:0;height:calc(100% - 18px);width:100%;pointer-events:none}
@@ -680,8 +680,8 @@ h1,h2,h3,h4{text-wrap:balance}
       <div class="grab"></div>
       <h3>목표 자산</h3>
       <p class="sub">언제까지 얼마를 모을지 정해보세요</p>
-      <div class="two"><div><label class="fl" for="gA">목표 금액 (만 원)</label><input class="in" id="gA" name="gA" autocomplete="off" inputmode="numeric" placeholder="예: 30000"></div><div><label class="fl" for="gD">목표 시점</label><input class="in" id="gD" type="month"></div></div>
-      <label class="fl" for="gM">매달 추가 투자 예정 (만 원 · 선택)</label><input class="in" id="gM" name="gM" autocomplete="off" inputmode="numeric" placeholder="예: 100">
+      <div class="two"><div><label class="fl" for="gA">목표 금액 (원)</label><input class="in" id="gA" name="gA" autocomplete="off" inputmode="numeric" placeholder="예: 300,000,000"></div><div><label class="fl" for="gD">목표 시점</label><input class="in" id="gD" type="month"></div></div>
+      <label class="fl" for="gM">매달 추가 투자 예정 (원 · 선택)</label><input class="in" id="gM" name="gM" autocomplete="off" inputmode="numeric" placeholder="예: 1,000,000">
       <label class="fl">계산 범위</label>
       <div class="seg" id="gP"><button data-v="true">연금 포함</button><button data-v="false">미국주식만</button></div>
       <button class="cta" id="gGo" onclick="goalGo()">저장</button>
@@ -693,7 +693,7 @@ h1,h2,h3,h4{text-wrap:balance}
     <div class="sheet" role="dialog" aria-modal="true">
       <div class="grab"></div>
       <h3>이번 달 돈 흐름</h3>
-      <p class="sub">들어온 돈을 어디에 나눴는지 적어요 (단위: 만 원)</p>
+      <p class="sub">들어온 돈을 어디에 나눴는지 원 단위로 적어요</p>
       <label class="fl" for="bM">월</label><input class="in" id="bM" type="month">
       <div class="two"><div><label class="fl" for="b_inc">수입</label><input class="in" id="b_inc" inputmode="numeric" autocomplete="off"></div><div><label class="fl" for="b_live">생활비</label><input class="in" id="b_live" inputmode="numeric" autocomplete="off"></div></div>
       <div class="two"><div><label class="fl" for="b_save">적금</label><input class="in" id="b_save" inputmode="numeric" autocomplete="off"></div><div><label class="fl" for="b_inv">투자</label><input class="in" id="b_inv" inputmode="numeric" autocomplete="off"></div></div>
@@ -706,7 +706,7 @@ h1,h2,h3,h4{text-wrap:balance}
     <div class="sheet" role="dialog" aria-modal="true">
       <div class="grab"></div>
       <h3>적금·예금</h3>
-      <p class="sub">통장 이름과 지금 잔액을 적어요 (단위: 만 원). 다음 달부터는 돈 흐름의 적금·비상금이 자동으로 더해져요</p>
+      <p class="sub">통장 이름과 지금 잔액을 원 단위로 적어요. 다음 달부터는 돈 흐름의 적금·비상금이 자동으로 더해져요</p>
       <div id="svL"></div>
       <button class="addw" onclick="svRow()">＋ 통장 추가</button>
       <button class="cta" id="svGo" onclick="savGo()">저장</button>
@@ -720,7 +720,7 @@ h1,h2,h3,h4{text-wrap:balance}
       <p class="sub">한 해 동안 투자로 벌고 싶은 금액이에요. 새로 넣은 돈은 빼고 계산해요</p>
       <label class="fl">연도</label>
       <div class="seg" id="ygY"></div>
-      <label class="fl" for="ygA">목표 수익 (만 원)</label><input class="in" id="ygA" name="ygA" autocomplete="off" inputmode="numeric" placeholder="예: 1000">
+      <label class="fl" for="ygA">목표 수익 (원)</label><input class="in" id="ygA" name="ygA" autocomplete="off" inputmode="numeric" placeholder="예: 10,000,000">
       <button class="cta" id="ygGo" onclick="ygGo()">저장</button>
       <p class="hint">미국주식 기준 · 연초 평가액 대비 늘어난 금액에서 그해 새로 넣은 돈을 빼요 · 환율 변화도 포함돼요</p>
     </div>
@@ -947,11 +947,11 @@ function goal(m){var w=$('goalW'),g=D.goal;
   }
   h+='<div class="grc">'+[5,8,12].map(function(x){return '<button class="'+(Math.round(r*100)===x?'on':'')+'" onclick="GR='+x+';sset(\'lime_gr\',\''+x+'\');goal(M)">연 '+x+'%</button>'}).join('')+'<span>가정 수익률</span></div></div>';
   w.innerHTML=h}
-function goalOpen(){var g=D.goal||{};$('gA').value=g.amt?Math.round(g.amt/1e4):'';$('gD').value=g.dt||((new Date().getFullYear()+5)+'-12');$('gM').value=g.mon||'';gpSel(String(g.pen!==false));$('md7').classList.add('on')}
+function goalOpen(){var g=D.goal||{};$('gA').value=fw(g.amt);$('gD').value=g.dt||((new Date().getFullYear()+5)+'-12');$('gM').value=fw((g.mon||0)*1e4);gpSel(String(g.pen!==false));$('md7').classList.add('on')}
 function gpSel(v){[].forEach.call($('gP').children,function(x){x.classList.toggle('on',x.dataset.v===v)});$('gP').dataset.v=v}
 $('gP').onclick=function(e){var b=e.target.closest('button');if(b)gpSel(b.dataset.v)};
-function goalGo(){var b=$('gGo'),a=parseFloat(String($('gA').value).replace(/[^\d.]/g,''));if(!(a>0)){toast('목표 금액을 넣어주세요');return}b.disabled=true;
-  post({a:'goalset',amt:a*1e4,dt:$('gD').value,mon:String($('gM').value).replace(/[^\d.]/g,'')||0,pen:$('gP').dataset.v,r:GR||8}).then(function(j){b.disabled=false;if(j.ok){$('md7').classList.remove('on');toast(j.msg);reloadAll(true)}else toast(j.err||'저장 실패')}).catch(function(e){b.disabled=false;if(e.message!=='auth')toast('저장하지 못했어요')})}
+function goalGo(){var b=$('gGo'),a=wv($('gA').value);if(!(a>0)){toast('목표 금액을 넣어주세요');return}b.disabled=true;
+  post({a:'goalset',amt:a,dt:$('gD').value,mon:wv($('gM').value)/1e4,pen:$('gP').dataset.v,r:GR||8}).then(function(j){b.disabled=false;if(j.ok){$('md7').classList.remove('on');toast(j.msg);reloadAll(true)}else toast(j.err||'저장 실패')}).catch(function(e){b.disabled=false;if(e.message!=='auth')toast('저장하지 못했어요')})}
 
 /* 뱃지 */
 function bdate(s){var p=s.split('-');return p[0]+'.'+p[1]+'.'+p[2]}
@@ -1424,11 +1424,11 @@ function ygCard(){var w=$('ygW'),g=D.yg;if(!g||g.prof==null){w.style.display='no
   w.innerHTML=h}
 function ygOpen(y){var g=D.yg||{},cy=g.y||new Date().getFullYear();YGY=y||cy;
   $('ygY').innerHTML=[cy,cy+1].map(function(v){return '<button data-v="'+v+'"'+(v===YGY?' class="on"':'')+'>'+v+'년</button>'}).join('');
-  function fill(){var v=YGY===cy?g.amt:g.next;$('ygA').value=v?Math.round(v/1e4):''}fill();
+  function fill(){var v=YGY===cy?g.amt:g.next;$('ygA').value=fw(v)}fill();
   $('ygY').onclick=function(e){var b=e.target.closest('button');if(!b)return;YGY=+b.dataset.v;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});fill()};
   $('md10').classList.add('on')}
-function ygGo(){var b=$('ygGo'),a=parseFloat(String($('ygA').value).replace(/[^\d.]/g,''))||0;b.disabled=true;
-  post({a:'ygset',y:String(YGY),amt:a*1e4}).then(function(j){b.disabled=false;if(j.ok){$('md10').classList.remove('on');toast(j.msg);reloadAll(true)}else toast(j.err||'저장 실패')}).catch(function(e){b.disabled=false;if(e.message!=='auth')toast('저장하지 못했어요')})}
+function ygGo(){var b=$('ygGo'),a=wv($('ygA').value);b.disabled=true;
+  post({a:'ygset',y:String(YGY),amt:a}).then(function(j){b.disabled=false;if(j.ok){$('md10').classList.remove('on');toast(j.msg);reloadAll(true)}else toast(j.err||'저장 실패')}).catch(function(e){b.disabled=false;if(e.message!=='auth')toast('저장하지 못했어요')})}
 
 
 /* 월 돈 흐름 */
@@ -1443,9 +1443,9 @@ function budCard(){var w=$('budW'),B=(D&&D.bud)||{},ym=ymNow(),r=B[ym],mo=+ym.sl
   var ks=Object.keys(B).sort().slice(-6).filter(function(k){return B[k].inc}),y=ym.slice(0,4),dv=0;Object.keys(B).forEach(function(k){if(k.slice(0,4)===y)dv+=B[k].div||0});
   var sub=[];if(ks.length>1){var a=0;ks.forEach(function(k){a+=B[k].inv||0});sub.push('최근 '+ks.length+'개월 평균 투자 <b>'+won(a/ks.length)+'</b>')}if(dv)sub.push(y+' 배당·분배금 <b>'+won(dv)+'</b>');
   if(sub.length)h+='<div class="gsub"><span>'+sub.join(' · ')+'</span></div>';h+=budTrend(B);w.innerHTML=h}
-function budFill(){var r=((D&&D.bud)||{})[$('bM').value]||{};['inc','live','save','inv','emg','div'].forEach(function(k){$('b_'+k).value=r[k]?Math.round(r[k]/1e4):''})}
+function budFill(){var r=((D&&D.bud)||{})[$('bM').value]||{};['inc','live','save','inv','emg','div'].forEach(function(k){$('b_'+k).value=fw(r[k])})}
 function budOpen(){$('bM').value=ymNow();$('bM').onchange=budFill;budFill();$('md12').classList.add('on')}
-function budGo(){var b=$('bGo'),o={a:'budset',ym:$('bM').value};['inc','live','save','inv','emg','div'].forEach(function(k){o[k]=(parseFloat(String($('b_'+k).value).replace(/[^\d.]/g,''))||0)*1e4});
+function budGo(){var b=$('bGo'),o={a:'budset',ym:$('bM').value};['inc','live','save','inv','emg','div'].forEach(function(k){o[k]=wv($('b_'+k).value)});
   if(!o.inc){toast('수입을 넣어주세요');return}b.disabled=true;post(o).then(function(j){b.disabled=false;if(j.ok){$('md12').classList.remove('on');toast(j.msg);reloadAll(true)}else toast(j.err||'저장 실패')}).catch(function(e){b.disabled=false;if(e.message!=='auth')toast('저장하지 못했어요')})}
 
 /* 적금·예금 */
@@ -1455,9 +1455,9 @@ function gMix(m,g){var a=m.tv*m.fx,p=g.pen?penSum():0,s=savTot(),t=a+p+s;if(!t)r
 function savCard(){var w=$('savW'),S=D&&D.sav,h='<div class="sh"><h2>적금·예금</h2><button class="gedit" onclick="savOpen()">'+(S&&S.list.length?'수정':'추가')+'</button></div>';
   if(!S||!S.list.length){w.innerHTML=h+'<button class="gnone" onclick="savOpen()"><span>🏦</span><div><b>통장 잔액을 적어두세요</b><small>목표 자산에 주식·연금과 함께 합쳐서 보여줘요</small></div><em>›</em></button>';return}
   var au=savAuto();h+='<div class="gtop"><b>'+won(savTot())+'</b></div><div class="blg">'+S.list.map(function(x){return '<div><span>'+esc(x.n)+'</span><b>'+won(x.b)+'</b><em></em></div>'}).join('')+(au?'<div><span>'+(+S.d.slice(5))+'월 이후 적금·비상금 기록</span><b>+'+won(au)+'</b><em></em></div>':'')+'</div>';w.innerHTML=h}
-function svRow(n,b){var d=document.createElement('div');d.className='svr';d.innerHTML='<input class="in" placeholder="예: 청약통장" maxlength="20" value="'+esc(n||'')+'"><input class="in" inputmode="numeric" placeholder="만 원" value="'+(b?Math.round(b/1e4):'')+'"><button aria-label="삭제" onclick="this.parentNode.remove()">✕</button>';$('svL').appendChild(d)}
+function svRow(n,b){var d=document.createElement('div');d.className='svr';d.innerHTML='<input class="in" placeholder="예: 청약통장" maxlength="20" value="'+esc(n||'')+'"><input class="in" inputmode="numeric" placeholder="원" data-w value="'+fw(b)+'"><button aria-label="삭제" onclick="this.parentNode.remove()">✕</button>';$('svL').appendChild(d)}
 function savOpen(){var S=D&&D.sav;$('svL').innerHTML='';(S&&S.list.length?S.list:[{}]).forEach(function(x){svRow(x.n,x.b)});$('md13').classList.add('on')}
-function savGo(){var L=[].map.call($('svL').children,function(r){var i=r.querySelectorAll('input');return {n:i[0].value.trim(),b:(parseFloat(String(i[1].value).replace(/[^\d.]/g,''))||0)*1e4}}).filter(function(x){return x.n});
+function savGo(){var L=[].map.call($('svL').children,function(r){var i=r.querySelectorAll('input');return {n:i[0].value.trim(),b:wv(i[1].value)}}).filter(function(x){return x.n});
   var b=$('svGo');b.disabled=true;post({a:'savset',list:L}).then(function(j){b.disabled=false;if(j.ok){$('md13').classList.remove('on');toast(j.msg);reloadAll(true)}else toast(j.err||'저장 실패')}).catch(function(e){b.disabled=false;if(e.message!=='auth')toast('저장하지 못했어요')})}
 /* 돈 흐름 추이 */
 function budTrend(B){var ks=Object.keys(B).sort().filter(function(k){return B[k].inc}).slice(-12);if(ks.length<2)return '';var mx=0;ks.forEach(function(k){mx=Math.max(mx,B[k].inc)});
@@ -1465,6 +1465,12 @@ function budTrend(B){var ks=Object.keys(B).sort().filter(function(k){return B[k]
   var n=ks.length,pts=ks.map(function(k,i){var r=B[k],sr=((r.save||0)+(r.inv||0)+(r.emg||0))/r.inc;return ((i+0.5)/n*100).toFixed(1)+','+(100-Math.min(1,sr)*100).toFixed(1)}).join(' ');
   var last=B[ks[n-1]],lr=Math.round(((last.save||0)+(last.inv||0)+(last.emg||0))/last.inc*100);
   return '<div class="btr">'+bars+'<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="var(--tx)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></div><p class="btl"><span><i></i>저축률 (최근 '+lr+'%)</span><span>막대: 생활비·적금·투자·비상금</span></p>'}
+
+/* 원 단위 입력: 쉼표 자동 */
+function wv(v){return Math.round(parseFloat(String(v||'').replace(/[^\d.]/g,''))||0)}
+function fw(n){return n?Math.round(n).toLocaleString('en-US'):''}
+document.addEventListener('input',function(e){var t=e.target;if(!t.hasAttribute||!t.hasAttribute('data-w'))return;var n=wv(t.value);t.value=n?n.toLocaleString('en-US'):''});
+['gA','gM','ygA','b_inc','b_live','b_save','b_inv','b_emg','b_div'].forEach(function(id){var e=$(id);if(e)e.setAttribute('data-w','')});
 </script>
 </body>
 </html>
