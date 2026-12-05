@@ -613,8 +613,8 @@ h1,h2,h3,h4{text-wrap:balance}
       <div id="budTop"></div>
       <div class="pad gtabw" id="gtabw" style="display:none"><div class="seg" id="gtab"><button data-v="g">목표 자산</button><button data-v="y" id="gtabY">연간 수익</button></div></div>
       <div class="pad goal" id="goalW"></div>
-      <div class="pad acc" id="accW" style="display:none"><div class="sh"><h2>투자 자산</h2><span class="mu2" id="accT"></span></div><div class="acct" id="accTot"></div><div class="wbar" id="accBar"></div><div id="accL"></div><button class="ptc" id="ptc" onclick="ptcOpen()"></button></div>
       <div class="pad goal" id="ygW" style="display:none"></div>
+      <div class="pad acc" id="accW" style="display:none"><div class="sh"><h2>투자 자산</h2><span class="mu2" id="accT"></span></div><div class="acct" id="accTot"></div><div class="wbar" id="accBar"></div><div id="accL"></div><button class="ptc" id="ptc" onclick="ptcOpen()"></button></div>
       <div class="pad goal" id="savW"></div>
       <div class="pad goal" id="budW"></div>
       <div class="pad goal" id="insW"></div>
@@ -1491,7 +1491,7 @@ function ygCard(){var w=$('ygW'),g=D.yg;if(!g||g.prof==null){w.dataset.on='0';gt
   var mx=Math.max.apply(null,mo.map(function(v){return Math.abs(v||0)}).concat([a||0,1]));
   h+='<div class="ygm">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(i){var v=mo[i-1],ht=v==null?0:Math.max(2,Math.abs(v)/mx*100);return '<div class="'+(i===cm?'cur':'')+'"><span><i class="'+(v!=null&&v<0?'neg':'')+'" style="height:'+ht.toFixed(0)+'%"></i></span><small>'+i+'</small></div>'}).join('')+(a?'<s style="bottom:'+(a/mx*100*0.78+18).toFixed(0)+'px"></s>':'')+'</div>';
   var sub=[];if(a){var left=a-p,ml=12-cm;sub.push(left<=0?IC('trophy',14)+'목표 달성!':'남은 <b>'+won(left)+'</b>'+(ml>0?' · 월평균 <b>'+won(left/ml)+'</b> 필요':' · 이번 달이 마지막'))}
-  sub.push('실현 수익 '+(g.real<0?'−':'')+won(Math.abs(g.real||0)));if(g.start)sub.push(g.start+'부터 계산');
+  sub.push('실현 수익 '+(g.real<0?'−':'')+won(Math.abs(g.real||0)));if(g.pu!=null&&g.fxn)sub.push('달러 기준 '+(g.pu<0?'−':'+')+'$'+f(Math.abs(g.pu),0)+' · 환율 영향 '+(g.prof-g.pu*g.fxn<0?'−':'+')+won(Math.abs(g.prof-g.pu*g.fxn)));if(g.start)sub.push(g.start+'부터 계산');
   h+='<div class="gsub"><span>'+sub.join(' · ')+'</span></div>';
   if(cm===12&&!g.next)h+='<button class="ygn" onclick="ygOpen('+(y+1)+')">'+(y+1)+'년 수익 목표 미리 정하기 ›</button>';else if(g.next)h+='<p class="ygx">'+(y+1)+'년 목표 '+won(g.next)+' · 1월 1일부터 시작해요</p>';
   w.innerHTML=h;gtabs()}
