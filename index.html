@@ -421,6 +421,14 @@ h1,h2,h3,h4{text-wrap:balance}
 .lad .cur{top:-11px}.lad .cur span{line-height:15px;margin-bottom:2px}
 .lad .cur:after{width:12px;height:12px;border-width:2px;box-shadow:0 0 0 1px var(--key-tx)}
 .lad .mk i{width:7px;height:7px}
+
+/* 새로고침: 점 세 개 */
+.ptr span{width:8px;height:8px;border-radius:50%;background:currentColor;margin:0 4px;opacity:0;transform:scale(.4);transition:opacity .15s ease,transform .2s var(--ease-out,ease)}
+.ptr span.on,.ptr.spin span{opacity:1;transform:none}
+.ptr.spin span{animation:wv .9s ease-in-out infinite}.ptr.spin span:nth-child(2){animation-delay:.15s}.ptr.spin span:nth-child(3){animation-delay:.3s}
+@keyframes wv{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){.ptr.spin span{animation:pl 1.2s ease-in-out infinite!important}@keyframes pl{50%{opacity:.35}}}
+
 </style>
 </head>
 <body>
@@ -431,7 +439,7 @@ h1,h2,h3,h4{text-wrap:balance}
       <div style="display:flex;gap:8px"><button class="ic" aria-label="설정" onclick="openSet()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       <button class="ic" id="rf" aria-label="새로고침" onclick="quick()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button></div>
     </div>
-    <div class="ptr" id="ptr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></div>
+    <div class="ptr" id="ptr" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="err" id="err" role="alert"><span><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></span><div><b id="errT">시세를 못 불러왔어요</b><small id="errS">마지막 값을 보여주는 중이에요</small></div><button onclick="reloadAll(true)">다시 시도</button></div>
 
     <!-- HOME -->
@@ -756,9 +764,11 @@ function quick(){if(!TOK)return Promise.resolve();if((SEG==='watch'&&$('p_stk').
 (function(){var sc=$('sc'),pt=$('ptr'),y0=null,dy=0,busy=false,TH=70;
   sc.addEventListener('touchstart',function(e){if(busy||sc.scrollTop>0||document.querySelector('.md.on')){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
   sc.addEventListener('touchmove',function(e){if(y0===null)return;if(window._hsw){y0=null;pt.style.height='0';return}dy=e.touches[0].clientY-y0;if(dy<=0||sc.scrollTop>0){dy=0;pt.style.height='0';return}
-    e.preventDefault();var h=Math.min(110,dy*0.5);pt.style.transition='none';pt.style.height=h+'px';pt.classList.toggle('rdy',h>=TH*0.8);pt.querySelector('svg').style.transform='rotate('+(h*3)+'deg)'},{passive:false});
+    e.preventDefault();var h=Math.min(110,dy*0.5);pt.style.transition='none';pt.style.height=h+'px';pt.classList.toggle('rdy',h>=TH*0.8);var r=h/(TH*0.8);[].forEach.call(pt.children,function(d,i){d.classList.toggle('on',r>(i+0.6)/3)})},{passive:false});
   sc.addEventListener('touchend',function(){if(y0===null)return;y0=null;pt.style.transition='';
-    if(dy*0.5>=TH*0.8){busy=true;pt.style.height='52px';pt.classList.add('spin');quick().then(function(){busy=false;pt.classList.remove('spin','rdy');pt.style.height='0'})}else{pt.style.height='0';pt.classList.remove('rdy')}})})();
+    if(dy*0.5>=TH*0.8){busy=true;pt.style.height='52px';pt.classList.add('spin');var t0=Date.now();
+      function stop(){busy=false;pt.classList.remove('spin','rdy');pt.style.height='0';[].forEach.call(pt.children,function(d){d.classList.remove('on')})}
+      quick().then(function(){var el=Date.now()-t0;setTimeout(stop,el<900?900-el:(900-el%900)%900)},function(){setTimeout(stop,900)})}else{pt.style.height='0';pt.classList.remove('rdy');[].forEach.call(pt.children,function(d){d.classList.remove('on')})}})})();
 (function(){var sc=$('sc'),ORD=['home','stk','hlt','cal','nws'],st=null,pend=null;
   function flush(){if(pend){clearTimeout(pend.t);var f=pend.fn;pend=null;f()}}
   function clr(p){p.style.transition='';p.style.transform='';p.style.opacity=''}
