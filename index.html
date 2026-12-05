@@ -763,10 +763,11 @@ function quick(){if(!TOK)return Promise.resolve();if((SEG==='watch'&&$('p_stk').
       var fin=function(){clr(s.cur);go(ORD[j]);var np=$('p_'+ORD[j]);np.classList.remove('inL','inR');void np.offsetWidth;np.classList.add(dir>0?'inR':'inL')};
       pend={fn:fin,t:setTimeout(function(){pend=null;fin()},140)}}
     else{s.cur.style.transition='transform .2s ease,opacity .2s ease';s.cur.style.transform='translateX(0)';s.cur.style.opacity='1';var fb=function(){clr(s.cur)};pend={fn:fb,t:setTimeout(function(){pend=null;fb()},200)}}},{passive:true})})();
-function live(){if(!TOK||!D)return Promise.resolve();return api('live').then(function(j){if(j.ok){LV=j.d;render();
+var liveBusy=0;function live(){if(!TOK||!D||liveBusy)return Promise.resolve();liveBusy=1;return api('live').then(function(j){liveBusy=0;if(j.ok){LV=j.d;render();
     if(LV.n)setStt('실시간 '+LV.at+' · USD/KRW '+f(LV.fx||D.fx,1));else setStt((D.asOf||'')+' 기준 · 시세 지연',true)}})
-  .catch(function(e){if(e.message!=='auth')setStt((D.asOf||'')+' 기준 · 지연',true)})}
-function startLive(){clearInterval(liveTimer);liveTimer=setInterval(function(){if(document.visibilityState==='visible')live()},60000)}
+  .catch(function(e){liveBusy=0;if(e.message!=='auth')setStt((D.asOf||'')+' 기준 · 지연',true)})}
+function liveGap(){return LV&&LV.ms&&LV.ms.s==='regular'?20000:60000}
+function startLive(){clearTimeout(liveTimer);(function tick(){liveTimer=setTimeout(function(){if(document.visibilityState==='visible')live().then(tick,tick);else tick()},liveGap())})()}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&TOK&&D)live()});
 
 /* ---------- 계산 ---------- */
@@ -1254,8 +1255,7 @@ function dxDet(){var d=DXD,hg=d.h52&&d.p?(d.p/d.h52-1)*100:null,inW=(WL||[]).som
   $('dxDt').innerHTML=h+'</div>';var T=$('dxTy');if(T)T.onclick=function(e){var b=e.target.closest('button');if(!b)return;DXTY=b.dataset.k;[].forEach.call(T.children,function(x){x.classList.toggle('on',x===b)})}}
 function dxAdd(){var d=DXD;if(!d)return;var m=$('dxM').value.trim();if(!DXTY){toast('유형을 골라주세요');return}if(!m){toast('관심 이유를 한 줄 적어주세요');return}var b=$('dxAdd');b.disabled=true;
   post({a:'wadd',tk:d.t,memo:m,ty:DXTY}).then(function(j){b.disabled=false;if(j.ok){toast(j.msg);dxClose();CAL=null;loadWatch()}else toast(j.err||'저장 실패')}).catch(function(e){b.disabled=false;if(e.message!=='auth')toast('저장하지 못했어요')})}
-</script>
-<script>
+
 /* 시안 B · 라임이 표정과 한마디 */
 (function(){var I='#0B1F12';
   var EY={n:'<rect x="33" y="50" width="8" height="17" rx="4" fill="'+I+'"/><rect x="58" y="44" width="8" height="17" rx="4" fill="'+I+'"/>',
@@ -1271,15 +1271,13 @@ function dxAdd(){var d=DXD;if(!d)return;var m=$('dxM').value.trim();if(!DXTY){to
     if(PRIV)t=t.replace(/<b>[^<]*<\/b>/,'오늘');
     $('bEye').innerHTML=EY[k];var b=$('bub');b.innerHTML=t;requestAnimationFrame(function(){b.classList.add('on')})}
   var _rh=renderHome;renderHome=function(){_rh();buddy()};if(M)buddy()})();
-</script>
-<script>
+
 /* 4단계 · 탭으로 쓰는 줄(div)도 키보드로 열 수 있게 */
 (function(){function mark(){[].forEach.call(document.querySelectorAll('#sc div[onclick],#sc li[onclick]'),function(el){if(!el.hasAttribute('tabindex')){el.tabIndex=0;el.setAttribute('role','button')}})}
   document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.getAttribute&&e.target.getAttribute('role')==='button'&&e.target.tagName!=='BUTTON'){e.preventDefault();e.target.click()}
     if(e.key==='Escape'){var m=document.querySelector('.md.on');if(m){if(m.id==='md')cl();else m.classList.remove('on')}}});
   new MutationObserver(mark).observe(document.getElementById('sc'),{childList:true,subtree:true});mark()})();
-</script>
-<script>
+
 /* 바텀시트를 손가락으로 내려서 닫기 */
 (function(){
   function closeMd(md){if(md.id==='md')cl();else md.classList.remove('on')}
