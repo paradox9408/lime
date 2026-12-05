@@ -496,6 +496,12 @@ h1,h2,h3,h4{text-wrap:balance}
 .cta.ghost2{background:var(--card);color:var(--tx)}.cta.dgr{background:var(--up);color:#fff}
 #qI{margin-top:4px}#mdq h3{margin-bottom:8px}
 @media (prefers-reduced-motion:reduce){.fdin{animation:none}}
+
+.bing{display:inline-block;vertical-align:middle;font-size:11px;font-weight:700;color:var(--key-tx);background:var(--key-soft);border-radius:999px;padding:3px 8px;margin-left:4px}
+.bcd{font-size:13px;color:var(--tx2);margin:6px 0 0;padding:10px 12px;background:var(--card);border-radius:12px}.bcd b{color:var(--tx)}.bcd span{display:block;font-size:11.5px;color:var(--mu);margin-top:2px}
+.bpv{display:flex;justify-content:space-between;gap:8px;margin-top:14px;padding:12px 14px;background:var(--card);border-radius:12px;font-size:13.5px;color:var(--tx2)}.bpv:empty{display:none}.bpv b{color:var(--tx)}.bpv b.dn{color:var(--up)}
+.btl{margin-top:14px}
+#p_ast{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -732,6 +738,8 @@ h1,h2,h3,h4{text-wrap:balance}
       <label class="fl">생활비 <span class="opt" id="bLT"></span></label><div class="lvg" id="bLV"></div>
       <div class="two"><div><label class="fl" for="b_save">적금</label><input class="in" id="b_save" inputmode="numeric" autocomplete="off"></div><div><label class="fl" for="b_inv">투자</label><input class="in" id="b_inv" inputmode="numeric" autocomplete="off"></div></div>
       <div class="two"><div><label class="fl" for="b_emg">비상금</label><input class="in" id="b_emg" inputmode="numeric" autocomplete="off"></div><div><label class="fl" for="b_div">배당·분배금</label><input class="in" id="b_div" inputmode="numeric" autocomplete="off"></div></div>
+      <label class="fl" for="b_card">카드대금 <span class="opt">이번 사이클에 결제된 금액 · 참고용, 지출 합계엔 안 들어가요</span></label><input class="in" id="b_card" inputmode="numeric" autocomplete="off" data-w>
+      <div class="bpv" id="bPv"></div>
       <button class="cta" id="bGo" onclick="budGo()">저장</button>
     </div>
   </div>
@@ -1473,30 +1481,33 @@ var BK=[['live','생활비','var(--mu)'],['save','적금','#8B6FE8'],['inv','투
 var LVOP=false,PAYDAY=25;function ymNow(){var d=new Date();if(d.getDate()<PAYDAY)d=new Date(d.getFullYear(),d.getMonth()-1,1);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)}
 function ymSpan(ym){var y=+ym.slice(0,4),m=+ym.slice(5),n=m===12?1:m+1;return m+'/'+PAYDAY+'~'+n+'/'+(PAYDAY-1)}
 function budCard(){var w=$('budW'),B=(D&&D.bud)||{},cur=ymNow(),ym=cur,old=false;if(!(B[ym]&&B[ym].inc)){var pk=Object.keys(B).sort().filter(function(k){return k<cur&&B[k].inc}).pop();if(pk){ym=pk;old=true}}
-  var r=B[ym],mo=+ym.slice(5),h='<div class="sh"><h2>'+mo+'월 월급 돈 흐름</h2><button class="gedit" onclick="budOpen()">'+(r&&!old?'수정':'기록')+'</button></div><p class="bsp">'+ymSpan(ym)+(old?' · 지난 기록이에요. 이번 기록은 \'기록\'을 눌러 적어요':'')+'</p>';
+  var r=B[ym],mo=+ym.slice(5),h='<div class="sh"><h2>'+mo+'월 월급 돈 흐름'+(ym===cur?' <span class="bing">진행 중</span>':'')+'</h2><button class="gedit" onclick="budOpen()">'+(r&&!old?'수정':'기록')+'</button></div><p class="bsp">'+ymSpan(ym)+(old?' · 지난 기록이에요. 이번 기록은 \'기록\'을 눌러 적어요':'')+'</p>';
   if(!r||!r.inc){var pv=Object.keys(B).sort().pop();h+='<button class="gnone" onclick="budOpen()"><span>'+IC('wallet',22,'si')+'</span><div><b>이번 달 돈 흐름을 적어보세요</b><small>수입을 생활비·적금·투자·비상금으로 어떻게 나눴는지 기록해요'+(pv?' · 마지막 기록 '+(+pv.slice(5))+'월':'')+'</small></div><em>›</em></button>'}
   else{var used=0;BK.forEach(function(k){used+=r[k[0]]||0});var rest=r.inc-used;
-    h+='<div class="gtop"><b>'+won(r.inc)+'</b><span>수입</span><em>저축률 '+Math.round(((r.save||0)+(r.inv||0)+(r.emg||0))/r.inc*100)+'%</em></div>';
+    h+='<div class="gtop"><b>'+won(r.inc)+'</b><span>수입</span><em>저축률 '+Math.round(((r.save||0)+(r.inv||0))/r.inc*100)+'%</em></div>';
     h+='<div class="bbar">'+BK.map(function(k){var v=r[k[0]]||0;return v?'<i style="flex:'+v+';background:'+k[2]+'"></i>':''}).join('')+(rest>0?'<i style="flex:'+rest+';background:var(--card)"></i>':'')+'</div>';
     var pk=Object.keys(B).sort().filter(function(k){return k<ym}).pop(),pl=pk&&B[pk].lv,lvh='';
     if(r.lv){var rl=lvNorm(r.lv);pl=pl&&lvNorm(pl);r=Object.assign({},r,{lv:rl});var L=LVC.filter(function(c){return rl[c[0]]}).sort(function(a,b){return (a[2]>b[2]?1:a[2]<b[2]?-1:0)||rl[b[0]]-rl[a[0]]}),big=null,fx=0;L.forEach(function(c){if(c[2]==='f')fx+=rl[c[0]]});
       L.forEach(function(c){var v=r.lv[c[0]],p=pl&&pl[c[0]];if(p){var d=(v/p-1)*100;if(Math.abs(d)>=15&&(!big||Math.abs(d)>Math.abs(big[1])))big=[c[0],d]}});
       lvh='<div class="lvd'+(LVOP?' on':'')+'" id="lvd"><p class="lvs">고정비 <b>'+won(fx)+'</b> · 변동비 <b>'+won((r.live||0)-fx)+'</b></p>'+L.map(function(c){var v=r.lv[c[0]];return '<div><span>'+IC(c[1],15)+c[0]+'</span><b>'+won(v)+'</b><em>'+Math.round(v/(r.live||1)*100)+'%</em></div>'}).join('')+(big?'<p>'+big[0]+' · 지난달보다 <b class="'+(big[1]>0?'up':'dn')+'">'+pc(big[1],0)+'</b></p>':'')+'</div>'}
-    h+='<div class="blg">'+BK.map(function(k){var v=r[k[0]]||0,ex=k[0]==='live'&&lvh;return '<div'+(ex?' class="lvt" onclick="LVOP=!LVOP;$(\'lvd\').classList.toggle(\'on\',LVOP)"':'')+'><span><i style="background:'+k[2]+'"></i>'+k[1]+(ex?' <u>항목별 ›</u>':'')+'</span><b>'+won(v)+'</b><em>'+Math.round(v/r.inc*100)+'%</em></div>'+(ex?lvh:'')}).join('')+'<div><span>'+(rest>=0?'남은 돈':'초과')+'</span><b class="'+(rest<0?'dn':'')+'">'+won(Math.abs(rest))+'</b><em></em></div></div>'}
-  var ks=Object.keys(B).sort().slice(-6).filter(function(k){return B[k].inc}),y=ym.slice(0,4),dv=0;Object.keys(B).forEach(function(k){if(k.slice(0,4)===y)dv+=B[k].div||0});
+    h+='<div class="blg">'+BK.map(function(k){var v=r[k[0]]||0,ex=k[0]==='live'&&lvh;return '<div'+(ex?' class="lvt" onclick="LVOP=!LVOP;$(\'lvd\').classList.toggle(\'on\',LVOP)"':'')+'><span><i style="background:'+k[2]+'"></i>'+k[1]+(ex?' <u>항목별 ›</u>':'')+'</span><b>'+won(v)+'</b><em>'+Math.round(v/r.inc*100)+'%</em></div>'+(ex?lvh:'')}).join('')+'<div><span>'+(rest>=0?'남은 돈':'초과')+'</span><b class="'+(rest<0?'dn':'')+'">'+won(Math.abs(rest))+'</b><em></em></div></div>'+(r.card?'<p class="bcd">💳 카드대금 <b>'+won(r.card)+'</b> <span>전월 소비분 · 지출 합계 제외</span></p>':'')}
+  var ks=Object.keys(B).sort().filter(function(k){return B[k].inc&&k<=cur}).slice(-6),y=ym.slice(0,4),dv=0;Object.keys(B).forEach(function(k){if(k.slice(0,4)===y)dv+=B[k].div||0});
   var sub=[];if(ks.length>1){var a=0;ks.forEach(function(k){a+=B[k].inv||0});sub.push('최근 '+ks.length+'개월 평균 투자 <b>'+won(a/ks.length)+'</b>')}if(dv)sub.push(y+' 배당·분배금 <b>'+won(dv)+'</b>');
   if(sub.length)h+='<div class="gsub"><span>'+sub.join(' · ')+'</span></div>';h+=budTrend(B);w.innerHTML=h;var due=!(B[cur]&&B[cur].inc);w.classList.toggle('todo',due);if(due)$('budTop').appendChild(w);else $('p_ast').insertBefore(w,$('p_ast').querySelector('.foot'))}
-var LVC=[['관리비','home','f'],['보험','shield','f'],['구독료','tv','f'],['학자금 대출','cap','f'],['미용','cut','f'],['통신비','phone','f'],['식비','bowl','v'],['교통','train','v'],['쇼핑','bag','v'],['데이트·여가','heart','v'],['경조사·선물','gift','v'],['기타','box','v']],LVO={'주거':'관리비','통신·구독':'구독료'};
+var LVC=[['관리비','home','f'],['보험','shield','f'],['구독료','tv','f'],['학자금 대출','cap','f'],['미용','cut','f'],['통신비','phone','f'],['식비','bowl','v'],['교통','train','v'],['쇼핑','bag','v'],['데이트·여가','heart','v'],['경조사·선물','gift','v'],['의료·건강','med','v'],['생활·마트','cart','v'],['세금·기부','receipt','v'],['기타','box','v']],LVO={'주거':'관리비','통신·구독':'구독료'};
 function lvNorm(lv){var o={};Object.keys(lv||{}).forEach(function(k){var n=LVO[k]||k;o[n]=(o[n]||0)+lv[k]});return o}
 function lvSum(){var t=0;[].forEach.call($('bLV').querySelectorAll('input'),function(i){t+=wv(i.value)});$('bLT').textContent=t?'합계 '+fw(t)+'원':'';return t}
-function budFill(){var r=((D&&D.bud)||{})[$('bM').value]||{},lv=r.lv?lvNorm(r.lv):(r.live?{'기타':r.live}:{});['inc','save','inv','emg','div'].forEach(function(k){$('b_'+k).value=fw(r[k])});
+function budFill(){var r=((D&&D.bud)||{})[$('bM').value]||{},lv=r.lv?lvNorm(r.lv):(r.live?{'기타':r.live}:{});['inc','save','inv','emg','div','card'].forEach(function(k){$('b_'+k).value=fw(r[k])});
   function grp(g){return LVC.filter(function(c){return c[2]===g}).map(function(c){return '<div><small>'+IC(c[1],13)+c[0]+'</small><input class="in" data-w data-c="'+c[0]+'" inputmode="numeric" autocomplete="off" value="'+fw(lv[c[0]])+'" oninput="lvSum()"></div>'}).join('')}
-  $('bLV').innerHTML='<p class="lvh">고정비 <button onclick="lvPrev()">지난달 고정비 불러오기</button></p>'+grp('f')+'<p class="lvh">변동비</p>'+grp('v');lvSum()}
+  $('bLV').innerHTML='<p class="lvh">고정비 <button onclick="lvPrev()">지난달 고정비 불러오기</button></p>'+grp('f')+'<p class="lvh">변동비</p>'+grp('v');lvSum();budPv()}
 function lvPrev(){var B=(D&&D.bud)||{},ym=$('bM').value,pk=Object.keys(B).sort().filter(function(k){return k<ym&&B[k].lv}).pop();if(!pk){toast('불러올 지난 기록이 없어요');return}var lv=lvNorm(B[pk].lv);
   [].forEach.call($('bLV').querySelectorAll('input'),function(i){var c=LVC.filter(function(x){return x[0]===i.dataset.c})[0];if(c&&c[2]==='f'&&lv[c[0]])i.value=fw(lv[c[0]])});lvSum();toast((+pk.slice(5))+'월 고정비를 불러왔어요')}
 function budOpen(){$('bM').value=ymNow();$('bM').onchange=budFill;budFill();$('md12').classList.add('on')}
-function budGo(){var b=$('bGo'),o={a:'budset',ym:$('bM').value};['inc','save','inv','emg','div'].forEach(function(k){o[k]=wv($('b_'+k).value)});o.lv={};[].forEach.call($('bLV').querySelectorAll('input'),function(i){var v=wv(i.value);if(v)o.lv[i.dataset.c]=v});o.live=lvSum();
-  if(!o.inc){toast('수입을 넣어주세요');return}b.disabled=true;post(o).then(function(j){b.disabled=false;if(j.ok){$('md12').classList.remove('on');toast(j.msg);reloadAll(true)}else toast(j.err||'저장 실패')}).catch(function(e){b.disabled=false;if(e.message!=='auth')toast('저장하지 못했어요')})}
+function budGo(){var b=$('bGo'),o={a:'budset',ym:$('bM').value};['inc','save','inv','emg','div','card'].forEach(function(k){o[k]=wv($('b_'+k).value)});o.lv={};[].forEach.call($('bLV').querySelectorAll('input'),function(i){var v=wv(i.value);if(v)o.lv[i.dataset.c]=v});o.live=lvSum();
+  if(!o.inc){toast('수입을 넣어주세요');return}b.disabled=true;post(o).then(function(j){b.disabled=false;if(j.ok){$('md12').classList.remove('on');toast(j.msg);var rec={};['inc','live','save','inv','emg','div','card'].forEach(function(k){if(o[k]>0)rec[k]=o[k]});if(Object.keys(o.lv).length)rec.lv=o.lv;D.bud=D.bud||{};D.bud[o.ym]=rec;sset('lime_d',JSON.stringify(D));budCard();savCard();if(M)goal(M);reloadAll(true)}else toast(j.err||'저장 실패')}).catch(function(e){b.disabled=false;if(e.message!=='auth')toast('저장하지 못했어요')})}
+function budPv(){var g=function(k){return wv($('b_'+k).value)},inc=g('inc'),lv=lvSum(),used=lv+g('save')+g('inv')+g('emg'),rest=inc-used,el=$('bPv');if(!inc){el.innerHTML='';return}
+  el.innerHTML='<span>'+(rest>=0?'남은 돈':'초과')+' <b class="'+(rest<0?'dn':'')+'">'+fw(Math.abs(rest))+'원</b></span><span>저축률 <b>'+Math.round((g('save')+g('inv'))/inc*100)+'%</b></span>'}
+document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('#md12'))budPv()});
 
 /* 적금·예금 */
 function savAuto(){var S=D&&D.sav,B=(D&&D.bud)||{},a=0;if(!S)return 0;Object.keys(B).forEach(function(k){if(k>S.d)a+=(B[k].save||0)+(B[k].emg||0)});return a}
@@ -1510,10 +1521,10 @@ function savOpen(){var S=D&&D.sav;$('svL').innerHTML='';(S&&S.list.length?S.list
 function savGo(){var L=[].map.call($('svL').children,function(r){var i=r.querySelectorAll('input');return {n:i[0].value.trim(),b:wv(i[1].value)}}).filter(function(x){return x.n});
   var b=$('svGo');b.disabled=true;post({a:'savset',list:L}).then(function(j){b.disabled=false;if(j.ok){$('md13').classList.remove('on');toast(j.msg);reloadAll(true)}else toast(j.err||'저장 실패')}).catch(function(e){b.disabled=false;if(e.message!=='auth')toast('저장하지 못했어요')})}
 /* 돈 흐름 추이 */
-function budTrend(B){var ks=Object.keys(B).sort().filter(function(k){return B[k].inc}).slice(-12);if(ks.length<2)return '';var mx=0;ks.forEach(function(k){mx=Math.max(mx,B[k].inc)});
+function budTrend(B){var cy=ymNow(),ks=Object.keys(B).sort().filter(function(k){return B[k].inc&&k<=cy}).slice(-12);if(ks.length<2)return '';var mx=0;ks.forEach(function(k){mx=Math.max(mx,B[k].inc)});
   var bars=ks.map(function(k){var r=B[k];return '<div><span>'+BK.map(function(c){var v=r[c[0]]||0;return v?'<i style="height:'+(v/mx*100).toFixed(1)+'%;background:'+c[2]+'"></i>':''}).join('')+'</span><small>'+(+k.slice(5))+'</small></div>'}).join('');
-  var n=ks.length,pts=ks.map(function(k,i){var r=B[k],sr=((r.save||0)+(r.inv||0)+(r.emg||0))/r.inc;return ((i+0.5)/n*100).toFixed(1)+','+(100-Math.min(1,sr)*100).toFixed(1)}).join(' ');
-  var last=B[ks[n-1]],lr=Math.round(((last.save||0)+(last.inv||0)+(last.emg||0))/last.inc*100);
+  var n=ks.length,pts=ks.map(function(k,i){var r=B[k],sr=((r.save||0)+(r.inv||0))/r.inc;return ((i+0.5)/n*100).toFixed(1)+','+(100-Math.min(1,sr)*100).toFixed(1)}).join(' ');
+  var last=B[ks[n-1]],lr=Math.round(((last.save||0)+(last.inv||0))/last.inc*100);
   return '<div class="btr">'+bars+'<div class="btg"><i style="top:0"><em>100%</em></i><i style="top:50%"><em>50%</em></i></div><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="var(--tx)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></div><p class="btl"><span><i></i>저축률 (최근 '+lr+'% · 점선 눈금)</span><span>막대: 생활비·적금·투자·비상금</span></p>'}
 
 /* 원 단위 입력: 쉼표 자동 */
@@ -1534,6 +1545,10 @@ function gtabs(){var y=$('ygW'),g=$('goalW'),on=y.dataset.on==='1';$('gtabw').st
   if(!on){g.style.display='';y.style.display='none';return}var t=GT==='y'?'y':'g';g.style.display=t==='g'?'':'none';y.style.display=t==='y'?'':'none';
   [].forEach.call($('gtab').children,function(b){b.classList.toggle('on',b.dataset.v===t)})}
 $('gtab').onclick=function(e){var b=e.target.closest('button');if(!b)return;GT=b.dataset.v;sset('lime_gt',GT);gtabs();var el=$(GT==='y'?'ygW':'goalW');el.classList.remove('fdin');void el.offsetWidth;el.classList.add('fdin')};
+
+ICP.med='<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/>';
+ICP.cart='<circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 11h11L21 8H6.3"/>';
+ICP.receipt='<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>';
 </script>
 </body>
 </html>
