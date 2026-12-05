@@ -476,6 +476,8 @@ h1,h2,h3,h4{text-wrap:balance}
 .two>div,.lvg>div{min-width:0}
 .sheet .in{min-width:0;max-width:100%;box-sizing:border-box}
 .sheet input[type=month]{-webkit-appearance:none;appearance:none;display:block;min-height:46px}
+.lvg .lvh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;color:var(--tx2);margin:8px 2px 0}.lvh button{border:0;background:var(--key-soft);color:var(--key-tx);font-size:12px;font-weight:700;border-radius:999px;padding:6px 10px;font-family:inherit;cursor:pointer}
+.lvd .lvs{font-size:12.5px;color:var(--tx2);margin:6px 0 2px}
 </style>
 </head>
 <body>
@@ -1454,17 +1456,21 @@ function budCard(){var w=$('budW'),B=(D&&D.bud)||{},cur=ymNow(),ym=cur,old=false
     h+='<div class="gtop"><b>'+won(r.inc)+'</b><span>수입</span><em>저축률 '+Math.round(((r.save||0)+(r.inv||0)+(r.emg||0))/r.inc*100)+'%</em></div>';
     h+='<div class="bbar">'+BK.map(function(k){var v=r[k[0]]||0;return v?'<i style="flex:'+v+';background:'+k[2]+'"></i>':''}).join('')+(rest>0?'<i style="flex:'+rest+';background:var(--card)"></i>':'')+'</div>';
     var pk=Object.keys(B).sort().filter(function(k){return k<ym}).pop(),pl=pk&&B[pk].lv,lvh='';
-    if(r.lv){var L=LVC.filter(function(c){return r.lv[c[0]]}).sort(function(a,b){return r.lv[b[0]]-r.lv[a[0]]}),big=null;
+    if(r.lv){var rl=lvNorm(r.lv);pl=pl&&lvNorm(pl);r=Object.assign({},r,{lv:rl});var L=LVC.filter(function(c){return rl[c[0]]}).sort(function(a,b){return (a[2]>b[2]?1:a[2]<b[2]?-1:0)||rl[b[0]]-rl[a[0]]}),big=null,fx=0;L.forEach(function(c){if(c[2]==='f')fx+=rl[c[0]]});
       L.forEach(function(c){var v=r.lv[c[0]],p=pl&&pl[c[0]];if(p){var d=(v/p-1)*100;if(Math.abs(d)>=15&&(!big||Math.abs(d)>Math.abs(big[1])))big=[c[0],d]}});
-      lvh='<div class="lvd" id="lvd">'+L.map(function(c){var v=r.lv[c[0]];return '<div><span>'+c[1]+' '+c[0]+'</span><b>'+won(v)+'</b><em>'+Math.round(v/(r.live||1)*100)+'%</em></div>'}).join('')+(big?'<p>'+big[0]+' · 지난달보다 <b class="'+(big[1]>0?'up':'dn')+'">'+pc(big[1],0)+'</b></p>':'')+'</div>'}
+      lvh='<div class="lvd" id="lvd"><p class="lvs">고정비 <b>'+won(fx)+'</b> · 변동비 <b>'+won((r.live||0)-fx)+'</b></p>'+L.map(function(c){var v=r.lv[c[0]];return '<div><span>'+c[1]+' '+c[0]+'</span><b>'+won(v)+'</b><em>'+Math.round(v/(r.live||1)*100)+'%</em></div>'}).join('')+(big?'<p>'+big[0]+' · 지난달보다 <b class="'+(big[1]>0?'up':'dn')+'">'+pc(big[1],0)+'</b></p>':'')+'</div>'}
     h+='<div class="blg">'+BK.map(function(k){var v=r[k[0]]||0,ex=k[0]==='live'&&lvh;return '<div'+(ex?' class="lvt" onclick="$(\'lvd\').classList.toggle(\'on\')"':'')+'><span><i style="background:'+k[2]+'"></i>'+k[1]+(ex?' <u>항목별 ›</u>':'')+'</span><b>'+won(v)+'</b><em>'+Math.round(v/r.inc*100)+'%</em></div>'+(ex?lvh:'')}).join('')+'<div><span>'+(rest>=0?'남은 돈':'초과')+'</span><b class="'+(rest<0?'dn':'')+'">'+won(Math.abs(rest))+'</b><em></em></div></div>'}
   var ks=Object.keys(B).sort().slice(-6).filter(function(k){return B[k].inc}),y=ym.slice(0,4),dv=0;Object.keys(B).forEach(function(k){if(k.slice(0,4)===y)dv+=B[k].div||0});
   var sub=[];if(ks.length>1){var a=0;ks.forEach(function(k){a+=B[k].inv||0});sub.push('최근 '+ks.length+'개월 평균 투자 <b>'+won(a/ks.length)+'</b>')}if(dv)sub.push(y+' 배당·분배금 <b>'+won(dv)+'</b>');
   if(sub.length)h+='<div class="gsub"><span>'+sub.join(' · ')+'</span></div>';h+=budTrend(B);w.innerHTML=h}
-var LVC=[['주거','🏠'],['식비','🍚'],['교통','🚇'],['통신·구독','📱'],['쇼핑','🛍️'],['데이트·여가','💝'],['경조사·선물','🎁'],['기타','📦']];
+var LVC=[['관리비','🏠','f'],['보험','🛡️','f'],['구독료','📺','f'],['학자금 대출','🎓','f'],['미용','💇','f'],['통신비','📱','f'],['식비','🍚','v'],['교통','🚇','v'],['쇼핑','🛍️','v'],['데이트·여가','💝','v'],['경조사·선물','🎁','v'],['기타','📦','v']],LVO={'주거':'관리비','통신·구독':'구독료'};
+function lvNorm(lv){var o={};Object.keys(lv||{}).forEach(function(k){var n=LVO[k]||k;o[n]=(o[n]||0)+lv[k]});return o}
 function lvSum(){var t=0;[].forEach.call($('bLV').querySelectorAll('input'),function(i){t+=wv(i.value)});$('bLT').textContent=t?'합계 '+fw(t)+'원':'';return t}
-function budFill(){var r=((D&&D.bud)||{})[$('bM').value]||{},lv=r.lv||(r.live?{'기타':r.live}:{});['inc','save','inv','emg','div'].forEach(function(k){$('b_'+k).value=fw(r[k])});
-  $('bLV').innerHTML=LVC.map(function(c){return '<div><small>'+c[1]+' '+c[0]+'</small><input class="in" data-w data-c="'+c[0]+'" inputmode="numeric" autocomplete="off" value="'+fw(lv[c[0]])+'" oninput="lvSum()"></div>'}).join('');lvSum()}
+function budFill(){var r=((D&&D.bud)||{})[$('bM').value]||{},lv=r.lv?lvNorm(r.lv):(r.live?{'기타':r.live}:{});['inc','save','inv','emg','div'].forEach(function(k){$('b_'+k).value=fw(r[k])});
+  function grp(g){return LVC.filter(function(c){return c[2]===g}).map(function(c){return '<div><small>'+c[1]+' '+c[0]+'</small><input class="in" data-w data-c="'+c[0]+'" inputmode="numeric" autocomplete="off" value="'+fw(lv[c[0]])+'" oninput="lvSum()"></div>'}).join('')}
+  $('bLV').innerHTML='<p class="lvh">고정비 <button onclick="lvPrev()">지난달 고정비 불러오기</button></p>'+grp('f')+'<p class="lvh">변동비</p>'+grp('v');lvSum()}
+function lvPrev(){var B=(D&&D.bud)||{},ym=$('bM').value,pk=Object.keys(B).sort().filter(function(k){return k<ym&&B[k].lv}).pop();if(!pk){toast('불러올 지난 기록이 없어요');return}var lv=lvNorm(B[pk].lv);
+  [].forEach.call($('bLV').querySelectorAll('input'),function(i){var c=LVC.filter(function(x){return x[0]===i.dataset.c})[0];if(c&&c[2]==='f'&&lv[c[0]])i.value=fw(lv[c[0]])});lvSum();toast((+pk.slice(5))+'월 고정비를 불러왔어요')}
 function budOpen(){$('bM').value=ymNow();$('bM').onchange=budFill;budFill();$('md12').classList.add('on')}
 function budGo(){var b=$('bGo'),o={a:'budset',ym:$('bM').value};['inc','save','inv','emg','div'].forEach(function(k){o[k]=wv($('b_'+k).value)});o.lv={};[].forEach.call($('bLV').querySelectorAll('input'),function(i){var v=wv(i.value);if(v)o.lv[i.dataset.c]=v});o.live=lvSum();
   if(!o.inc){toast('수입을 넣어주세요');return}b.disabled=true;post(o).then(function(j){b.disabled=false;if(j.ok){$('md12').classList.remove('on');toast(j.msg);reloadAll(true)}else toast(j.err||'저장 실패')}).catch(function(e){b.disabled=false;if(e.message!=='auth')toast('저장하지 못했어요')})}
