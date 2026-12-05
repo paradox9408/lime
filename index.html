@@ -432,6 +432,20 @@ h1,h2,h3,h4{text-wrap:balance}
 
 .lt i.hs{background:#FFF4D6;color:#9A6B00}
 @media (prefers-color-scheme:dark){.lt i.hs{background:#3A2A10;color:#FFD08A}}
+
+/* 연간 투자 수익 */
+.ygm{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:96px;margin:14px 0 4px;align-items:end}
+.ygm div{display:flex;flex-direction:column;align-items:center;height:100%}
+.ygm span{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.ygm span i{display:block;width:70%;max-width:16px;border-radius:4px 4px 2px 2px;background:var(--key-soft)}
+.ygm span i.neg{background:rgba(49,130,246,.35)}
+.ygm .cur span i{background:var(--key)}
+.ygm small{font-size:10px;color:var(--mu);margin-top:4px;height:14px}
+.ygm .cur small{color:var(--key-tx);font-weight:800}
+.ygm>s{position:absolute;left:0;right:0;border-top:1.5px dashed var(--mu);opacity:.5}
+.ygn{display:block;width:100%;border:1.5px dashed var(--ln);background:none;border-radius:12px;padding:10px;font-size:13px;font-weight:700;color:var(--key-tx);margin-top:12px;cursor:pointer;font-family:inherit}
+.ygx{font-size:12px;color:var(--mu);margin:10px 0 0}
+.ygm>s:after{content:"목표";position:absolute;right:0;top:-15px;font-size:10px;color:var(--mu)}
 </style>
 </head>
 <body>
@@ -494,6 +508,7 @@ h1,h2,h3,h4{text-wrap:balance}
       </div>
       <div class="pad acc" id="accW" style="display:none"><div class="sh"><h2>내 전체 자산</h2><span class="mu2" id="accT"></span></div><div class="acct" id="accTot"></div><div class="wbar" id="accBar"></div><div id="accL"></div><button class="ptc" id="ptc" onclick="ptcOpen()"></button></div>
       <div class="pad goal" id="goalW"></div>
+      <div class="pad goal" id="ygW" style="display:none"></div>
       <div class="band"></div>
       <button class="qt" id="qt" onclick="nextQuote()"><span id="qtT"></span><small id="qtA"></small></button>
       <p class="foot">시세는 지연될 수 있어요. 지지·저항과 플랜은 참고용이며 매매 신호가 아니에요. 수수료, 세금, 환전 비용은 빠져 있어요.</p>
@@ -649,6 +664,19 @@ h1,h2,h3,h4{text-wrap:balance}
       <div class="seg" id="gP"><button data-v="true">연금 포함</button><button data-v="false">미국주식만</button></div>
       <button class="cta" id="gGo" onclick="goalGo()">저장</button>
       <p class="hint">예상 도달 시점은 가정 수익률로 계산한 참고값이에요</p>
+    </div>
+  </div>
+
+  <div class="md" id="md10" onclick="if(event.target===this)this.classList.remove('on')">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="grab"></div>
+      <h3>연간 수익 목표</h3>
+      <p class="sub">한 해 동안 투자로 벌고 싶은 금액이에요. 새로 넣은 돈은 빼고 계산해요</p>
+      <label class="fl">연도</label>
+      <div class="seg" id="ygY"></div>
+      <label class="fl" for="ygA">목표 수익 (만 원)</label><input class="in" id="ygA" name="ygA" autocomplete="off" inputmode="numeric" placeholder="예: 1000">
+      <button class="cta" id="ygGo" onclick="ygGo()">저장</button>
+      <p class="hint">미국주식 기준 · 연초 평가액 대비 늘어난 금액에서 그해 새로 넣은 돈을 빼요 · 환율 변화도 포함돼요</p>
     </div>
   </div>
 
@@ -812,7 +840,7 @@ function renderHome(){var m=M;
   var hp=$('hP');hp.innerHTML='수익 '+(m.pl>=0?'▲':'▼')+' <span class="amt">$'+f(Math.abs(m.pl),0)+'</span>&nbsp;'+pc(m.ret*100);hp.className='pill '+(m.pl>=0?'pu':'pd');
   var ms=LV&&LV.ms,sl=!ms?'':ms.s==='regular'?'정규장 · 실시간':ms.s==='pre-market'?'프리장 · 전일 종가 기준':ms.s==='post-market'?'애프터 · 정규장 종가 기준':ms.hol?'휴장 · '+ms.hol:'장 마감 · 종가 기준';
   $('hD').innerHTML=(ms&&ms.s==='regular'?'오늘':'전일')+' <b class="'+(m.day>=0?'tu':'td')+'">'+ar(m.day)+' <span class="amt">$'+f(Math.abs(m.day),0)+'</span>&nbsp;'+pc(m.dayP)+'</b>'+(sl?'<span class="ses'+(ms.s==='regular'?' on':'')+'">'+sl+'</span>':'');
-  heat();accounts(m);goal(m);badgeCard();
+  heat();accounts(m);goal(m);ygCard();badgeCard();
   spark(m);
   var x=m.idx;function ix(id,o,dg){$(id).textContent=o&&o.p?f(o.p,dg):'-';var e=$(id+'c');if(o&&o.cp!=null){e.className=c(o.cp);e.textContent=ar(o.cp)+' '+Math.abs(o.cp*100).toFixed(1)+'%'}}
   ix('iN',x.ndx,0);ix('iS',x.spx,0);ix('iV',x.vix,1);
@@ -1334,6 +1362,27 @@ function dxAdd(){var d=DXD;if(!d)return;var m=$('dxM').value.trim();if(!DXTY){to
     sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end);
   });
 })();
+
+/* 연간 투자 수익 목표 */
+var YGY=null;
+function ygCard(){var w=$('ygW'),g=D.yg;if(!g||g.prof==null){w.style.display='none';return}w.style.display='';
+  var y=g.y,a=g.amt,p=g.prof,mo=g.mo||[],cm=new Date().getMonth()+1,h='<div class="sh"><h2>'+y+' 투자 수익</h2><button class="gedit" onclick="ygOpen()">'+(a?'수정':'목표 정하기')+'</button></div>';
+  h+='<div class="gtop"><b class="'+(p<0?'dn':'')+'">'+(p<0?'−':'')+won(Math.abs(p))+'</b>'+(a?'<span>/ '+won(a)+'</span><em>'+(p/a*100).toFixed(1)+'%</em>':'')+'</div>';
+  if(a)h+='<div class="gbar"><i style="width:'+Math.max(0,Math.min(100,p/a*100)).toFixed(1)+'%"></i>'+[25,50,75].map(function(q){return '<s style="left:'+q+'%"></s>'}).join('')+'</div>';
+  var mx=Math.max.apply(null,mo.map(function(v){return Math.abs(v||0)}).concat([a||0,1]));
+  h+='<div class="ygm">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(i){var v=mo[i-1],ht=v==null?0:Math.max(2,Math.abs(v)/mx*100);return '<div class="'+(i===cm?'cur':'')+'"><span><i class="'+(v!=null&&v<0?'neg':'')+'" style="height:'+ht.toFixed(0)+'%"></i></span><small>'+i+'</small></div>'}).join('')+(a?'<s style="bottom:'+(a/mx*100*0.78+18).toFixed(0)+'px"></s>':'')+'</div>';
+  var sub=[];if(a){var left=a-p,ml=12-cm;sub.push(left<=0?'🎉 목표 달성!':'남은 <b>'+won(left)+'</b>'+(ml>0?' · 월평균 <b>'+won(left/ml)+'</b> 필요':' · 이번 달이 마지막'))}
+  sub.push('실현 수익 '+(g.real<0?'−':'')+won(Math.abs(g.real||0)));if(g.start)sub.push(g.start+'부터 계산');
+  h+='<div class="gsub"><span>'+sub.join(' · ')+'</span></div>';
+  if(cm===12&&!g.next)h+='<button class="ygn" onclick="ygOpen('+(y+1)+')">'+(y+1)+'년 수익 목표 미리 정하기 ›</button>';else if(g.next)h+='<p class="ygx">'+(y+1)+'년 목표 '+won(g.next)+' · 1월 1일부터 시작해요</p>';
+  w.innerHTML=h}
+function ygOpen(y){var g=D.yg||{},cy=g.y||new Date().getFullYear();YGY=y||cy;
+  $('ygY').innerHTML=[cy,cy+1].map(function(v){return '<button data-v="'+v+'"'+(v===YGY?' class="on"':'')+'>'+v+'년</button>'}).join('');
+  function fill(){var v=YGY===cy?g.amt:g.next;$('ygA').value=v?Math.round(v/1e4):''}fill();
+  $('ygY').onclick=function(e){var b=e.target.closest('button');if(!b)return;YGY=+b.dataset.v;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});fill()};
+  $('md10').classList.add('on')}
+function ygGo(){var b=$('ygGo'),a=parseFloat(String($('ygA').value).replace(/[^\d.]/g,''))||0;b.disabled=true;
+  post({a:'ygset',y:String(YGY),amt:a*1e4}).then(function(j){b.disabled=false;if(j.ok){$('md10').classList.remove('on');toast(j.msg);reloadAll(true)}else toast(j.err||'저장 실패')}).catch(function(e){b.disabled=false;if(e.message!=='auth')toast('저장하지 못했어요')})}
 </script>
 </body>
 </html>
