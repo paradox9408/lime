@@ -446,6 +446,12 @@ h1,h2,h3,h4{text-wrap:balance}
 .ygn{display:block;width:100%;border:1.5px dashed var(--ln);background:none;border-radius:12px;padding:10px;font-size:13px;font-weight:700;color:var(--key-tx);margin-top:12px;cursor:pointer;font-family:inherit}
 .ygx{font-size:12px;color:var(--mu);margin:10px 0 0}
 .ygm>s:after{content:"목표";position:absolute;right:0;top:-15px;font-size:10px;color:var(--mu)}
+
+
+/* 월 돈 흐름 */
+.bbar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;margin:12px 0 10px}.bbar i{display:block}
+.blg div{display:flex;align-items:center;padding:7px 0;font-size:14px}.blg span{flex:1;color:var(--tx2)}.blg span i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}.blg b{font-weight:700}.blg em{font-style:normal;width:44px;text-align:right;font-size:12px;color:var(--mu)}
+#p_ast .pad.goal{padding-top:18px}
 </style>
 </head>
 <body>
@@ -506,9 +512,6 @@ h1,h2,h3,h4{text-wrap:balance}
         <ul class="leg" id="leg"></ul>
         <div class="note" id="wnote" style="display:none"></div>
       </div>
-      <div class="pad acc" id="accW" style="display:none"><div class="sh"><h2>내 전체 자산</h2><span class="mu2" id="accT"></span></div><div class="acct" id="accTot"></div><div class="wbar" id="accBar"></div><div id="accL"></div><button class="ptc" id="ptc" onclick="ptcOpen()"></button></div>
-      <div class="pad goal" id="goalW"></div>
-      <div class="pad goal" id="ygW" style="display:none"></div>
       <div class="band"></div>
       <button class="qt" id="qt" onclick="nextQuote()"><span id="qtT"></span><small id="qtA"></small></button>
       <p class="foot">시세는 지연될 수 있어요. 지지·저항과 플랜은 참고용이며 매매 신호가 아니에요. 수수료, 세금, 환전 비용은 빠져 있어요.</p>
@@ -517,7 +520,7 @@ h1,h2,h3,h4{text-wrap:balance}
     <!-- STOCKS -->
     <section class="pg" id="p_stk">
       <div class="pad">
-        <div class="seg" id="seg"><button class="on" data-v="hold">보유</button><button data-v="watch">관심</button><button data-v="disc">발굴</button></div>
+        <div class="seg" id="seg"><button class="on" data-v="hold">보유</button><button data-v="watch">관심</button><button data-v="disc">발굴</button><button data-v="hlt">건강</button></div>
         <div id="stkW" style="display:none">
           <button class="addw" onclick="wOpen()">＋ 관심종목 추가</button>
           <div id="wList"></div>
@@ -528,6 +531,13 @@ h1,h2,h3,h4{text-wrap:balance}
           <div id="dxB"></div>
           <p class="foot" style="padding:14px 0 0">S&amp;P 500 + 성장주 약 550개 · 매일 낮에 조금씩 갱신 · 주도력은 S&amp;P 500 대비 수익률 순위(1~99) · 참고용이며 매수 추천이 아니에요</p>
         </div>
+        <div id="stkH2" style="display:none">
+        <div class="seg" id="hseg"><button class="on" data-v="hold">보유</button><button data-v="watch">관심</button></div>
+        <div class="ern" id="ern" style="display:none"></div>
+        <div class="chips" style="margin-top:4px" id="hch"><button class="chip on" data-k="w">비중순</button><button class="chip" data-k="pe">PER 낮은순</button><button class="chip" data-k="dd">고점 대비 하락순</button></div>
+        <div id="hList"></div>
+        <p class="foot" style="padding:14px 0 0">Finnhub 무료 데이터 · 최근 공시 기준이라 실적 발표 직후가 가장 정확해요 · 매주 자동 저장</p>
+        </div>
         <div id="stkH">
         <div class="wq" id="wq"></div>
         <div class="chips" id="sch"><button class="chip on" data-k="val">평가금액순</button><button class="chip" data-k="dc">오늘 등락순</button><button class="chip" data-k="ret">수익률순</button><button class="chip" data-k="pl">손익순</button></div>
@@ -537,14 +547,12 @@ h1,h2,h3,h4{text-wrap:balance}
     </section>
 
     <!-- HEALTH -->
-    <section class="pg" id="p_hlt">
-      <div class="pad">
-        <div class="seg" id="hseg"><button class="on" data-v="hold">보유</button><button data-v="watch">관심</button></div>
-        <div class="ern" id="ern" style="display:none"></div>
-        <div class="chips" style="margin-top:4px" id="hch"><button class="chip on" data-k="w">비중순</button><button class="chip" data-k="pe">PER 낮은순</button><button class="chip" data-k="dd">고점 대비 하락순</button></div>
-        <div id="hList"></div>
-        <p class="foot" style="padding:14px 0 0">Finnhub 무료 데이터 · 최근 공시 기준이라 실적 발표 직후가 가장 정확해요 · 매주 자동 저장</p>
-      </div>
+    <section class="pg" id="p_ast">
+      <div class="pad acc" id="accW" style="display:none"><div class="sh"><h2>내 전체 자산</h2><span class="mu2" id="accT"></span></div><div class="acct" id="accTot"></div><div class="wbar" id="accBar"></div><div id="accL"></div><button class="ptc" id="ptc" onclick="ptcOpen()"></button></div>
+      <div class="pad goal" id="goalW"></div>
+      <div class="pad goal" id="ygW" style="display:none"></div>
+      <div class="pad goal" id="budW"></div>
+      <p class="foot">금액은 직접 입력한 기록이에요 · 매달 한 번 1분이면 충분해요</p>
     </section>
 
     <!-- CALENDAR -->
@@ -571,7 +579,7 @@ h1,h2,h3,h4{text-wrap:balance}
   <nav class="tb" id="tb">
     <button class="on" data-p="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</button>
     <button data-p="stk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-7"/></svg>종목</button>
-    <button data-p="hlt"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/><path d="M3.5 12h4l1.5-3 3 6 1.5-3h3"/></svg>건강</button>
+    <button data-p="ast"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg>자산</button>
     <button data-p="cal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>일정</button>
     <button data-p="nws"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg>뉴스</button>
   </nav>
@@ -667,6 +675,19 @@ h1,h2,h3,h4{text-wrap:balance}
     </div>
   </div>
 
+  <div class="md" id="md12" onclick="if(event.target===this)this.classList.remove('on')">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="grab"></div>
+      <h3>이번 달 돈 흐름</h3>
+      <p class="sub">들어온 돈을 어디에 나눴는지 적어요 (단위: 만 원)</p>
+      <label class="fl" for="bM">월</label><input class="in" id="bM" type="month">
+      <div class="two"><div><label class="fl" for="b_inc">수입</label><input class="in" id="b_inc" inputmode="numeric" autocomplete="off"></div><div><label class="fl" for="b_live">생활비</label><input class="in" id="b_live" inputmode="numeric" autocomplete="off"></div></div>
+      <div class="two"><div><label class="fl" for="b_save">적금</label><input class="in" id="b_save" inputmode="numeric" autocomplete="off"></div><div><label class="fl" for="b_inv">투자</label><input class="in" id="b_inv" inputmode="numeric" autocomplete="off"></div></div>
+      <div class="two"><div><label class="fl" for="b_emg">비상금</label><input class="in" id="b_emg" inputmode="numeric" autocomplete="off"></div><div><label class="fl" for="b_div">배당·분배금</label><input class="in" id="b_div" inputmode="numeric" autocomplete="off"></div></div>
+      <button class="cta" id="bGo" onclick="budGo()">저장</button>
+    </div>
+  </div>
+
   <div class="md" id="md10" onclick="if(event.target===this)this.classList.remove('on')">
     <div class="sheet" role="dialog" aria-modal="true">
       <div class="grab"></div>
@@ -732,7 +753,7 @@ h1,h2,h3,h4{text-wrap:balance}
 var API='https://script.google.com/macros/s/AKfycbyZIqiFgh-C_1v7vuxIvbFLXgLS-DvHw5_Qtne2bKJ6dEF8bI77yuXAD6B5lQjFCXfK-Q/exec';
 var MODE='login',CH=[],TOK=null,D=null,LV=null,NEWS=null,DONE=[false,false,false],SETUP=false,PIN1=null,BUSY=false,liveTimer=null;
 var COLS=['#0E8A3E','#3BE477','#A3EFBC','#9AA1AB','#C3C8CF','#E2E5E9','#EEF0F2'];
-var TT={home:'포트폴리오',stk:'종목',hlt:'종목 건강',cal:'일정',nws:'뉴스'};
+var TT={home:'포트폴리오',stk:'종목',ast:'자산',cal:'일정',nws:'뉴스'};
 function $(i){return document.getElementById(i)}
 function sget(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function sjson(k){try{return JSON.parse(sget(k)||'null')}catch(e){return null}}
@@ -791,7 +812,7 @@ function reloadAll(fresh){if(!TOK)return;if(fresh){if($('p_cal').classList.conta
   api('data',fresh?'&fresh=1':'').then(function(j){if(!j.ok)throw new Error(j.err||'data');D=j.d;DONE=(D.plan&&D.plan.done)||DONE;sset('lime_d',JSON.stringify(D));render();return live()})
   .catch(function(e){if(e.message==='auth')return;if(D){render();showErr('데이터를 못 불러왔어요','마지막 값('+(D.asOf||'')+')을 보여주는 중이에요');setStt((D.asOf||'')+' 기준 · 지연',true)}else showErr('서버에 연결하지 못했어요','인터넷 연결을 확인하고 다시 시도해 주세요')})
   .then(function(){ph.classList.remove('ld');rf.classList.remove('spin')});}
-function quick(){if(!TOK)return Promise.resolve();if((SEG==='watch'&&$('p_stk').classList.contains('on'))||(HSEG==='watch'&&$('p_hlt').classList.contains('on')))loadWatch();if($('p_cal').classList.contains('on')&&!CAL)loadCal();reloadAll(false);return new Promise(function(r){var t=setInterval(function(){if(!$('rf').classList.contains('spin')){clearInterval(t);r()}},150)})}
+function quick(){if(!TOK)return Promise.resolve();if((SEG==='watch'&&$('p_stk').classList.contains('on'))||(SEG==='hlt'&&HSEG==='watch'&&$('p_stk').classList.contains('on')))loadWatch();if($('p_cal').classList.contains('on')&&!CAL)loadCal();reloadAll(false);return new Promise(function(r){var t=setInterval(function(){if(!$('rf').classList.contains('spin')){clearInterval(t);r()}},150)})}
 (function(){var sc=$('sc'),pt=$('ptr'),y0=null,dy=0,busy=false,TH=70;
   sc.addEventListener('touchstart',function(e){if(busy||sc.scrollTop>0||document.querySelector('.md.on')){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
   sc.addEventListener('touchmove',function(e){if(y0===null)return;if(window._hsw){y0=null;pt.style.height='0';return}dy=e.touches[0].clientY-y0;if(dy<=0||sc.scrollTop>0){dy=0;pt.style.height='0';return}
@@ -800,7 +821,7 @@ function quick(){if(!TOK)return Promise.resolve();if((SEG==='watch'&&$('p_stk').
     if(dy*0.5>=TH*0.8){busy=true;pt.style.height='52px';pt.classList.add('spin');var t0=Date.now();
       function stop(){busy=false;pt.classList.remove('spin','rdy');pt.style.height='0';[].forEach.call(pt.children,function(d){d.classList.remove('on')})}
       quick().then(function(){var el=Date.now()-t0;setTimeout(stop,el<900?900-el:(900-el%900)%900)},function(){setTimeout(stop,900)})}else{pt.style.height='0';pt.classList.remove('rdy');[].forEach.call(pt.children,function(d){d.classList.remove('on')})}})})();
-(function(){var sc=$('sc'),ORD=['home','stk','hlt','cal','nws'],st=null,pend=null;
+(function(){var sc=$('sc'),ORD=['home','stk','ast','cal','nws'],st=null,pend=null;
   function flush(){if(pend){clearTimeout(pend.t);var f=pend.fn;pend=null;f()}}
   function clr(p){p.style.transition='';p.style.transform='';p.style.opacity=''}
   sc.addEventListener('touchstart',function(e){flush();var t=e.target;if(document.querySelector('.md.on')||t.closest('.sw,.spk,.sgc,.mcw,.mc,.chips,.tk,.seg,.spm,.lad')){st=null;return}
@@ -840,7 +861,7 @@ function renderHome(){var m=M;
   var hp=$('hP');hp.innerHTML='수익 '+(m.pl>=0?'▲':'▼')+' <span class="amt">$'+f(Math.abs(m.pl),0)+'</span>&nbsp;'+pc(m.ret*100);hp.className='pill '+(m.pl>=0?'pu':'pd');
   var ms=LV&&LV.ms,sl=!ms?'':ms.s==='regular'?'정규장 · 실시간':ms.s==='pre-market'?'프리장 · 전일 종가 기준':ms.s==='post-market'?'애프터 · 정규장 종가 기준':ms.hol?'휴장 · '+ms.hol:'장 마감 · 종가 기준';
   $('hD').innerHTML=(ms&&ms.s==='regular'?'오늘':'전일')+' <b class="'+(m.day>=0?'tu':'td')+'">'+ar(m.day)+' <span class="amt">$'+f(Math.abs(m.day),0)+'</span>&nbsp;'+pc(m.dayP)+'</b>'+(sl?'<span class="ses'+(ms.s==='regular'?' on':'')+'">'+sl+'</span>':'');
-  heat();accounts(m);goal(m);ygCard();badgeCard();
+  heat();accounts(m);goal(m);ygCard();budCard();badgeCard();
   spark(m);
   var x=m.idx;function ix(id,o,dg){$(id).textContent=o&&o.p?f(o.p,dg):'-';var e=$(id+'c');if(o&&o.cp!=null){e.className=c(o.cp);e.textContent=ar(o.cp)+' '+Math.abs(o.cp*100).toFixed(1)+'%'}}
   ix('iN',x.ndx,0);ix('iS',x.spx,0);ix('iV',x.vix,1);
@@ -1080,7 +1101,7 @@ $('nch').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;NK=b.d
 
 /* 탭 */
 function go(p){[].forEach.call(document.querySelectorAll('.pg'),function(x){x.classList.toggle('on',x.id==='p_'+p)});[].forEach.call(document.querySelectorAll('#tb button'),function(b){b.classList.toggle('on',b.dataset.p===p)});
-  $('ttl').textContent=TT[p];$('sc').scrollTop=0;sset('lime_tab',p);if(p==='nws'&&TOK)loadNews();if(p==='cal'&&TOK)loadCal();if(p==='stk'&&SEG==='watch'&&TOK)loadWatch();if(p==='stk'&&SEG==='disc'&&TOK)loadDX();if(p==='hlt'&&HSEG==='watch'&&TOK)loadWH()}
+  $('ttl').textContent=TT[p];$('sc').scrollTop=0;sset('lime_tab',p);if(p==='nws'&&TOK)loadNews();if(p==='cal'&&TOK)loadCal();if(p==='stk'&&SEG==='watch'&&TOK)loadWatch();if(p==='stk'&&SEG==='disc'&&TOK)loadDX();if(p==='stk'&&SEG==='hlt'&&HSEG==='watch'&&TOK)loadWH()}
 $('tb').onclick=function(e){var b=e.target.closest('button');if(b)go(b.dataset.p)};
 
 /* 월간 리포트 */
@@ -1137,7 +1158,7 @@ $('cch').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;CK=b.d
 /* 관심종목 */
 var SEG='hold',WL=sjson('lime_wl'),WI=null,WE=null,wtm=null,wseq=0,wbusy=0,wpre=0;
 $('seg').onclick=function(e){var b=e.target.closest('button');if(!b)return;SEG=b.dataset.v;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});
-  $('stkH').style.display=SEG==='hold'?'':'none';$('stkW').style.display=SEG==='watch'?'':'none';$('stkD').style.display=SEG==='disc'?'':'none';if(SEG==='watch')loadWatch();if(SEG==='disc')loadDX()};
+  $('stkH').style.display=SEG==='hold'?'':'none';$('stkW').style.display=SEG==='watch'?'':'none';$('stkD').style.display=SEG==='disc'?'':'none';$('stkH2').style.display=SEG==='hlt'?'':'none';if(SEG==='watch')loadWatch();if(SEG==='disc')loadDX();if(SEG==='hlt'){if(D)renderHealth();if(HSEG==='watch')loadWH()}};
 function loadWatch(){if(!WL)$('wList').innerHTML='<div class="sk"><i style="width:40%"></i><i style="width:80%;height:14px"></i></div>';else if(!$('wList').children.length)renderWatch();
   if(wbusy)return;wbusy=1;
   api('watch').then(function(j){wbusy=0;WL=j.ok?j.d:[];sset('lime_wl',JSON.stringify(WL));renderWatch();if(HSEG==='watch')renderHealth()}).catch(function(e){wbusy=0;if(e.message!=='auth'&&!WL)$('wList').innerHTML='<p class="empty">불러오지 못했어요</p>'})}
@@ -1383,6 +1404,24 @@ function ygOpen(y){var g=D.yg||{},cy=g.y||new Date().getFullYear();YGY=y||cy;
   $('md10').classList.add('on')}
 function ygGo(){var b=$('ygGo'),a=parseFloat(String($('ygA').value).replace(/[^\d.]/g,''))||0;b.disabled=true;
   post({a:'ygset',y:String(YGY),amt:a*1e4}).then(function(j){b.disabled=false;if(j.ok){$('md10').classList.remove('on');toast(j.msg);reloadAll(true)}else toast(j.err||'저장 실패')}).catch(function(e){b.disabled=false;if(e.message!=='auth')toast('저장하지 못했어요')})}
+
+
+/* 월 돈 흐름 */
+var BK=[['live','생활비','var(--mu)'],['save','적금','var(--s1)'],['inv','투자','var(--key)'],['emg','비상금','var(--s4)']];
+function ymNow(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)}
+function budCard(){var w=$('budW'),B=(D&&D.bud)||{},ym=ymNow(),r=B[ym],mo=+ym.slice(5),h='<div class="sh"><h2>'+mo+'월 돈 흐름</h2><button class="gedit" onclick="budOpen()">'+(r?'수정':'기록')+'</button></div>';
+  if(!r||!r.inc){var pv=Object.keys(B).sort().pop();h+='<button class="gnone" onclick="budOpen()"><span>💸</span><div><b>이번 달 돈 흐름을 적어보세요</b><small>수입을 생활비·적금·투자·비상금으로 어떻게 나눴는지 기록해요'+(pv?' · 마지막 기록 '+(+pv.slice(5))+'월':'')+'</small></div><em>›</em></button>'}
+  else{var used=0;BK.forEach(function(k){used+=r[k[0]]||0});var rest=r.inc-used;
+    h+='<div class="gtop"><b>'+won(r.inc)+'</b><span>수입</span><em>저축률 '+Math.round(((r.save||0)+(r.inv||0)+(r.emg||0))/r.inc*100)+'%</em></div>';
+    h+='<div class="bbar">'+BK.map(function(k){var v=r[k[0]]||0;return v?'<i style="flex:'+v+';background:'+k[2]+'"></i>':''}).join('')+(rest>0?'<i style="flex:'+rest+';background:var(--card)"></i>':'')+'</div>';
+    h+='<div class="blg">'+BK.map(function(k){var v=r[k[0]]||0;return '<div><span><i style="background:'+k[2]+'"></i>'+k[1]+'</span><b>'+won(v)+'</b><em>'+Math.round(v/r.inc*100)+'%</em></div>'}).join('')+'<div><span>'+(rest>=0?'남은 돈':'초과')+'</span><b class="'+(rest<0?'dn':'')+'">'+won(Math.abs(rest))+'</b><em></em></div></div>'}
+  var ks=Object.keys(B).sort().slice(-6).filter(function(k){return B[k].inc}),y=ym.slice(0,4),dv=0;Object.keys(B).forEach(function(k){if(k.slice(0,4)===y)dv+=B[k].div||0});
+  var sub=[];if(ks.length>1){var a=0;ks.forEach(function(k){a+=B[k].inv||0});sub.push('최근 '+ks.length+'개월 평균 투자 <b>'+won(a/ks.length)+'</b>')}if(dv)sub.push(y+' 배당·분배금 <b>'+won(dv)+'</b>');
+  if(sub.length)h+='<div class="gsub"><span>'+sub.join(' · ')+'</span></div>';w.innerHTML=h}
+function budFill(){var r=((D&&D.bud)||{})[$('bM').value]||{};['inc','live','save','inv','emg','div'].forEach(function(k){$('b_'+k).value=r[k]?Math.round(r[k]/1e4):''})}
+function budOpen(){$('bM').value=ymNow();$('bM').onchange=budFill;budFill();$('md12').classList.add('on')}
+function budGo(){var b=$('bGo'),o={a:'budset',ym:$('bM').value};['inc','live','save','inv','emg','div'].forEach(function(k){o[k]=(parseFloat(String($('b_'+k).value).replace(/[^\d.]/g,''))||0)*1e4});
+  if(!o.inc){toast('수입을 넣어주세요');return}b.disabled=true;post(o).then(function(j){b.disabled=false;if(j.ok){$('md12').classList.remove('on');toast(j.msg);reloadAll(true)}else toast(j.err||'저장 실패')}).catch(function(e){b.disabled=false;if(e.message!=='auth')toast('저장하지 못했어요')})}
 </script>
 </body>
 </html>
