@@ -512,6 +512,7 @@ h1,h2,h3,h4{text-wrap:balance}
 .isr{display:grid;grid-template-columns:1fr 1fr 44px;gap:6px;padding:10px 0;border-bottom:1px solid var(--ln)}.isr>input:first-child{grid-column:1/3}.isr button{grid-column:3;grid-row:1;border:0;background:none;color:var(--mu);font-size:16px;min-height:44px;cursor:pointer}.isr>:nth-child(3),.isr>:nth-child(5){grid-column:1}.isr>:nth-child(4),.isr>:nth-child(6){grid-column:2/4}.il{display:flex;flex-direction:column;gap:3px;min-width:0}.il small{font-size:12px;color:var(--mu);padding-left:2px}
 #p_ast,#p_home,#p_stk,#p_cal,#p_nws{padding-bottom:calc(160px + env(safe-area-inset-bottom))}
 .blg.ins em{width:68px}.blg.ins b{font-size:14px}.sgk span{white-space:nowrap}
+.imo{margin:8px 0 12px;font-size:12px;line-height:1.4;color:var(--mu)}
 </style>
 </head>
 <body>
@@ -1547,7 +1548,7 @@ function insCard(){var w=$('insW');if(!w)return;$('p_ast').insertBefore(w,$('p_a
   L.forEach(function(x){tot+=x.m||0;var d=insDd(x.e);if(d!=null&&d>=0&&(!nx||d<nx[1]))nx=[x,d]});
   var h='<div class="sh"><h2>내 보험</h2><button class="gedit" onclick="insOpen()">수정</button></div>';
   if(!L.length){w.innerHTML=h+'<button class="gnone" onclick="insOpen()"><span>'+IC('shield',22,'si')+'</span><div><b>가입한 보험을 적어보세요</b><small>월 보험료와 만기를 한눈에 보여줘요</small></div><em>›</em></button>';return}
-  h+='<div class="gtop"><b>월 '+fw(tot)+'원</b><span>고정 지출</span></div>'+(I.memo?'<p class="bsp">'+esc(I.memo)+'</p>':'');
+  h+='<div class="gtop"><b>월 '+fw(tot)+'원</b><span>고정 지출</span></div>'+(I.memo?'<p class="imo">'+esc(I.memo)+'</p>':'');
   if(nx)h+='<p class="bcd'+(nx[1]<=60?' soon':'')+'">⏰ 가장 가까운 만기 <b>'+esc(nx[0].n)+' D-'+nx[1]+'</b> <span>'+nx[0].e.replace(/-/g,'.')+'</span></p>';
   h+='<div class="blg ins">'+L.map(function(x){var d=insDd(x.e);return '<div><span>'+esc(x.n)+'<small>'+esc([x.co,x.cv].filter(Boolean).join(' · '))+'</small></span><b>'+fw(x.m)+'원</b><em>'+(d!=null&&d>=0&&d<=365?'D-'+d:(x.e?'~'+String(x.e).replace(/-/g,'.'):''))+'</em></div>'}).join('')+'</div>';w.innerHTML=h}
 function isRow(x){var d=document.createElement('div');d.className='isr';d.innerHTML='<input class="in" placeholder="보험 이름" maxlength="30" value="'+esc(x.n||'')+'"><button aria-label="삭제" onclick="this.parentNode.remove()">✕</button><label class="il"><small>보험사</small><input class="in" maxlength="20" value="'+esc(x.co||'')+'"></label><label class="il"><small>보장 (선택)</small><input class="in" maxlength="30" value="'+esc(x.cv||'')+'"></label><label class="il"><small>월 보험료 (원)</small><input class="in" inputmode="numeric" data-w value="'+fw(x.m)+'"></label><label class="il"><small>만기</small><input class="in" placeholder="2033-08" maxlength="10" value="'+esc(x.e||'')+'"></label>';$('isL').appendChild(d)}
