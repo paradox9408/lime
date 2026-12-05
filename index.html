@@ -514,6 +514,9 @@ h1,h2,h3,h4{text-wrap:balance}
 .blg.ins em{width:68px}.blg.ins b{font-size:14px}.sgk span{white-space:nowrap}
 .imo{margin:8px 0 12px;font-size:12px;line-height:1.4;color:var(--mu)}
 .bcd .ii{vertical-align:-2px;margin-right:5px;color:var(--mu)}
+.rk{margin-top:12px;padding:14px 16px;border-radius:20px;background:var(--card)}.rkh{margin:0 0 6px;font-size:14px;font-weight:700}.rkh span{font-size:12px;color:var(--mu);font-weight:500;margin-left:4px}
+.rkr{display:flex;gap:10px;align-items:flex-start;padding:7px 0}.rkr i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:6px;background:var(--key)}.rkr span{display:flex;flex-direction:column;min-width:0}.rkr b{font-size:14px;font-weight:700}.rkr small{font-size:12px;color:var(--mu);margin-top:2px;line-height:1.4}
+.rkr.warn i{background:var(--up)}.rkr.warn b{color:var(--up)}.rkr.mu i{background:var(--mu)}.rkr.go i{background:var(--down)}.rkr.go b{color:var(--down)}
 </style>
 </head>
 <body>
@@ -562,6 +565,7 @@ h1,h2,h3,h4{text-wrap:balance}
             <p class="sgf">내가 정한 규칙 · 주봉 확정 종가 기준 · 매매 신호 아님<br>매수 구간에서 잔고 업데이트로 QLD를 사면 단계가 자동 체크돼요</p>
           </details>
         </div>
+        <div class="rk" id="rkW"></div>
       </div>
       <button class="rcard bcard" id="bcard" style="display:none" onclick="openBadges()"><span><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><div><b id="bcT"></b><small>눌러서 내 뱃지 보기</small></div><em>›</em></button>
       <button class="rcard" id="rcard" style="display:none" onclick="openRpt(this.dataset.ym)"><span><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b id="rcT"></b><small>지난달 수익률과 QQQ 비교, 다음 달 일정</small></div><em>›</em></button>
@@ -965,7 +969,7 @@ function renderHome(){var m=M;
   ix('iN',x.ndx,0);ix('iS',x.spx,0);ix('iV',x.vix,1);
   if(x.vix&&x.vix.p){var v=x.vix.p,md=v<15?'평온':v<20?'보통':v<30?'불안':'공포';$('iV').innerHTML=f(v,1)+' <span class="mood">'+md+'</span>'}
   $('iF').textContent=f(m.fx,1);
-  plan();weights()}
+  plan();ruleCard();weights()}
 function won(n){n=Math.round(n);return Math.abs(n)>=1e8?parseFloat((n/1e8).toFixed(2))+'억 원':Math.round(n/1e4).toLocaleString()+'만 원'}
 var POPEN={},PA=null,PI=null;
 function penCalc(a){var v=a.cash,c=a.cash,inv=0,d=0;a.items.forEach(function(x){var p=x.p||x.avg,val=x.q*p;v+=val;c+=x.q*x.avg;inv+=x.q*x.avg;if(x.p&&x.dp!=null)d+=val-val/(1+x.dp)});return {v:v,c:c,pl:v-c,ret:inv?(v-c)/inv:0,d:d,dp:v-d?d/(v-d):0}}
@@ -1538,6 +1542,22 @@ function budPv(){var g=function(k){return wv($('b_'+k).value)},inc=g('inc'),lv=l
   el.innerHTML='<span>'+(rest>=0?'남은 돈':'초과')+' <b class="'+(rest<0?'dn':'')+'">'+fw(Math.abs(rest))+'원</b></span><span>저축률 <b>'+Math.round((sv+iv)/inc*100)+'%</b></span>'+(g('savx')+g('invx')?'<span>기존 현금 <b>'+fw(g('savx')+g('invx'))+'원</b> 제외</span>':'')}
 document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('#md12'))budPv()});
 
+/* 룰 지킴이 (투자 룰 v2: 5·6·7·9번) */
+var LEVT=/^(RAM|AMDL|TQQQ|SOXL|SQQQ|NVDL|TSLL|UPRO|TECL|FNGU|SSO|MSTU|CONL|QLD)$/;
+function ruleCard(){var w=$('rkW');if(!w||!M)return;var H=M.H,HL=D.health||{},R=[],now=new Date();
+  function row(st,t,d){R.push('<div class="rkr '+st+'"><i></i><span><b>'+t+'</b><small>'+d+'</small></span></div>')}
+  var p=H.filter(function(h){return h.t==='PLTR'})[0];if(p){var pw=p.w*100,ca=cashAvail();
+    if(pw>60)row('mu','팔란티어 '+pw.toFixed(1)+'%','밴드 50~60% 위 · 사지 않기');
+    else if(pw>=50)row('ok','팔란티어 '+pw.toFixed(1)+'%','밴드 안 · 평소처럼 소액 적립');
+    else row('go','팔란티어 '+pw.toFixed(1)+'%','밴드 아래 · 매수 구간'+(ca?' · 추천 '+won(ca/3):''))}
+  var hr=H.filter(function(h){var x=HL[h.t]||{};return h.t!=='QLD'&&(LEVT.test(h.t)||(x.mc!=null&&x.mc<50000))}),hw=hr.reduce(function(a,h){return a+h.w*100},0);
+  row(hw>10?'warn':'ok','고위험 '+hw.toFixed(1)+'% / 10%',hr.length?hr.map(function(h){return h.t}).join(' · '):'해당 종목 없음');
+  var lv=H.filter(function(h){return h.t!=='QLD'&&LEVT.test(h.t)});
+  row(lv.length?'warn':'ok','레버리지',lv.length?lv.map(function(h){return h.t}).join(' · ')+' 보유 중 · 추가 매수 금지':'개별·테마 레버리지 없음');
+  var ad=[];H.forEach(function(h){var L=(h.hist||[]).filter(function(x){return x[1]==='매수'&&x[3]<h.avg&&(now-new Date(x[0]))<90*864e5});if(!L.length)return;
+    var last=L.map(function(x){return x[0]}).sort().pop(),gap=Math.floor((now-new Date(last))/864e5);if(L.length>3||gap<14)ad.push(h.t+' '+L.length+'회'+(gap<14?' · '+(14-gap)+'일 뒤 가능':' · 횟수 초과'))});
+  row(ad.length?'warn':'ok','물타기 (90일 · 최대 3회 · 2주 간격)',ad.length?ad.join(' / '):'걸린 종목 없음');
+  w.innerHTML='<p class="rkh">룰 체크 <span>투자 룰 v2</span></p>'+R.join('')}
 /* 가용 예수금: 적금·예금 중 이름에 '예수금' */
 function cashAvail(){var S=D&&D.sav,t=0,h=0;if(!S||!S.list)return null;S.list.forEach(function(x){if(/예수금/.test(x.n)){t+=x.b;h=1}});return h?t:null}
 /* 내 보험 */
