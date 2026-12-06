@@ -1,0 +1,7 @@
+# 공개 저장소: Apps Script 사본(키·개인 데이터 포함 가능)은 절대 커밋하지 않음
+apps-script/
+*.gs
+# 개인 데이터
+*.csv
+.env*
+__pycache__/

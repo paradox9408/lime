@@ -1,0 +1,331 @@
+<div class="phone" id="ph">
+  <div class="scroll" id="sc">
+    <div class="top">
+      <div><h1 id="ttl">포트폴리오</h1><small id="stt"><i class="lv"></i>불러오는 중…</small></div>
+      <div style="display:flex;gap:8px"><button class="ic" aria-label="설정" onclick="openSet()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      <button class="ic" id="rf" aria-label="새로고침" onclick="quick()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button></div>
+    </div>
+    <div class="ptr" id="ptr" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="err" id="err" role="alert"><span><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></span><div><b id="errT">시세를 못 불러왔어요</b><small id="errS">마지막 값을 보여주는 중이에요</small></div><button onclick="reloadAll(true)">다시 시도</button></div>
+
+    <!-- HOME -->
+    <section class="pg on" id="p_home">
+      <div class="buddy" aria-hidden="true"><div class="bub" id="bub"></div><svg class="bsvg" viewBox="0 0 100 84"><circle cx="50" cy="92" r="50" fill="#1E9E4C"/><circle cx="50" cy="92" r="45" fill="#3BE477"/><g id="bEye"></g></svg></div>
+      <div class="hero">
+        <button class="eye" id="eye" onclick="togPriv(event)" aria-label="금액 가리기"></button>
+        <div class="l" id="hL">총 평가금액</div>
+        <div class="hcz" id="hC"></div>
+        <div class="v" id="hV">$0.00</div>
+        <div class="k" id="hK">-</div>
+        <div class="hchips"><div class="pill" id="hP">-</div><div class="today" id="hD">-</div></div>
+        <div class="spk" id="spk"><svg id="spks" viewBox="0 0 300 64" preserveAspectRatio="none"></svg><div class="tip" id="tip"></div></div>
+        <div class="cap"><span id="spA"></span><span id="spM"></span><span id="spB"></span></div>
+        <div class="spm" id="spm"><button class="on" data-v="v">금액</button><button data-v="q">vs QQQ</button><button data-v="s">vs SPY</button></div>
+      </div>
+      <div class="minis">
+        <div class="mini"><small>나스닥</small><b id="iN">-</b><em id="iNc"></em></div>
+        <div class="mini"><small>S&amp;P 500</small><b id="iS">-</b><em id="iSc"></em></div>
+        <div class="mini"><small>VIX</small><b id="iV">-</b><em id="iVc"></em></div>
+        <div class="mini"><small>원/달러</small><b id="iF">-</b><em style="color:var(--mu)">원</em></div>
+      </div>
+      <div class="pad plan-top">
+        <div class="sg" id="sg">
+          <div class="sgh"><span>조정장 매수 플랜</span><span class="mu2" id="sgA"></span></div>
+          <div class="sgb" id="sgb">-</div>
+          <div class="sgs" id="sgs"></div>
+          <div class="sgi" id="sgi" style="display:none"></div>
+          <p class="sgk" id="sgK"></p>
+          <div class="lad" id="lad"></div>
+          <details class="sgd"><summary>자세히 보기</summary>
+            <div class="sgc"><svg id="sgc" viewBox="0 0 320 120" preserveAspectRatio="none"></svg><div class="tip2" id="tip2"></div></div>
+            <div class="sgl"><span><i style="background:var(--tx)"></i>나스닥</span><span><i style="background:var(--key)"></i>50주선</span><span><i style="background:#B8BEC7"></i>120주선</span><span class="mu2">최근 60주</span></div>
+            <ul class="stp" id="stp"></ul>
+            <p class="sgf">내가 정한 규칙 · 주봉 확정 종가 기준 · 매매 신호 아님<br>매수 구간에서 잔고 업데이트로 QLD를 사면 단계가 자동 체크돼요</p>
+          </details>
+        </div>
+        <div class="rkc" id="rkW"></div>
+      </div>
+      <button class="rcard bcard" id="bcard" style="display:none" onclick="openBadges()"><span><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><div><b id="bcT"></b><small>눌러서 내 뱃지 보기</small></div><em>›</em></button>
+      <button class="rcard" id="rcard" style="display:none" onclick="openRpt(this.dataset.ym)"><span><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b id="rcT"></b><small>지난달 수익률과 QQQ 비교, 다음 달 일정</small></div><em>›</em></button>
+      <div class="pad hmap"><div class="sh"><h2>섹터 히트맵</h2><span class="mu2">오늘 미국 섹터 ETF</span></div><div class="heat" id="heat"></div></div>
+      <div class="band"></div>
+      <div class="pad"><p class="grp">내 자산 현황</p></div>
+      <div class="pad">
+        <div class="sh"><h2>비중</h2></div>
+        <div class="chips" id="wch"><button class="chip on" data-k="th">테마별</button><button class="chip" data-k="rl">역할별</button></div>
+        <div class="wbar" id="wbar"></div>
+        <ul class="leg" id="leg"></ul>
+        <div class="note" id="wnote" style="display:none"></div>
+      </div>
+      <div class="band"></div>
+      <button class="qt" id="qt" onclick="nextQuote()"><span id="qtT"></span><small id="qtA"></small></button>
+      <p class="foot">시세는 지연될 수 있어요. 지지·저항과 플랜은 참고용이며 매매 신호가 아니에요. 수수료, 세금, 환전 비용은 빠져 있어요.</p>
+    </section>
+
+    <!-- STOCKS -->
+    <section class="pg" id="p_stk">
+      <div class="pad">
+        <div class="seg" id="seg"><button class="on" data-v="hold">보유</button><button data-v="watch">관심</button><button data-v="disc">발굴</button><button data-v="hlt">건강</button></div>
+        <div id="stkW" style="display:none">
+          <button class="addw" onclick="wOpen()">＋ 관심종목 추가</button>
+          <div id="wList"></div>
+          <p class="foot" style="padding:14px 0 0">최대 20개 · 눌러서 자세히 보기 · 왼쪽으로 밀어서 삭제</p>
+        </div>
+        <div id="stkD" style="display:none">
+          <div class="dxs"><input class="in" id="dxQ" placeholder="티커로 코어 체크 · 예: VRT" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')dxGo()"><button onclick="dxGo()">확인</button></div>
+          <div id="dxB"></div>
+          <p class="foot" style="padding:14px 0 0">S&amp;P 500 + 성장주 약 550개 · 매일 낮에 조금씩 갱신 · 주도력은 S&amp;P 500 대비 수익률 순위(1~99) · 참고용이며 매수 추천이 아니에요</p>
+        </div>
+        <div id="stkH2" style="display:none">
+        <div class="seg" id="hseg"><button class="on" data-v="hold">보유</button><button data-v="watch">관심</button></div>
+        <div class="ern" id="ern" style="display:none"></div>
+        <div class="chips" style="margin-top:4px" id="hch"><button class="chip on" data-k="w">비중순</button><button class="chip" data-k="pe">PER 낮은순</button><button class="chip" data-k="dd">고점 대비 하락순</button></div>
+        <div id="hList"></div>
+        <p class="foot" style="padding:14px 0 0">Finnhub 무료 데이터 · 최근 공시 기준이라 실적 발표 직후가 가장 정확해요 · 매주 자동 저장</p>
+        </div>
+        <div id="stkH">
+        <div class="wq" id="wq"></div>
+        <div class="chips" id="sch"><button class="chip on" data-k="val">평가금액순</button><button class="chip" data-k="dc">오늘 등락순</button><button class="chip" data-k="ret">수익률순</button><button class="chip" data-k="pl">손익순</button></div>
+        <div id="allList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HEALTH -->
+    <section class="pg" id="p_ast">
+      <div id="budTop"></div>
+      <div class="pad gtabw" id="gtabw" style="display:none"><div class="seg" id="gtab"><button data-v="g">목표 자산</button><button data-v="y" id="gtabY">연간 수익</button></div></div>
+      <div class="pad goal" id="goalW"></div>
+      <div class="pad goal" id="ygW" style="display:none"></div>
+      <div class="pad acc" id="accW" style="display:none"><div class="sh"><h2>투자 자산</h2><span class="mu2" id="accT"></span></div><div class="acct" id="accTot"></div><div class="wbar" id="accBar"></div><div id="accL"></div><button class="ptc" id="ptc" onclick="ptcOpen()"></button></div>
+      <div class="pad goal" id="savW"></div>
+      <div class="pad goal" id="budW"></div>
+      <div class="pad goal" id="insW"></div>
+      <p class="foot">금액은 직접 입력한 기록이에요 · 매달 한 번 1분이면 충분해요</p>
+    </section>
+
+    <!-- CALENDAR -->
+    <section class="pg" id="p_cal">
+      <div class="pad">
+        <div class="chips" id="cch"><button class="chip on" data-k="all">전체</button><button class="chip" data-k="earn">실적</button><button class="chip" data-k="macro">경제지표</button><button class="chip" data-k="etc">휴장·만기</button></div>
+        <div id="cal"></div>
+        <p class="foot" style="padding:14px 0 0">시간은 모두 한국 시간 · 실적 시간은 장 전 07:00·장 후 16:30(미국 동부) 기준 추정 · 경제지표는 연준·노동부·상무부 공식 일정</p>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section class="pg" id="p_nws">
+      <div class="pad">
+        <div class="chips" id="nch"></div>
+        <ul class="nl" id="nws"></ul>
+        <p class="foot" style="padding:14px 0 0">구글 뉴스 해외 기사 · 제목 자동 번역 · 약 30분마다 갱신</p>
+      </div>
+    </section>
+  </div>
+
+  <button class="fab" id="fab" onclick="op()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>잔고 업데이트</button>
+
+  <nav class="tb" id="tb">
+    <button class="on" data-p="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</button>
+    <button data-p="stk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-7"/></svg>종목</button>
+    <button data-p="ast"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg>자산</button>
+    <button data-p="cal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>일정</button>
+    <button data-p="nws"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg>뉴스</button>
+  </nav>
+
+  <div class="md" id="md" onclick="if(event.target===this)cl()">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="grab"></div>
+      <h3>잔고 업데이트</h3>
+      <p class="sub">증권사 앱에 보이는 수량·평단만 그대로 입력하세요</p>
+      <label class="fl">종목</label>
+      <div class="tk" id="uSel"></div>
+      <div id="uNew" style="display:none">
+        <label class="fl" for="uT">티커</label>
+        <input class="in" id="uT" placeholder="예: NVDA" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false">
+        <div class="ninfo" id="uI"></div>
+        <label class="fl">테마 <span class="opt">선택</span></label>
+        <div class="chips wrap" id="uTh"></div>
+        <label class="fl">역할 <span class="opt">선택</span></label>
+        <div class="chips wrap" id="uRl"></div>
+      </div>
+      <div class="two"><div><label class="fl" for="uQ">보유 수량</label><input class="in" id="uQ" name="uQ" autocomplete="off" inputmode="decimal"></div><div><label class="fl" for="uA">평단 (USD)</label><input class="in" id="uA" name="uA" autocomplete="off" inputmode="decimal"></div></div>
+      <div id="uSpW" style="display:none"><label class="fl" for="uSp">매도가 (USD · 선택)</label><input class="in" id="uSp" name="uSp" autocomplete="off" inputmode="decimal" placeholder="비우면 종가로 기록"></div>
+      <div class="diff" id="uD">변동 없음</div>
+      <button class="cta" id="uGo" onclick="balGo()">업데이트</button>
+      <p class="hint">수량을 0으로 하면 전량 매도로 기록돼요 · 여러 종목은 캡처를 Claude에게 보내도 돼요</p>
+    </div>
+  </div>
+
+  <div class="md" id="md3" onclick="if(event.target===this)wClose()">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="grab"></div>
+      <h3 id="wH">관심종목 추가</h3>
+      <label class="fl" for="wT">티커</label>
+      <input class="in" id="wT" placeholder="예: NVDA" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false">
+      <div class="ninfo" id="wI"></div>
+      <label class="fl" for="wM">메모 <span class="opt">선택 · 왜 보는지</span></label>
+      <input class="in" id="wM" name="wM" autocomplete="off" maxlength="60" placeholder="예: 실적 확인 후 진입 검토">
+      <button class="cta" id="wGo" onclick="wSave()" disabled>추가하기</button>
+      <button class="cta ghost" id="wDel" onclick="wDelGo()" style="display:none">관심종목에서 빼기</button>
+    </div>
+  </div>
+
+  <div class="md" id="md9" onclick="if(event.target===this)dxClose()">
+    <div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="dxDt"></div></div>
+  </div>
+
+  <div class="md" id="md4" onclick="if(event.target===this)this.classList.remove('on')">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="grab"></div>
+      <h3 id="pH">연금 잔고 수정</h3>
+      <p class="sub">증권사 앱에 보이는 수량·평단(원)을 그대로 입력하세요</p>
+      <div class="tk" id="pSel"></div>
+      <div class="two" id="pQA"><div><label class="fl" for="pQ" id="pQL">보유 수량</label><input class="in" id="pQ" name="pQ" autocomplete="off" inputmode="decimal"></div><div id="pAW"><label class="fl" for="pA">평단 (원)</label><input class="in" id="pA" name="pA" autocomplete="off" inputmode="decimal"></div></div>
+      <button class="cta" id="pGo" onclick="penGo()">저장</button>
+      <p class="hint">새 상품 추가는 시트 '연금' 탭에 한 줄 넣거나 Claude에게 말해 주세요</p>
+    </div>
+  </div>
+
+  <div class="md full" id="md5" onclick="if(event.target===this)this.classList.remove('on')">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="grab"></div>
+      <div class="rh"><h3>월간 리포트</h3><button class="ic" onclick="$('md5').classList.remove('on')" aria-label="닫기">✕</button></div>
+      <div class="chips" id="rch"></div>
+      <div id="rpt"></div>
+    </div>
+  </div>
+
+  <div class="md" id="md6" onclick="if(event.target===this)this.classList.remove('on')">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="grab"></div>
+      <h3 id="tH">올해 연금 납입액</h3>
+      <p class="sub">홈택스·증권사 앱의 올해 납입 합계를 넣어주세요</p>
+      <label class="fl" for="tP">연금저축 납입 (원)</label><input class="in" id="tP" name="tP" autocomplete="off" inputmode="numeric">
+      <label class="fl" for="tI">IRP · DC 개인 추가납입 (원)</label><input class="in" id="tI" name="tI" autocomplete="off" inputmode="numeric">
+      <label class="fl">총급여</label>
+      <div class="seg" id="tS"><button data-v="false">5,500만 원 이하 (16.5%)</button><button data-v="true">초과 (13.2%)</button></div>
+      <button class="cta" id="tGo" onclick="ptcGo()">저장</button>
+      <p class="hint">연금저축 600만 원, IRP 합산 900만 원까지 세액공제 · 회사가 넣어주는 DC 적립금은 제외 · 참고용 계산</p>
+    </div>
+  </div>
+
+  <div class="md" id="md7" onclick="if(event.target===this)this.classList.remove('on')">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="grab"></div>
+      <h3>목표 자산</h3>
+      <p class="sub">언제까지 얼마를 모을지 정해보세요</p>
+      <div class="two"><div><label class="fl" for="gA">목표 금액 (원)</label><input class="in" id="gA" name="gA" autocomplete="off" inputmode="numeric" placeholder="예: 300,000,000"></div><div><label class="fl" for="gD">목표 시점</label><input class="in" id="gD" type="month"></div></div>
+      <label class="fl" for="gM">매달 추가 투자 예정 (원 · 선택)</label><input class="in" id="gM" name="gM" autocomplete="off" inputmode="numeric" placeholder="예: 1,000,000">
+      <label class="fl">계산 범위</label>
+      <div class="seg" id="gP"><button data-v="true">연금 포함</button><button data-v="false">미국주식만</button></div>
+      <button class="cta" id="gGo" onclick="goalGo()">저장</button>
+      <p class="hint">예상 도달 시점은 가정 수익률로 계산한 참고값이에요</p>
+    </div>
+  </div>
+
+  <div class="md" id="md12" onclick="if(event.target===this)this.classList.remove('on')">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="grab"></div>
+      <h3>이번 달 돈 흐름</h3>
+      <p class="sub">들어온 돈을 어디에 나눴는지 원 단위로 적어요</p>
+      <label class="fl" for="bM">월급 받은 달 <span class="opt">25일~다음 달 24일 기준</span></label><input class="in" id="bM" type="month">
+      <label class="fl" for="b_inc">수입</label><input class="in" id="b_inc" inputmode="numeric" autocomplete="off">
+      <label class="fl">생활비 <span class="opt" id="bLT"></span></label><div class="lvg" id="bLV"></div>
+      <div class="two"><div><label class="fl" for="b_save">적금</label><input class="in" id="b_save" inputmode="numeric" autocomplete="off"></div><div><label class="fl" for="b_inv">투자</label><input class="in" id="b_inv" inputmode="numeric" autocomplete="off"></div></div>
+      <div class="two bx"><div><label class="fl" for="b_savx">↳ 그중 기존 현금</label><input class="in" id="b_savx" inputmode="numeric" autocomplete="off" data-w placeholder="0"></div><div><label class="fl" for="b_invx">↳ 그중 기존 현금</label><input class="in" id="b_invx" inputmode="numeric" autocomplete="off" data-w placeholder="0"></div></div>
+      <p class="bxh">비상금·예수금처럼 원래 있던 돈으로 넣은 금액이에요. 남은 돈·저축률 계산에서 빠져요</p>
+      <div class="two"><div><label class="fl" for="b_emg">비상금</label><input class="in" id="b_emg" inputmode="numeric" autocomplete="off"></div><div><label class="fl" for="b_div">배당·분배금</label><input class="in" id="b_div" inputmode="numeric" autocomplete="off"></div></div>
+      <label class="fl" for="b_card">카드대금 <span class="opt">이번 사이클에 결제된 금액 · 참고용, 지출 합계엔 안 들어가요</span></label><input class="in" id="b_card" inputmode="numeric" autocomplete="off" data-w>
+      <div class="bpv" id="bPv"></div>
+      <button class="cta" id="bGo" onclick="budGo()">저장</button>
+    </div>
+  </div>
+
+  <div class="md" id="md14" onclick="if(event.target===this)this.classList.remove('on')">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="grab"></div>
+      <h3>내 보험</h3>
+      <p class="sub">만기는 2033-08처럼 적어요. 종신·100세 만기는 연도만 적어도 돼요</p>
+      <div id="isL"></div>
+      <button class="addw" onclick="isRow({})">＋ 보험 추가</button>
+      <label class="fl" for="isM">메모 <span class="opt">선택</span></label><input class="in" id="isM" maxlength="60" placeholder="예: 적립보험료 16,578원 포함">
+      <button class="cta" id="isGo" onclick="insGo()">저장</button>
+    </div>
+  </div>
+
+  <div class="md" id="md13" onclick="if(event.target===this)this.classList.remove('on')">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="grab"></div>
+      <h3>적금·예금</h3>
+      <p class="sub">통장 이름과 지금 잔액을 적어요. 달러 예수금은 오른쪽 버튼을 $로 바꾸면 실시간 환율로 계산해요. 다음 달부터는 돈 흐름의 적금·비상금이 자동으로 더해져요</p>
+      <div id="svL"></div>
+      <button class="addw" onclick="svRow()">＋ 통장 추가</button>
+      <button class="cta" id="svGo" onclick="savGo()">저장</button>
+    </div>
+  </div>
+
+  <div class="md" id="md10" onclick="if(event.target===this)this.classList.remove('on')">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="grab"></div>
+      <h3>연간 수익 목표</h3>
+      <p class="sub">한 해 동안 투자로 벌고 싶은 금액이에요. 새로 넣은 돈은 빼고 계산해요</p>
+      <label class="fl">연도</label>
+      <div class="seg" id="ygY"></div>
+      <label class="fl" for="ygA">목표 수익 (원)</label><input class="in" id="ygA" name="ygA" autocomplete="off" inputmode="numeric" placeholder="예: 10,000,000">
+      <button class="cta" id="ygGo" onclick="ygGo()">저장</button>
+      <p class="hint">미국주식 기준 · 연초 평가액 대비 늘어난 금액에서 그해 새로 넣은 돈을 빼요 · 환율 변화도 포함돼요</p>
+    </div>
+  </div>
+
+  <div class="md full" id="md8" onclick="if(event.target===this)this.classList.remove('on')">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="grab"></div>
+      <div class="rh"><h3>내 뱃지</h3><button class="ic" onclick="$('md8').classList.remove('on')" aria-label="닫기">✕</button></div>
+      <p class="sub" id="bSub"></p>
+      <div class="bgrid" id="bgrid"></div>
+    </div>
+  </div>
+
+  <div class="md" id="md2" onclick="if(event.target===this)this.classList.remove('on')">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="grab"></div>
+      <h3>설정</h3>
+      <button class="srow" onclick="$('md2').classList.remove('on');openRpt()"><span><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>월간 리포트</span><em>›</em></button>
+      <button class="srow" onclick="$('md2').classList.remove('on');openBadges()"><span><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>내 뱃지</span><em>›</em></button>
+      <button class="srow" id="pushRow" onclick="pushOn()"><span><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span id="pushT">알림 켜기</span></span><em>›</em></button>
+      <button class="srow" onclick="startChg()"><span><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>비밀번호 변경</span><em>›</em></button>
+      <button class="srow" onclick="ask({t:'로그아웃할까요?',ok:'로그아웃',danger:1},function(){post({a:'logout'}).catch(function(){});$('md2').classList.remove('on');logout()})"><span><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/></svg>로그아웃</span><em>›</em></button>
+      <p class="hint">라임 · 데이터는 구글 시트에서 불러와요</p>
+    </div>
+  </div>
+
+  <div class="ob" id="ob">
+    <button class="obx" id="obX" onclick="closeChg()" aria-label="닫기">✕</button>
+    <h2>라임</h2>
+    <p id="obP">급할 것 없어요, <b>긴 항해니까</b></p>
+    <label class="pin" id="pin" for="obk"><i></i><i></i><i></i><i></i><i></i><i></i></label>
+    <input id="obk" class="pinin" type="tel" inputmode="numeric" maxlength="6" autocomplete="one-time-code" oninput="pinIn(this)">
+    <div class="obmsg" id="obM"></div>
+    <small id="obS">비밀번호 6자리</small>
+    <svg class="obc" viewBox="112 50 210 250" preserveAspectRatio="xMidYMax meet">
+      <circle cx="250" cy="342" r="236" fill="#1E9E4C"/>
+      <circle cx="250" cy="342" r="218" fill="#3BE477"/>
+      <rect x="150" y="196" width="22" height="46" rx="11" fill="#0B1F12"/>
+      <rect x="226" y="176" width="22" height="46" rx="11" fill="#0B1F12"/>
+    </svg>
+  </div>
+
+  <div class="spl" id="spl" onclick="hideSplash()">
+    <div class="spq"><p id="splT"></p><small id="splA"></small></div>
+    <svg class="obc" viewBox="112 50 210 250" preserveAspectRatio="xMidYMax meet">
+      <circle cx="250" cy="342" r="236" fill="#1E9E4C"/>
+      <circle cx="250" cy="342" r="218" fill="#3BE477"/>
+      <g id="splE"><rect x="150" y="196" width="22" height="46" rx="11" fill="#0B1F12"/><rect x="226" y="176" width="22" height="46" rx="11" fill="#0B1F12"/></g>
+    </svg>
+  </div>
+  <div class="md" id="mdq" onclick="if(event.target===this)this.classList.remove('on')">
+    <div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="qT"><div class="grab"></div><h3 id="qT"></h3><p class="sub" id="qS"></p><input class="in" id="qI" maxlength="20" autocomplete="off"><div class="qb"><button class="cta ghost2" onclick="$('mdq').classList.remove('on')">취소</button><button class="cta" id="qOk"></button></div></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
