@@ -277,13 +277,13 @@
 
 /* Taste 점검: 글자 대비(4.5:1 이상) · 터치 영역(44px 이상) */
 :root {
-  --mu: #66707c;
-  --key-tx: #0b8139;
+  --mu: #6b6d6a;
+  --key-tx: #163300;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --mu: #8b95a1;
-    --key-tx: #3be477;
+    --mu: #9aa094;
+    --key-tx: #9fe870;
   }
 }
 .gedit,

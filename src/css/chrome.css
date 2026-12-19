@@ -521,17 +521,17 @@
 }
 .pill.pu {
   background: #fff;
-  color: #e0263a;
+  color: #d03238;
 }
 .pill.pd {
   background: #fff;
-  color: #1b64da;
+  color: #1864ab;
 }
 .today b.tu {
-  color: #c81e30;
+  color: #d03238;
 }
 .today b.td {
-  color: #0b4fc0;
+  color: #1864ab;
 }
 .ses {
   display: table;

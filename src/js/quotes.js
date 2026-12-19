@@ -81,7 +81,7 @@ function face() {
   var dp = m ? m.dayP : 0,
     v = m && m.idx && m.idx.vix && m.idx.vix.p,
     k = 'n',
-    I = '#0B1F12';
+    I = '#0e0f0c';
   if (dp >= 2) k = 'h';
   else if (dp <= -2) k = 'w';
   else if (v && v >= 30) k = 's';

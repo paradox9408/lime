@@ -108,7 +108,7 @@ function heat() {
       var d = x[2],
         k = Math.min(Math.abs(d) / 3, 1),
         al = (0.12 + k * 0.78).toFixed(2),
-        bg = d >= 0 ? 'rgba(240,68,82,' + al + ')' : 'rgba(49,130,246,' + al + ')';
+        bg = d >= 0 ? 'rgba(208,50,56,' + al + ')' : 'rgba(24,100,171,' + al + ')';
       return (
         '<div class="ht' +
         (k > 0.5 ? ' dk' : '') +
@@ -565,7 +565,7 @@ function plan() {
   svg.innerHTML =
     '<path d="' +
     pth(3) +
-    '" fill="none" stroke="#B8BEC7" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="' +
+    '" fill="none" stroke="#868685" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="' +
     pth(2) +
     '" fill="none" stroke="var(--key)" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="' +
     pth(1) +

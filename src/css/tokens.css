@@ -1,43 +1,69 @@
-/* ===== Design tokens, dark-mode palette, reset, type ===== */
+/* ===== Wise design tokens, dark-mode palette, reset, type ===== */
 
 :root {
-  --key: #3be477;
-  --key-tx: #12a04a;
-  --key-soft: #e6fbee;
-  --key-ink: #0b1f12;
-  --bg: #fff;
-  --band: #f2f4f6;
-  --card: #f9fafb;
-  --tx: #191f28;
-  --tx2: #4e5968;
-  --mu: #8b95a1;
-  --ln: #e5e8eb;
-  --up: #f04452;
-  --down: #3182f6;
-  --s1: #2a78d6;
-  --s2: #eb6834;
-  --s3: #1baf7a;
-  --s4: #eda100;
-  --s5: #e87ba4;
-  --s6: #008300;
+  --primary: #9fe870;
+  --on-primary: #0e0f0c;
+  --primary-active: #cdffad;
+  --primary-neutral: #c5edab;
+  --primary-pale: #e2f6d5;
+  --ink: #0e0f0c;
+  --ink-deep: #163300;
+  --body: #454745;
+  --mute: #868685;
+  --canvas: #ffffff;
+  --canvas-soft: #e8ebe6;
+  --warning: #ffd11a;
+  --warning-deep: #b86700;
+  --warning-content: #4a3b1c;
+  --gain: #d03238;
+  --loss: #1864ab;
+  --radius-card: 24px;
+  --radius-pill: 9999px;
+  --key: #9fe870;
+  --key-tx: #163300;
+  --key-soft: #e2f6d5;
+  --key-ink: #0e0f0c;
+  --bg: #ffffff;
+  --page: #e8ebe6;
+  --band: #e8ebe6;
+  --card: #ffffff;
+  --tx: #0e0f0c;
+  --tx2: #454745;
+  --mu: #868685;
+  --ln: #d9ddd6;
+  --up: #d03238;
+  --down: #1864ab;
+  --s1: #163300;
+  --s2: #9fe870;
+  --s3: #38c8ff;
+  --s4: #ffc091;
+  --s5: #c5edab;
+  --s6: #454745;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #101215;
-    --band: #1b1e23;
-    --card: #181b20;
-    --tx: #f2f4f6;
-    --tx2: #c4cad1;
-    --mu: #8b95a1;
-    --ln: #2a2e35;
-    --key-soft: #173524;
-    --key-tx: #3be477;
-    --s1: #3987e5;
-    --s2: #d95926;
-    --s3: #199e70;
-    --s4: #c98500;
-    --s5: #d55181;
-    --s6: #0ca30c;
+    --bg: #163300;
+    --page: #0e0f0c;
+    --band: #1a220f;
+    --card: #1c2414;
+    --canvas: #1c2414;
+    --canvas-soft: #0e0f0c;
+    --tx: #f4f6f1;
+    --ink: #f4f6f1;
+    --tx2: #c5c8c0;
+    --body: #c5c8c0;
+    --mu: #9aa094;
+    --mute: #9aa094;
+    --ln: #2c3524;
+    --key-soft: #243318;
+    --key-tx: #9fe870;
+    --primary-pale: #243318;
+    --s1: #9fe870;
+    --s2: #c5edab;
+    --s3: #38c8ff;
+    --s4: #ffc091;
+    --s5: #e2f6d5;
+    --s6: #c5c8c0;
   }
 }
 * {
@@ -47,13 +73,15 @@
 html,
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--page);
   color: var(--tx);
   font-family:
+    Inter,
     Pretendard,
     -apple-system,
     "Apple SD Gothic Neo",
     "Noto Sans KR",
     sans-serif;
   -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
 }

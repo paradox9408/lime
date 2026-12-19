@@ -11,7 +11,7 @@ var MODE = 'login',
   PIN1 = null,
   BUSY = false,
   liveTimer = null;
-var COLS = ['#0E8A3E', '#3BE477', '#A3EFBC', '#9AA1AB', '#C3C8CF', '#E2E5E9', '#EEF0F2'];
+var COLS = ['#163300', '#9fe870', '#c5edab', '#38c8ff', '#ffc091', '#454745', '#d9ddd6'];
 var TT = { home: '포트폴리오', stk: '종목', ast: '자산', cal: '일정', nws: '뉴스' };
 function $(i) {
   return document.getElementById(i);
