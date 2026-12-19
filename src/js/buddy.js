@@ -1,7 +1,7 @@
 /* ===== Home buddy speech bubble (wraps renderHome) ===== */
 /* 시안 B · 라임이 표정과 한마디 */
 (function () {
-  var I = '#0B1F12';
+  var I = '#f4f2f0';
   var EY = {
     n:
       '<rect x="33" y="50" width="8" height="17" rx="4" fill="' +
@@ -30,7 +30,7 @@
       I +
       '"/><circle cx="62" cy="53" r="6.5" fill="' +
       I +
-      '"/><circle cx="39" cy="57" r="1.8" fill="#fff"/><circle cx="64" cy="51" r="1.8" fill="#fff"/>'
+      '"/><circle cx="39" cy="57" r="1.8" fill="#1a1919"/><circle cx="64" cy="51" r="1.8" fill="#1a1919"/>'
   };
   function buddy() {
     if (!M) return;

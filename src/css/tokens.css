@@ -1,44 +1,46 @@
-/* ===== Design tokens, dark-mode palette, reset, type ===== */
+/* ===== Design tokens, reset, type ===== */
 
 :root {
-  --key: #3be477;
-  --key-tx: #12a04a;
-  --key-soft: #e6fbee;
-  --key-ink: #0b1f12;
-  --bg: #fff;
-  --band: #f2f4f6;
-  --card: #f9fafb;
-  --tx: #191f28;
-  --tx2: #4e5968;
-  --mu: #8b95a1;
-  --ln: #e5e8eb;
-  --up: #f04452;
-  --down: #3182f6;
-  --s1: #2a78d6;
-  --s2: #eb6834;
-  --s3: #1baf7a;
-  --s4: #eda100;
-  --s5: #e87ba4;
-  --s6: #008300;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #101215;
-    --band: #1b1e23;
-    --card: #181b20;
-    --tx: #f2f4f6;
-    --tx2: #c4cad1;
-    --mu: #8b95a1;
-    --ln: #2a2e35;
-    --key-soft: #173524;
-    --key-tx: #3be477;
-    --s1: #3987e5;
-    --s2: #d95926;
-    --s3: #199e70;
-    --s4: #c98500;
-    --s5: #d55181;
-    --s6: #0ca30c;
-  }
+  --primary: #e4f222;
+  --on-primary: #0c0a08;
+  --ink: #0c0a08;
+  --ink-muted: #6d6c6b;
+  --canvas: #ffffff;
+  --canvas-soft: #f4f2f0;
+  --hairline: #d2cecb;
+  --hairline-soft: #e5e7eb;
+  --card-border: #dfdddb;
+  --charcoal: #1a1919;
+  --on-charcoal: #ffffff;
+  --on-charcoal-muted: #a3a3a3;
+  --gain: #c92a2a;
+  --loss: #1864ab;
+
+  --key: #e4f222;
+  --key-tx: #0c0a08;
+  --key-soft: #f4f2f0;
+  --key-ink: #0c0a08;
+  --bg: #ffffff;
+  --band: #f4f2f0;
+  --card: #f4f2f0;
+  --tx: #0c0a08;
+  --tx2: #6d6c6b;
+  --mu: #6d6c6b;
+  --ln: #d2cecb;
+  --up: #c92a2a;
+  --down: #1864ab;
+  --s1: #1a1919;
+  --s2: #3d3c3b;
+  --s3: #6d6c6b;
+  --s4: #8a8886;
+  --s5: #b0adaa;
+  --s6: #d2cecb;
+
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-xl: 12px;
+  --side-w: 232px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 * {
   box-sizing: border-box;
@@ -47,13 +49,17 @@
 html,
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--tx);
+  background: var(--canvas);
+  color: var(--ink);
   font-family:
+    Inter,
     Pretendard,
     -apple-system,
     "Apple SD Gothic Neo",
     "Noto Sans KR",
     sans-serif;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
+  color-scheme: light;
 }

@@ -162,7 +162,7 @@ function ygGo() {
 var BK = [
   ['live', '생활비', 'var(--mu)'],
   ['save', '적금', '#8B6FE8'],
-  ['inv', '투자', 'var(--key)'],
+  ['inv', '투자', 'var(--charcoal)'],
   ['emg', '비상금', 'var(--s4)']
 ];
 var LVOP = false,

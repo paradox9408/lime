@@ -136,7 +136,7 @@ function wDet(w, i) {
       W +
       '" cy="' +
       ((1 - (v[v.length - 1] - lo) / (hi - lo)) * H).toFixed(1) +
-      '" r="3.5" fill="var(--key)"/></svg></div>';
+      '" r="3.5" fill="var(--charcoal)"/></svg></div>';
   } else b += '<p class="mcn">차트는 추가 후 몇 분 뒤에 나와요</p>';
   if (w.lo && w.hi && w.p) {
     var pos = Math.max(0, Math.min(1, (w.p - w.lo) / (w.hi - w.lo))) * 100;

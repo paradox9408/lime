@@ -81,7 +81,7 @@ function face() {
   var dp = m ? m.dayP : 0,
     v = m && m.idx && m.idx.vix && m.idx.vix.p,
     k = 'n',
-    I = '#0B1F12';
+    I = '#f4f2f0';
   if (dp >= 2) k = 'h';
   else if (dp <= -2) k = 'w';
   else if (v && v >= 30) k = 's';
@@ -113,7 +113,7 @@ function face() {
       I +
       '"/><circle cx="237" cy="199" r="15" fill="' +
       I +
-      '"/><circle cx="166" cy="213" r="4" fill="#fff"/><circle cx="242" cy="193" r="4" fill="#fff"/>'
+      '"/><circle cx="166" cy="213" r="4" fill="#1a1919"/><circle cx="242" cy="193" r="4" fill="#1a1919"/>'
   };
   $('splE').innerHTML = E[k];
 }

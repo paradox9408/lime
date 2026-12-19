@@ -1,18 +1,17 @@
-/* ===== Phone shell, scroll area, top bar, pages ===== */
+/* ===== App shell, sidebar, scroll area, top bar, pages ===== */
 button {
   font-family: inherit;
   color: inherit;
 }
 .phone {
   position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  inset: 0;
   width: 100%;
-  max-width: 480px;
-  background: var(--bg);
+  background: var(--canvas);
   overflow: hidden;
+}
+.side {
+  display: none;
 }
 .scroll {
   position: absolute;
@@ -30,31 +29,32 @@ button {
   position: sticky;
   top: 0;
   z-index: 5;
-  background: var(--bg);
+  background: var(--canvas);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: calc(14px + env(safe-area-inset-top)) 20px 10px;
+  padding: calc(14px + env(safe-area-inset-top)) 20px 12px;
+  border-bottom: 1px solid var(--hairline-soft);
 }
 .top h1 {
-  font-size: 22px;
-  font-weight: 800;
+  font-size: 20px;
+  font-weight: 500;
   margin: 0;
-  letter-spacing: -0.4px;
+  letter-spacing: 0;
 }
 .top small {
   display: block;
   font-size: 12px;
-  color: var(--mu);
+  color: var(--ink-muted);
   margin-top: 2px;
-  font-weight: 500;
+  font-weight: 400;
 }
 .ic {
   width: 36px;
   height: 36px;
-  border-radius: 50%;
-  border: 0;
-  background: var(--card);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--card-border);
+  background: var(--canvas);
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -80,7 +80,119 @@ button {
   padding: 0 20px;
 }
 .band {
-  height: 10px;
-  background: var(--band);
-  margin: 22px 0;
+  height: 1px;
+  background: var(--hairline-soft);
+  margin: 24px 20px;
+}
+
+@media (min-width: 900px) {
+  .phone {
+    display: grid;
+    grid-template-columns: var(--side-w) 1fr;
+  }
+  .side {
+    display: flex;
+    flex-direction: column;
+    grid-column: 1;
+    grid-row: 1;
+    height: 100%;
+    background: var(--canvas);
+    border-right: 1px solid var(--hairline-soft);
+    padding: 24px 16px 20px;
+    z-index: 6;
+  }
+  .side-brand {
+    padding: 4px 12px 24px;
+  }
+  .side-brand strong {
+    display: block;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .side-brand small {
+    display: block;
+    margin-top: 4px;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .side-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+  .side-nav button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    border-radius: var(--r-sm);
+    padding: 10px 12px 10px 14px;
+    font-size: 14px;
+    font-weight: 400;
+    text-align: left;
+    cursor: pointer;
+  }
+  .side-nav button svg {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+  }
+  .side-nav button.on {
+    color: var(--ink);
+    background: var(--canvas-soft);
+  }
+  .side-nav button.on:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+    background: var(--primary);
+  }
+  .side-cta {
+    width: 100%;
+    margin-top: 16px;
+  }
+  .scroll {
+    grid-column: 2;
+    left: 0;
+    position: relative;
+    height: 100%;
+    padding-bottom: 48px;
+  }
+  .top {
+    padding: 20px 40px 16px;
+  }
+  .top h1 {
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 32px;
+  }
+  .pad {
+    padding: 0 40px;
+  }
+  .band {
+    margin: 32px 40px;
+  }
+  .tb,
+  .fab {
+    display: none !important;
+  }
+  .md {
+    left: var(--side-w);
+  }
+  .ob,
+  .spl {
+    left: 0;
+  }
 }

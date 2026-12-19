@@ -23,6 +23,7 @@ CSS_FILES = [
     'css/motion.css',
     'css/polish.css',
     'css/share.css',
+    'css/ramp.css',
 ]
 JS_FILES = [
     'js/core.js',

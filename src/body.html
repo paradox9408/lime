@@ -1,4 +1,15 @@
 <div class="phone" id="ph">
+  <aside class="side" id="side">
+    <div class="side-brand"><strong>라임</strong><small>Workspace</small></div>
+    <nav class="side-nav" id="sn" aria-label="주요 메뉴">
+      <button class="on" data-p="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</button>
+      <button data-p="stk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-7"/></svg>종목</button>
+      <button data-p="ast"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></svg>자산</button>
+      <button data-p="cal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>일정</button>
+      <button data-p="nws"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg>뉴스</button>
+    </nav>
+    <button class="cta side-cta" type="button" onclick="op()">잔고 업데이트</button>
+  </aside>
   <div class="scroll" id="sc">
     <div class="top">
       <div><h1 id="ttl">포트폴리오</h1><small id="stt"><i class="lv"></i>불러오는 중…</small></div>
@@ -11,7 +22,7 @@
 
     <!-- HOME -->
     <section class="pg on" id="p_home">
-      <div class="buddy" aria-hidden="true"><div class="bub" id="bub"></div><svg class="bsvg" viewBox="0 0 100 84"><circle cx="50" cy="92" r="50" fill="#1E9E4C"/><circle cx="50" cy="92" r="45" fill="#3BE477"/><g id="bEye"></g></svg></div>
+      <div class="buddy" aria-hidden="true"><div class="bub" id="bub"></div><svg class="bsvg" viewBox="0 0 100 84"><circle cx="50" cy="92" r="50" fill="#1a1919"/><circle cx="50" cy="92" r="45" fill="#2a2928"/><g id="bEye"></g></svg></div>
       <div class="hero">
         <button class="eye" id="eye" onclick="togPriv(event)" aria-label="금액 가리기"></button>
         <div class="l" id="hL">총 평가금액</div>
@@ -39,7 +50,7 @@
           <div class="lad" id="lad"></div>
           <details class="sgd"><summary>자세히 보기</summary>
             <div class="sgc"><svg id="sgc" viewBox="0 0 320 120" preserveAspectRatio="none"></svg><div class="tip2" id="tip2"></div></div>
-            <div class="sgl"><span><i style="background:var(--tx)"></i>나스닥</span><span><i style="background:var(--key)"></i>50주선</span><span><i style="background:#B8BEC7"></i>120주선</span><span class="mu2">최근 60주</span></div>
+            <div class="sgl"><span><i style="background:var(--tx)"></i>나스닥</span><span><i style="background:var(--charcoal)"></i>50주선</span><span><i style="background:#B8BEC7"></i>120주선</span><span class="mu2">최근 60주</span></div>
             <ul class="stp" id="stp"></ul>
             <p class="sgf">내가 정한 규칙 · 주봉 확정 종가 기준 · 매매 신호 아님<br>매수 구간에서 잔고 업데이트로 QLD를 사면 단계가 자동 체크돼요</p>
           </details>
@@ -305,26 +316,29 @@
 
   <div class="ob" id="ob">
     <button class="obx" id="obX" onclick="closeChg()" aria-label="닫기">✕</button>
+    <div class="ob-card">
+    <p class="eyebrow">LIMEPORT</p>
     <h2>라임</h2>
     <p id="obP">급할 것 없어요, <b>긴 항해니까</b></p>
     <label class="pin" id="pin" for="obk"><i></i><i></i><i></i><i></i><i></i><i></i></label>
     <input id="obk" class="pinin" type="tel" inputmode="numeric" maxlength="6" autocomplete="one-time-code" oninput="pinIn(this)">
     <div class="obmsg" id="obM"></div>
     <small id="obS">비밀번호 6자리</small>
+    </div>
     <svg class="obc" viewBox="112 50 210 250" preserveAspectRatio="xMidYMax meet">
-      <circle cx="250" cy="342" r="236" fill="#1E9E4C"/>
-      <circle cx="250" cy="342" r="218" fill="#3BE477"/>
-      <rect x="150" y="196" width="22" height="46" rx="11" fill="#0B1F12"/>
-      <rect x="226" y="176" width="22" height="46" rx="11" fill="#0B1F12"/>
+      <circle cx="250" cy="342" r="236" fill="#1a1919"/>
+      <circle cx="250" cy="342" r="218" fill="#2a2928"/>
+      <rect x="150" y="196" width="22" height="46" rx="11" fill="#f4f2f0"/>
+      <rect x="226" y="176" width="22" height="46" rx="11" fill="#f4f2f0"/>
     </svg>
   </div>
 
   <div class="spl" id="spl" onclick="hideSplash()">
     <div class="spq"><p id="splT"></p><small id="splA"></small></div>
     <svg class="obc" viewBox="112 50 210 250" preserveAspectRatio="xMidYMax meet">
-      <circle cx="250" cy="342" r="236" fill="#1E9E4C"/>
-      <circle cx="250" cy="342" r="218" fill="#3BE477"/>
-      <g id="splE"><rect x="150" y="196" width="22" height="46" rx="11" fill="#0B1F12"/><rect x="226" y="176" width="22" height="46" rx="11" fill="#0B1F12"/></g>
+      <circle cx="250" cy="342" r="236" fill="#1a1919"/>
+      <circle cx="250" cy="342" r="218" fill="#2a2928"/>
+      <g id="splE"><rect x="150" y="196" width="22" height="46" rx="11" fill="#f4f2f0"/><rect x="226" y="176" width="22" height="46" rx="11" fill="#f4f2f0"/></g>
     </svg>
   </div>
   <div class="md" id="mdq" onclick="if(event.target===this)this.classList.remove('on')">

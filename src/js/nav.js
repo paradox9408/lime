@@ -5,7 +5,7 @@ function go(p) {
   [].forEach.call(document.querySelectorAll('.pg'), function (x) {
     x.classList.toggle('on', x.id === 'p_' + p);
   });
-  [].forEach.call(document.querySelectorAll('#tb button'), function (b) {
+  [].forEach.call(document.querySelectorAll('#tb button, #sn button'), function (b) {
     b.classList.toggle('on', b.dataset.p === p);
   });
   $('ttl').textContent = TT[p];
@@ -20,7 +20,13 @@ function go(p) {
     if (p === 'stk' && SEG === 'hlt' && HSEG === 'watch' && TOK) loadWH();
   }
 }
-$('tb').onclick = function (e) {
-  var b = e.target.closest('button');
-  if (b) go(b.dataset.p);
-};
+function bindNav(id) {
+  var n = $(id);
+  if (!n) return;
+  n.onclick = function (e) {
+    var b = e.target.closest('button');
+    if (b) go(b.dataset.p);
+  };
+}
+bindNav('tb');
+bindNav('sn');

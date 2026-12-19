@@ -110,11 +110,6 @@ body {
   outline: 2px solid var(--key-tx);
   outline-offset: 2px;
 }
-@media (prefers-color-scheme: dark) {
-  .hero {
-    background: #2fcf6a;
-  }
-}
 
 /* 시안 B · 라임이 */
 .buddy {

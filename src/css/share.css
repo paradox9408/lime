@@ -138,9 +138,13 @@
   display: block;
 }
 #ph.share #fab,
+#ph.share .side-cta,
 #ph.share #tb button[data-p='home'],
 #ph.share #tb button[data-p='ast'],
 #ph.share #tb button[data-p='nws'],
+#ph.share #sn button[data-p='home'],
+#ph.share #sn button[data-p='ast'],
+#ph.share #sn button[data-p='nws'],
 #ph.share #p_home,
 #ph.share #p_ast,
 #ph.share #p_nws,
