@@ -1,0 +1,227 @@
+/* ===== Visual theme passes (home density, buddy, icon polish) ===== */
+/* 시안 A */
+html,
+body {
+  overflow-x: clip;
+}
+body {
+  font-variant-numeric: tabular-nums;
+}
+.top h1 {
+  font-size: 20px;
+}
+.hero {
+  padding: 20px 20px 14px;
+}
+.hero:after {
+  display: none;
+}
+.hero .v {
+  font-size: 36px;
+}
+.hchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.hchips .pill {
+  margin: 0;
+  padding: 6px 11px;
+  font-size: 13px;
+}
+.hchips .today {
+  margin: 0;
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 13px;
+  opacity: 1;
+  color: var(--key-ink);
+}
+.hchips .today .ses {
+  display: none;
+}
+.hero .spm {
+  margin-top: 8px;
+}
+.minis {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.mini {
+  padding: 10px 10px 9px;
+  border-radius: 16px;
+}
+.mini small {
+  font-size: 12px;
+}
+.mini b {
+  font-size: 14.5px;
+  margin: 4px 0 1px;
+  font-weight: 700;
+}
+.mini em {
+  font-size: 12px;
+}
+.mini .mood {
+  display: none;
+}
+.plan-top {
+  margin-top: 16px;
+}
+.sg {
+  background: var(--card);
+  border: 0;
+}
+.sgb {
+  font-size: 26px;
+}
+.rcard {
+  margin-top: 12px;
+}
+.grp {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mu);
+  margin: 0 0 4px;
+}
+.sh h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+.hmap .sh h2 {
+  font-size: 18px;
+}
+.qt {
+  margin: 0 20px 4px;
+}
+.toast {
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+.fab {
+  padding: 12px 16px;
+  font-size: 14px;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+}
+:focus-visible {
+  outline: 2px solid var(--key-tx);
+  outline-offset: 2px;
+}
+@media (prefers-color-scheme: dark) {
+  .hero {
+    background: #2fcf6a;
+  }
+}
+
+/* 시안 B · 라임이 */
+.buddy {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 8px;
+  height: 80px;
+  margin: 2px 20px -16px;
+  z-index: 0;
+  pointer-events: none;
+}
+.bub {
+  position: relative;
+  margin-bottom: 30px;
+  white-space: nowrap;
+  background: var(--card);
+  color: var(--tx);
+  border-radius: 16px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  max-width: 230px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+.bub.on {
+  opacity: 1;
+  transform: none;
+}
+.bub b {
+  font-weight: 800;
+}
+.bub:after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  bottom: 10px;
+  width: 10px;
+  height: 10px;
+  background: var(--card);
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+.bsvg {
+  width: 92px;
+  height: 78px;
+  flex: 0 0 92px;
+  margin-right: 10px;
+}
+.hero {
+  position: relative;
+  z-index: 1;
+}
+
+/* 다듬기 */
+.si {
+  flex: 0 0 auto;
+  vertical-align: -4px;
+  margin-right: 10px;
+  color: var(--tx2);
+}
+.srow > span {
+  display: flex;
+  align-items: center;
+}
+.rcard > span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--key-tx);
+  font-size: 0;
+}
+.rcard > span .si,
+.gnone > span .si {
+  margin: 0;
+  color: var(--key-tx);
+}
+.gnone > span {
+  display: grid;
+  place-items: center;
+  font-size: 0;
+}
+.err > span {
+  display: grid;
+  place-items: center;
+}
+.err > span .si {
+  margin: 0;
+  color: currentColor;
+}
+.ce .cic i {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--tx2);
+}
+.ce.k-earn .cic i {
+  color: var(--key-tx);
+}
+.ht {
+  transition: none;
+}

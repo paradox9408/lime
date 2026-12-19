@@ -1,3 +1,4 @@
 src/
 build.py
+verify.py
 HANDOFF.md
