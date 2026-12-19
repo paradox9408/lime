@@ -11,6 +11,7 @@ var SEG = 'hold',
 $('seg').onclick = function (e) {
   var b = e.target.closest('button');
   if (!b) return;
+  if (typeof shareSafe === 'function' && shareSafe() && b.dataset.v !== 'disc') return;
   SEG = b.dataset.v;
   [].forEach.call(this.children, function (x) {
     x.classList.toggle('on', x === b);

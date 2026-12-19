@@ -3,7 +3,7 @@
 ## 구조
 - 앱 소스: `src/` 모듈 → `python3 build.py` → 루트 `index.html`
   - `src/head.html`, `src/body.html`
-  - `src/css/` 테마별 스타일 (`tokens`, `layout`, `home`, `components`, `overlays`, `stocks`, `plan`, `chrome`, `assets`, `discover`, `theme`, `motion`, `polish`)
+  - `src/css/` 테마별 스타일 (`tokens`, `layout`, `home`, `components`, `overlays`, `stocks`, `plan`, `chrome`, `assets`, `discover`, `theme`, `motion`, `polish`, `share`)
   - `src/js/` 도메인별 스크립트 (`core`, `api-auth`, `load`, `render`, `pension`, `privacy`, `goal`, `home`, `stocks`, `health`, `news`, `nav`, `report`, `push`, `calendar`, `watch`, `balance`, `quotes`, `boot`, `discover`, `buddy`, `a11y`, `assets`, `ui`)
   - CSS/JS 이어 붙이는 순서는 `build.py`의 `CSS_FILES` / `JS_FILES`에 고정. 캐스케이드와 초기화 순서가 바뀌므로 순서를 바꾸지 말 것
   - `build.py`가 `__API__`(Apps Script 웹앱 URL)와 `__VAPID__`(푸시 공개키)를 채움
@@ -12,6 +12,7 @@
   - JS의 `$('...')` / `getElementById('...')` ID가 HTML 또는 동적 마크업에 있는지
   - `index.html`이 `src/`와 같고 `__API__` / `__VAPID__`가 남아 있지 않은지
   - 빌드된 `<script>`가 `node --check`를 통과하는지
+  - 공유 안심 모드·발굴 주간 기록·일정 요약 UI 문자열이 빌드에 들어 있는지
 - 배포: index.html·아이콘을 GitHub(paradox9408/lime) main에 올리면 Vercel(limeport.vercel.app) 자동 배포
 - API: Google Apps Script "라임 API" (apps-script/lime_api.gs = 에디터 사본)
   - FINNHUB 키는 사본에서 `__FINNHUB__`로 가려둠. 실제 키는 에디터/Script Properties에만 있음

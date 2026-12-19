@@ -64,6 +64,11 @@ var M = null;
 function render() {
   if (!D) return;
   M = model();
+  if (typeof shareSafe === 'function' && shareSafe()) {
+    if (DX) renderDX();
+    if (CAL) renderCal();
+    return;
+  }
   renderHome();
   renderStocks();
   renderHealth();

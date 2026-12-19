@@ -2824,6 +2824,75 @@ button {
   color: var(--key-tx);
   margin-right: 4px;
 }
+.dx5 {
+  padding-bottom: 4px;
+}
+.chgbd {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--mu);
+  margin-left: 6px;
+  vertical-align: 1px;
+}
+.chgbd.nw,
+.chgbd.ru {
+  background: var(--key-soft);
+  color: var(--key-tx);
+}
+.chgbd.rd {
+  background: #eef3fb;
+  color: var(--down);
+}
+@media (prefers-color-scheme: dark) {
+  .chgbd.rd {
+    background: #1a2740;
+  }
+}
+.dxst {
+  margin: -4px 0 8px 54px;
+}
+.dxmb {
+  border: 0;
+  background: none;
+  color: var(--mu);
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+.dxnote {
+  margin-top: 8px;
+}
+.dxnote .in {
+  padding: 10px 12px;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.dxlnk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.dxlnk a {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--key-tx);
+  text-decoration: none;
+  background: var(--key-soft);
+  border-radius: 999px;
+  padding: 5px 10px;
+}
+.dxft {
+  font-size: 12px;
+  color: var(--mu);
+  margin: 8px 0 0;
+  line-height: 1.5;
+}
 /* ===== Visual theme passes (home density, buddy, icon polish) ===== */
 /* 시안 A */
 html,
@@ -4239,6 +4308,159 @@ h4 {
   background: var(--tx);
   color: var(--bg);
 }
+/* ===== Calendar week summary, consensus pills, Share-Safe Mode ===== */
+.csum {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 14px 14px 12px;
+  margin: 8px 0 10px;
+}
+.csum .sh {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.csum .sh h2 {
+  font-size: 16px;
+  margin: 0;
+}
+.csumg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.csumg div {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 10px 10px 8px;
+}
+.csumg small {
+  display: block;
+  font-size: 12px;
+  color: var(--mu);
+}
+.csumg b {
+  font-size: 20px;
+  font-weight: 800;
+}
+.cnext {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.cnext b {
+  display: block;
+  font-size: 14px;
+}
+.cnext span {
+  color: var(--key-tx);
+  font-weight: 700;
+}
+.cpil {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tx2);
+}
+.cpil i {
+  font-style: normal;
+  color: var(--mu);
+  font-weight: 600;
+}
+.cmac {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.cmac a {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--key-tx);
+  text-decoration: none;
+  background: var(--key-soft);
+  border-radius: 999px;
+  padding: 4px 9px;
+}
+.cmac .in {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+.sharebar[hidden],
+.sharefoot[hidden] {
+  display: none !important;
+}
+.sharebar {
+  display: none;
+  margin: 0 20px 10px;
+  background: var(--key-soft);
+  color: var(--key-tx);
+  border-radius: 999px;
+  padding: 8px 8px 8px 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.sharebar button {
+  border: 0;
+  background: var(--bg);
+  color: var(--tx);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+}
+.sharefoot {
+  display: none;
+  margin: 18px 20px 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--mu);
+  line-height: 1.5;
+}
+#shareBtn.on {
+  background: var(--key-soft);
+  color: var(--key-tx);
+}
+#ph.share .sharebar {
+  display: flex;
+}
+#ph.share .sharefoot {
+  display: block;
+}
+#ph.share #fab,
+#ph.share #tb button[data-p='home'],
+#ph.share #tb button[data-p='ast'],
+#ph.share #tb button[data-p='nws'],
+#ph.share #p_home,
+#ph.share #p_ast,
+#ph.share #p_nws,
+#ph.share #seg button[data-v='hold'],
+#ph.share #seg button[data-v='watch'],
+#ph.share #seg button[data-v='hlt'],
+#ph.share .privs,
+#ph.share .wty,
+#ph.share .hs,
+#ph.share .ce b em {
+  display: none !important;
+}
+#ph.share #seg {
+  display: none;
+}
+#ph.share .scroll {
+  padding-bottom: calc(120px + env(safe-area-inset-bottom));
+}
 </style>
 </head>
 <body>
@@ -4246,9 +4468,10 @@ h4 {
   <div class="scroll" id="sc">
     <div class="top">
       <div><h1 id="ttl">포트폴리오</h1><small id="stt"><i class="lv"></i>불러오는 중…</small></div>
-      <div style="display:flex;gap:8px"><button class="ic" aria-label="설정" onclick="openSet()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      <div style="display:flex;gap:8px"><button class="ic" id="shareBtn" aria-label="공유 안심 모드" aria-pressed="false" onclick="togShare()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></button><button class="ic" aria-label="설정" onclick="openSet()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       <button class="ic" id="rf" aria-label="새로고침" onclick="quick()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button></div>
     </div>
+    <div class="sharebar" id="shareBar" hidden><span>공유 안심 모드 · 개인정보 숨김</span><button type="button" onclick="togShare()">끄기</button></div>
     <div class="ptr" id="ptr" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="err" id="err" role="alert"><span><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></span><div><b id="errT">시세를 못 불러왔어요</b><small id="errS">마지막 값을 보여주는 중이에요</small></div><button onclick="reloadAll(true)">다시 시도</button></div>
 
@@ -4365,6 +4588,7 @@ h4 {
         <p class="foot" style="padding:14px 0 0">구글 뉴스 해외 기사 · 제목 자동 번역 · 약 30분마다 갱신</p>
       </div>
     </section>
+    <p class="sharefoot" id="shareFoot" hidden>참고용 데이터이며 매수·매도 추천이 아닙니다</p>
   </div>
 
   <button class="fab" id="fab" onclick="op()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>잔고 업데이트</button>
@@ -4535,8 +4759,9 @@ h4 {
     <div class="sheet" role="dialog" aria-modal="true">
       <div class="grab"></div>
       <h3>설정</h3>
-      <button class="srow" onclick="$('md2').classList.remove('on');openRpt()"><span><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>월간 리포트</span><em>›</em></button>
-      <button class="srow" onclick="$('md2').classList.remove('on');openBadges()"><span><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>내 뱃지</span><em>›</em></button>
+      <button class="srow" id="shareRow" onclick="togShare()"><span><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>공유 안심 모드</span><em id="shareSt">꺼짐</em></button>
+      <button class="srow privs" onclick="$('md2').classList.remove('on');openRpt()"><span><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>월간 리포트</span><em>›</em></button>
+      <button class="srow privs" onclick="$('md2').classList.remove('on');openBadges()"><span><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>내 뱃지</span><em>›</em></button>
       <button class="srow" id="pushRow" onclick="pushOn()"><span><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span id="pushT">알림 켜기</span></span><em>›</em></button>
       <button class="srow" onclick="startChg()"><span><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>비밀번호 변경</span><em>›</em></button>
       <button class="srow" onclick="ask({t:'로그아웃할까요?',ok:'로그아웃',danger:1},function(){post({a:'logout'}).catch(function(){});$('md2').classList.remove('on');logout()})"><span><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/></svg>로그아웃</span><em>›</em></button>
@@ -4853,6 +5078,8 @@ function pinDone(v) {
         $('ob').classList.add('off');
         if (j.first) toast('비밀번호를 정했어요');
         showQuote(pickQuote());
+        applyPriv();
+        applyShare();
         reloadAll(false);
         startLive();
       } else shake(j.err || '다시 시도해 주세요');
@@ -5010,7 +5237,7 @@ function quick() {
 })();
 (function () {
   var sc = $('sc'),
-    ORD = ['home', 'stk', 'ast', 'cal', 'nws'],
+    ORD = typeof tabOrd === 'function' ? tabOrd() : ['home', 'stk', 'ast', 'cal', 'nws'],
     st = null,
     pend = null;
   function flush() {
@@ -5039,6 +5266,7 @@ function quick() {
         return;
       }
       var cur = document.querySelector('.pg.on');
+      ORD = typeof tabOrd === 'function' ? tabOrd() : ORD;
       st = {
         x: e.touches[0].clientX,
         y: e.touches[0].clientY,
@@ -5235,6 +5463,11 @@ var M = null;
 function render() {
   if (!D) return;
   M = model();
+  if (typeof shareSafe === 'function' && shareSafe()) {
+    if (DX) renderDX();
+    if (CAL) renderCal();
+    return;
+  }
   renderHome();
   renderStocks();
   renderHealth();
@@ -5594,8 +5827,11 @@ function penGo() {
       if (e.message !== 'auth') toast('저장하지 못했어요');
     });
 }
-/* ===== Home amount privacy toggle ===== */
+/* ===== Home amount privacy toggle + Share-Safe Mode ===== */
 var PRIV = sget('lime_priv') === '1';
+var SHARE = sget('lime_share') === '1';
+var SHARE_TAB = null,
+  SHARE_SEG = null;
 function applyPriv() {
   $('ph').classList.toggle('priv', PRIV);
   var e = $('eye');
@@ -5611,6 +5847,86 @@ function togPriv(e) {
   applyPriv();
   if (M) renderHome();
   toast(PRIV ? '홈 카드를 접었어요' : '홈 카드를 펼쳤어요');
+}
+function shareSafe() {
+  return !!SHARE;
+}
+function tabOrd() {
+  return SHARE ? ['stk', 'cal'] : ['home', 'stk', 'ast', 'cal', 'nws'];
+}
+function shareTabOk(p) {
+  return !SHARE || p === 'stk' || p === 'cal';
+}
+function applyShareSeg() {
+  if (!SHARE) {
+    $('stkH').style.display = SEG === 'hold' ? '' : 'none';
+    $('stkW').style.display = SEG === 'watch' ? '' : 'none';
+    $('stkD').style.display = SEG === 'disc' ? '' : 'none';
+    $('stkH2').style.display = SEG === 'hlt' ? '' : 'none';
+    [].forEach.call($('seg').children, function (x) {
+      x.classList.toggle('on', x.dataset.v === SEG);
+    });
+    return;
+  }
+  SEG = 'disc';
+  [].forEach.call($('seg').children, function (x) {
+    x.classList.toggle('on', x.dataset.v === 'disc');
+  });
+  $('stkH').style.display = 'none';
+  $('stkW').style.display = 'none';
+  $('stkD').style.display = '';
+  $('stkH2').style.display = 'none';
+  if (TOK && typeof loadDX === 'function') loadDX();
+}
+function applyShare() {
+  var ph = $('ph');
+  ph.classList.toggle('share', SHARE);
+  var bar = $('shareBar'),
+    foot = $('shareFoot'),
+    st = $('shareSt'),
+    btn = $('shareBtn');
+  if (bar) bar.hidden = !SHARE;
+  if (foot) foot.hidden = !SHARE;
+  if (st) st.textContent = SHARE ? '켜짐' : '꺼짐';
+  if (btn) {
+    btn.classList.toggle('on', SHARE);
+    btn.setAttribute('aria-pressed', SHARE ? 'true' : 'false');
+  }
+  applyShareSeg();
+  if (SHARE) {
+    var cur = document.querySelector('.pg.on');
+    var p = cur ? cur.id.slice(2) : 'stk';
+    if (!shareTabOk(p)) go('stk');
+    else if (p === 'stk') applyShareSeg();
+    if (DX) renderDX();
+    if (CAL) renderCal();
+  }
+}
+function togShare(e) {
+  if (e) e.stopPropagation();
+  var cur = document.querySelector('.pg.on');
+  if (!SHARE && cur) SHARE_TAB = cur.id.slice(2);
+  if (!SHARE && typeof SEG !== 'undefined') SHARE_SEG = SEG;
+  SHARE = !SHARE;
+  sset('lime_share', SHARE ? '1' : '0');
+  applyShare();
+  if (SHARE) {
+    toast('공유 안심 모드를 켰어요');
+    if ($('p_stk').classList.contains('on') || !shareTabOk((cur && cur.id.slice(2)) || 'home'))
+      go('stk');
+    else if (CAL) renderCal();
+  } else {
+    toast('공유 안심 모드를 껐어요');
+    SEG = SHARE_SEG || 'hold';
+    applyShareSeg();
+    if (D) render();
+    if (DX) renderDX();
+    if (CAL) renderCal();
+    if (NEWS) renderNews();
+    if (SHARE_TAB && TT[SHARE_TAB]) go(SHARE_TAB);
+    SHARE_TAB = null;
+    SHARE_SEG = null;
+  }
 }
 /* ===== Target-asset goal card and editor ===== */
 /* 목표 자산 */
@@ -7104,6 +7420,7 @@ $('nch').onclick = function (e) {
 /* ===== Bottom tab navigation ===== */
 /* 탭 */
 function go(p) {
+  if (typeof shareSafe === 'function' && shareSafe() && !shareTabOk(p)) p = 'stk';
   [].forEach.call(document.querySelectorAll('.pg'), function (x) {
     x.classList.toggle('on', x.id === 'p_' + p);
   });
@@ -7115,9 +7432,12 @@ function go(p) {
   sset('lime_tab', p);
   if (p === 'nws' && TOK) loadNews();
   if (p === 'cal' && TOK) loadCal();
-  if (p === 'stk' && SEG === 'watch' && TOK) loadWatch();
-  if (p === 'stk' && SEG === 'disc' && TOK) loadDX();
-  if (p === 'stk' && SEG === 'hlt' && HSEG === 'watch' && TOK) loadWH();
+  if (p === 'stk' && typeof shareSafe === 'function' && shareSafe()) applyShareSeg();
+  else {
+    if (p === 'stk' && SEG === 'watch' && TOK) loadWatch();
+    if (p === 'stk' && SEG === 'disc' && TOK) loadDX();
+    if (p === 'stk' && SEG === 'hlt' && HSEG === 'watch' && TOK) loadWH();
+  }
 }
 $('tb').onclick = function (e) {
   var b = e.target.closest('button');
@@ -7454,7 +7774,8 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 /* 일정 */
 var CAL = null,
   CK = 'all',
-  WD = ['일', '월', '화', '수', '목', '금', '토'];
+  WD = ['일', '월', '화', '수', '목', '금', '토'],
+  CALMEMO = {};
 function loadCal(force) {
   if (CAL && !force) return renderCal();
   $('cal').innerHTML = [1, 2, 3]
@@ -7472,12 +7793,155 @@ function loadCal(force) {
         $('cal').innerHTML = '<p class="empty">일정을 불러오지 못했어요</p>';
     });
 }
-function renderCal() {
-  var L = CAL.filter(function (e) {
-    return CK === 'all' || (CK === 'etc' ? e.k === 'hol' || e.k === 'opx' : e.k === CK);
+function kstToday() {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Seoul',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(new Date());
+}
+function ymdAdd(ymd, n) {
+  var p = ymd.split('-'),
+    dt = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n));
+  return dt.toISOString().slice(0, 10);
+}
+function ymdDiff(a, b) {
+  var pa = a.split('-'),
+    pb = b.split('-');
+  return Math.round(
+    (Date.UTC(+pa[0], +pa[1] - 1, +pa[2]) - Date.UTC(+pb[0], +pb[1] - 1, +pb[2])) / 864e5
+  );
+}
+function calPick(e, keys) {
+  var i, k, v;
+  for (i = 0; i < keys.length; i++) {
+    k = keys[i];
+    v = e[k];
+    if (v != null && v !== '') return v;
+  }
+  return null;
+}
+function calFmt(v) {
+  if (v == null || v === '') return '';
+  if (typeof v === 'number' && isFinite(v)) return f(v, Math.abs(v) >= 100 ? 1 : 2);
+  return String(v);
+}
+function calNums(e) {
+  return {
+    prev: calPick(e, ['prev', 'previous', 'prior', 'prevActual']),
+    est: calPick(e, ['est', 'estimate', 'consensus', 'forecast', 'epsEst', 'epsEstimate', 'expected']),
+    act: calPick(e, ['actual', 'act', 'epsActual'])
+  };
+}
+function calMacroName(e) {
+  var t = String(e.t || '') + ' ' + String(e.id || '') + ' ' + String(e.s || '');
+  return /pce|cpi|gdp|fomc|고용|물가|금리|payroll|nonfarm/i.test(t);
+}
+function calNotes() {
+  var n = sjson('lime_cal_notes');
+  return n && typeof n === 'object' && !Array.isArray(n) ? n : {};
+}
+function calNoteKey(e) {
+  return (e.d || '') + '|' + (e.tk || e.id || e.t || '');
+}
+function calNoteSave(k, v) {
+  var n = calNotes();
+  v = String(v || '')
+    .trim()
+    .slice(0, 80);
+  if (v) n[k] = v;
+  else delete n[k];
+  sset('lime_cal_notes', JSON.stringify(n));
+}
+function calMemoTog(k) {
+  CALMEMO[k] = !CALMEMO[k];
+  if (CAL) renderCal();
+}
+function calWeekCard(all) {
+  var today = kstToday(),
+    end = ymdAdd(today, 6),
+    week = (all || []).filter(function (e) {
+      return e.d >= today && e.d <= end;
+    }),
+    macro = 0,
+    hol = 0,
+    earn = 0,
+    next = null;
+  week.forEach(function (e) {
+    if (e.k === 'macro') macro++;
+    else if (e.k === 'hol' || e.k === 'opx') hol++;
+    else if (e.k === 'earn') earn++;
+    if (!next) next = e;
+    else if (e.d < next.d) next = e;
+    else if (e.d === next.d && String(e.tm || '99:99') < String(next.tm || '99:99')) next = e;
   });
+  var dd = next ? ymdDiff(next.d, today) : null,
+    dlab = dd == null ? '' : dd === 0 ? '오늘' : dd === 1 ? '내일' : 'D-' + dd;
+  return (
+    '<div class="csum"><div class="sh"><h2>이번 주 핵심 일정 요약</h2><span class="mu2">앞으로 7일 · 한국 시간</span></div>' +
+    '<div class="csumg"><div><small>경제지표</small><b>' +
+    macro +
+    '</b></div><div><small>휴장·만기</small><b>' +
+    hol +
+    '</b></div><div><small>실적</small><b>' +
+    earn +
+    '</b></div></div>' +
+    (next
+      ? '<p class="cnext"><b>' +
+        esc(next.t) +
+        '</b><span>' +
+        dlab +
+        (next.tm ? ' · ' + esc(next.tm) : '') +
+        '</span></p>'
+      : '<p class="cnext mu2">앞으로 7일 안에 잡힌 핵심 일정이 없어요</p>') +
+    '</div>'
+  );
+}
+function calExtra(e) {
+  var n = calNums(e),
+    bits = [],
+    share = typeof shareSafe === 'function' && shareSafe(),
+    macro = e.k === 'macro' || calMacroName(e),
+    key = calNoteKey(e),
+    notes = calNotes(),
+    memo = notes[key] || '',
+    h = '';
+  if (n.prev != null) bits.push('이전 ' + esc(calFmt(n.prev)));
+  if (n.est != null) bits.push('예상 ' + esc(calFmt(n.est)));
+  if (n.act != null) bits.push('발표 ' + esc(calFmt(n.act)));
+  if (bits.length) h += '<div class="cpil">' + bits.join('<i>·</i>') + '</div>';
+  if (macro && n.prev == null && n.est == null) {
+    h +=
+      '<div class="cmac"><a href="https://kr.investing.com/economic-calendar/" target="_blank" rel="noopener noreferrer">예상치 확인</a>';
+    if (!share) {
+      h +=
+        '<button type="button" class="dxmb" onclick="calMemoTog(\'' +
+        esc(key).replace(/'/g, '') +
+        '\')">' +
+        (CALMEMO[key] ? '메모 접기' : memo ? '메모 있음' : '메모') +
+        '</button>';
+      if (CALMEMO[key])
+        h +=
+          '<input class="in" maxlength="80" autocomplete="off" placeholder="확인한 예상치 한 줄" value="' +
+          esc(memo) +
+          '" oninput="calNoteSave(\'' +
+          esc(key).replace(/'/g, '') +
+          '\',this.value)">';
+    }
+    h += '</div>';
+  }
+  return h;
+}
+function renderCal() {
+  var share = typeof shareSafe === 'function' && shareSafe(),
+    all = CAL || [],
+    L = all.filter(function (e) {
+      return CK === 'all' || (CK === 'etc' ? e.k === 'hol' || e.k === 'opx' : e.k === CK);
+    }),
+    sum = calWeekCard(all);
   if (!L.length) {
-    $('cal').innerHTML = '<p class="empty">90일 안에 일정이 없어요</p>';
+    $('cal').innerHTML = sum + '<p class="empty">90일 안에 일정이 없어요</p>';
     return;
   }
   var td = new Date(),
@@ -7492,61 +7956,66 @@ function renderCal() {
     g[e.d].push(e);
   });
   var held = {};
-  (M ? M.H : []).forEach(function (h) {
-    held[h.t] = h;
-  });
-  $('cal').innerHTML = ord
-    .map(function (d) {
-      var p = d.split('-'),
-        dt = new Date(+p[0], p[1] - 1, +p[2]),
-        dd = Math.round((dt - t0) / 864e5);
-      return (
-        '<div class="cd' +
-        (dd === 0 ? ' today' : '') +
-        '"><div class="cdh"><b>' +
-        +p[1] +
-        '/' +
-        +p[2] +
-        ' (' +
-        WD[dt.getDay()] +
-        ')</b><span>' +
-        (dd === 0 ? '오늘' : dd === 1 ? '내일' : 'D-' + dd) +
-        '</span></div>' +
-        g[d]
-          .map(function (e) {
-            var h = e.tk && held[e.tk],
-              ic =
-                e.k === 'earn'
-                  ? h && h.logo
-                    ? '<img src="' + esc(h.logo) + '" alt="">'
-                    : '<i>' + esc(e.tk.slice(0, 4)) + '</i>'
-                  : '<i>' +
-                    ({
-                      macro:
-                        { fomc: '금리', cpi: '물가', job: '고용', pce: '물가' }[e.id] || '지표',
-                      hol: '휴장',
-                      opx: '만기'
-                    }[e.k] || '일정') +
-                    '</i>';
-            return (
-              '<div class="ce k-' +
-              e.k +
-              '"><span class="cic">' +
-              ic +
-              '</span><div><b>' +
-              esc(e.t) +
-              (e.w ? ' <em>관심</em>' : '') +
-              '</b><span>' +
-              (e.tm ? e.tm + ' · ' : '') +
-              esc(e.s || '') +
-              '</span></div></div>'
-            );
-          })
-          .join('') +
-        '</div>'
-      );
-    })
-    .join('');
+  if (!share)
+    (M ? M.H : []).forEach(function (h) {
+      held[h.t] = h;
+    });
+  $('cal').innerHTML =
+    sum +
+    ord
+      .map(function (d) {
+        var p = d.split('-'),
+          dt = new Date(+p[0], p[1] - 1, +p[2]),
+          dd = Math.round((dt - t0) / 864e5);
+        return (
+          '<div class="cd' +
+          (dd === 0 ? ' today' : '') +
+          '"><div class="cdh"><b>' +
+          +p[1] +
+          '/' +
+          +p[2] +
+          ' (' +
+          WD[dt.getDay()] +
+          ')</b><span>' +
+          (dd === 0 ? '오늘' : dd === 1 ? '내일' : 'D-' + dd) +
+          '</span></div>' +
+          g[d]
+            .map(function (e) {
+              var h = !share && e.tk && held[e.tk],
+                ic =
+                  e.k === 'earn'
+                    ? h && h.logo
+                      ? '<img src="' + esc(h.logo) + '" alt="">'
+                      : '<i>' + esc((e.tk || '').slice(0, 4)) + '</i>'
+                    : '<i>' +
+                      ({
+                        macro:
+                          { fomc: '금리', cpi: '물가', job: '고용', pce: '물가' }[e.id] || '지표',
+                        hol: '휴장',
+                        opx: '만기'
+                      }[e.k] || '일정') +
+                      '</i>';
+              return (
+                '<div class="ce k-' +
+                e.k +
+                '"><span class="cic">' +
+                ic +
+                '</span><div><b>' +
+                esc(e.t) +
+                (!share && e.w ? ' <em>관심</em>' : '') +
+                '</b><span>' +
+                (e.tm ? e.tm + ' · ' : '') +
+                esc(e.s || '') +
+                '</span>' +
+                calExtra(e) +
+                '</div></div>'
+              );
+            })
+            .join('') +
+          '</div>'
+        );
+      })
+      .join('');
 }
 $('cch').onclick = function (e) {
   var b = e.target.closest('.chip');
@@ -7570,6 +8039,7 @@ var SEG = 'hold',
 $('seg').onclick = function (e) {
   var b = e.target.closest('button');
   if (!b) return;
+  if (typeof shareSafe === 'function' && shareSafe() && b.dataset.v !== 'disc') return;
   SEG = b.dataset.v;
   [].forEach.call(this.children, function (x) {
     x.classList.toggle('on', x === b);
@@ -8376,7 +8846,7 @@ function hideSplash() {
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) hidAt = Date.now();
     else if (hidAt && Date.now() - hidAt > 10 * 60e3) {
-      go('home');
+      go(typeof shareSafe === 'function' && shareSafe() ? 'stk' : 'home');
       [].forEach.call(document.querySelectorAll('.md.on'), function (m) {
         m.classList.remove('on');
       });
@@ -8387,6 +8857,8 @@ function hideSplash() {
     return;
   }
   $('ob').classList.add('off');
+  applyPriv();
+  applyShare();
   var c = sget('lime_d');
   if (c) {
     try {
@@ -8397,7 +8869,6 @@ function hideSplash() {
     } catch (e) {}
   }
   if (!splash()) showQuote(pickQuote());
-  applyPriv();
   reloadAll(false);
   startLive();
   rptCard();
@@ -8440,6 +8911,109 @@ var LS = {
   val: '저평가 성장',
   high: '신고가'
 };
+var DXMEMO = {};
+function kstYmd(dt) {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Seoul',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(dt || new Date());
+}
+function isoWeekKey(dt) {
+  var ymd = kstYmd(dt).split('-'),
+    utc = new Date(Date.UTC(+ymd[0], +ymd[1] - 1, +ymd[2])),
+    day = utc.getUTCDay() || 7;
+  utc.setUTCDate(utc.getUTCDate() + 4 - day);
+  var yearStart = new Date(Date.UTC(utc.getUTCFullYear(), 0, 1)),
+    week = Math.ceil(((utc - yearStart) / 86400000 + 1) / 7),
+    y = utc.getUTCFullYear();
+  return y + '-W' + (week < 10 ? '0' : '') + week;
+}
+function discHist() {
+  var h = sjson('lime_disc_hist');
+  return h && typeof h === 'object' && !Array.isArray(h) ? h : {};
+}
+function saveDiscSnap(five) {
+  var hist = discHist(),
+    wk = isoWeekKey(),
+    keys;
+  hist[wk] = (five || []).slice(0, 5);
+  keys = Object.keys(hist).sort();
+  while (keys.length > 8) delete hist[keys.shift()];
+  sset('lime_disc_hist', JSON.stringify(hist));
+}
+function prevDiscSnap() {
+  var hist = discHist(),
+    wk = isoWeekKey(),
+    keys = Object.keys(hist)
+      .filter(function (k) {
+        return k !== wk && Array.isArray(hist[k]);
+      })
+      .sort();
+  return keys.length ? hist[keys[keys.length - 1]] : null;
+}
+function discNotes() {
+  var n = sjson('lime_disc_notes');
+  return n && typeof n === 'object' && !Array.isArray(n) ? n : {};
+}
+function dxChgBadge(t, i, prev) {
+  var j;
+  if (!prev) return '';
+  j = prev.indexOf(t);
+  if (j < 0) return '<i class="chgbd nw">NEW</i>';
+  if (j === i) return '<i class="chgbd">유지</i>';
+  if (j > i) return '<i class="chgbd ru">▲' + (j - i) + '</i>';
+  return '<i class="chgbd rd">▼' + (i - j) + '</i>';
+}
+function dxStudy(t) {
+  var notes = discNotes(),
+    memo = notes[t] || '',
+    open = !!DXMEMO[t],
+    share = typeof shareSafe === 'function' && shareSafe(),
+    tk = encodeURIComponent(t);
+  return (
+    '<div class="dxst">' +
+    '<button type="button" class="dxmb" onclick="event.stopPropagation();dxMemoTog(\'' +
+    esc(t) +
+    '\')">' +
+    (share ? '리서치' : open ? '메모 접기' : '메모 · 리서치') +
+    '</button>' +
+    (open
+      ? '<div class="dxnote" onclick="event.stopPropagation()">' +
+        (share
+          ? ''
+          : '<input class="in" maxlength="80" autocomplete="off" placeholder="공부 메모 한 줄" value="' +
+            esc(memo) +
+            '" oninput="dxMemoSave(\'' +
+            esc(t) +
+            '\',this.value)">') +
+        '<div class="dxlnk">' +
+        '<a href="https://finance.yahoo.com/quote/' +
+        tk +
+        '" target="_blank" rel="noopener noreferrer">Yahoo Finance</a>' +
+        '<a href="https://seekingalpha.com/symbol/' +
+        tk +
+        '" target="_blank" rel="noopener noreferrer">Seeking Alpha</a>' +
+        '</div></div>'
+      : '') +
+    '</div>'
+  );
+}
+function dxMemoTog(t) {
+  DXMEMO[t] = !DXMEMO[t];
+  if ($('md9').classList.contains('on') && DXD && DXD.t === t) dxDet();
+  else if (DX) renderDX();
+}
+function dxMemoSave(t, v) {
+  var n = discNotes();
+  v = String(v || '')
+    .trim()
+    .slice(0, 80);
+  if (v) n[t] = v;
+  else delete n[t];
+  sset('lime_disc_notes', JSON.stringify(n));
+}
 function loadDX() {
   if (DX) renderDX();
   else
@@ -8466,10 +9040,11 @@ function rsn(v) {
     ? '<span class="rsn">-</span>'
     : '<span class="rsn' + (v >= 80 ? ' h' : '') + '">' + v + '</span>';
 }
-function dxRow(t, mode) {
+function dxRow(t, mode, badge) {
   var o = DX.I[t];
   if (!o) return '';
-  var L = (o.L || []).filter(function (k) {
+  var share = typeof shareSafe === 'function' && shareSafe(),
+    L = (o.L || []).filter(function (k) {
       return LS[k];
     }),
     sub;
@@ -8486,16 +9061,17 @@ function dxRow(t, mode) {
     lgo({ t: t, logo: o.logo }) +
     '<div class="nm"><b>' +
     esc(t) +
-    (o.my ? ' <i class="wty">보유</i>' : '') +
+    (!share && o.my ? ' <i class="wty">보유</i>' : '') +
+    (badge || '') +
     '</b><span>' +
     esc(sub) +
     '</span>' +
-    (mode === 'five' && (L.length || o.same)
+    (mode === 'five' && (L.length || (!share && o.same))
       ? '<div class="lt">' +
         L.map(function (k) {
           return '<i class="k">' + LS[k] + '</i>';
         }).join('') +
-        (o.same ? '<i class="hs">보유 업종 · ' + esc(o.same) + '</i>' : '') +
+        (!share && o.same ? '<i class="hs">보유 업종 · ' + esc(o.same) + '</i>' : '') +
         '</div>'
       : '') +
     '</div><div class="rt">' +
@@ -8531,15 +9107,33 @@ function renderDX() {
       ? '<p class="foot" style="padding:8px 0 0;text-align:left">주도주 변화와 추세는 기록이 2주 쌓이면 보여요 (매주 토요일 저장)</p>'
       : '') +
     '</div>';
-  if (d.five.length)
+  if (d.five.length) {
+    var prevFive = prevDiscSnap(),
+      dropped = prevFive
+        ? prevFive.filter(function (t) {
+            return d.five.indexOf(t) < 0;
+          })
+        : [];
+    saveDiscSnap(d.five);
     h +=
       '<div class="dxsec"><div class="sh"><h2>이번 주 발굴 5선</h2><span class="mu2">렌즈 점수순 · 같은 업종 최대 2개</span></div>' +
       d.five
-        .map(function (t) {
-          return dxRow(t, 'five');
+        .map(function (t, i) {
+          return (
+            '<div class="dx5">' +
+            dxRow(t, 'five', dxChgBadge(t, i, prevFive)) +
+            dxStudy(t) +
+            '</div>'
+          );
         })
         .join('') +
+      (prevFive
+        ? dropped.length
+          ? '<p class="dxft">지난주 대비 이탈: ' + dropped.map(esc).join(', ') + '</p>'
+          : '<p class="dxft">지난주 5선과 종목 구성이 같아요</p>'
+        : '<p class="dxft">다음 주부터 지난주 대비 변화가 자동으로 비교돼요</p>') +
       '</div>';
+  }
   if (d.inds.length)
     h +=
       '<div class="dxsec"><div class="sh"><h2>주도 업종</h2><span class="mu2">업종 주도력 중앙값</span></div>' +
@@ -8567,14 +9161,17 @@ function renderDX() {
         })
         .join('') +
       '</div>';
-  var held = {};
-  if (M && M.H)
+  var share = typeof shareSafe === 'function' && shareSafe(),
+    held = {};
+  if (!share && M && M.H)
     M.H.forEach(function (x) {
       held[x.t] = 1;
     });
-  var my = (d.my || []).filter(function (t) {
-    return !M || held[t];
-  });
+  var my = share
+    ? []
+    : (d.my || []).filter(function (t) {
+        return !M || held[t];
+      });
   if (my.length)
     h +=
       '<div class="dxsec"><div class="sh"><h2>내 종목 주도력</h2><span class="mu2">높을수록 시장보다 강함</span></div>' +
@@ -8688,9 +9285,12 @@ function dxOpen(t) {
 function dxDet() {
   var d = DXD,
     hg = d.h52 && d.p ? (d.p / d.h52 - 1) * 100 : null,
-    inW = (WL || []).some(function (w) {
-      return w.t === d.t;
-    });
+    share = typeof shareSafe === 'function' && shareSafe(),
+    inW =
+      !share &&
+      (WL || []).some(function (w) {
+        return w.t === d.t;
+      });
   function ck(v, a, b) {
     return v == null
       ? '<b class="na">데이터 없음</b>'
@@ -8822,7 +9422,10 @@ function dxDet() {
       Math.round((r.b / tt) * 100) +
       '%</span></div>';
   }
-  if (inW)
+  h += dxStudy(d.t);
+  if (share) {
+    /* 공유 안심 모드에서는 관심·보유 표시와 담기 UI를 숨긴다 */
+  } else if (inW)
     h += '<button class="cta ghost" style="margin-top:18px" disabled>관심종목에 있어요</button>';
   else
     h +=
@@ -10194,6 +10797,7 @@ ICP.med = '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8
 ICP.cart =
   '<circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 11h11L21 8H6.3"/>';
 ICP.receipt = '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>';
+if (typeof applyShare === 'function') applyShare();
 </script>
 </body>
 </html>

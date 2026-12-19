@@ -124,3 +124,4 @@ ICP.med = '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8
 ICP.cart =
   '<circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 11h11L21 8H6.3"/>';
 ICP.receipt = '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>';
+if (typeof applyShare === 'function') applyShare();

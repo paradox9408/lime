@@ -145,7 +145,7 @@ function quick() {
 })();
 (function () {
   var sc = $('sc'),
-    ORD = ['home', 'stk', 'ast', 'cal', 'nws'],
+    ORD = typeof tabOrd === 'function' ? tabOrd() : ['home', 'stk', 'ast', 'cal', 'nws'],
     st = null,
     pend = null;
   function flush() {
@@ -174,6 +174,7 @@ function quick() {
         return;
       }
       var cur = document.querySelector('.pg.on');
+      ORD = typeof tabOrd === 'function' ? tabOrd() : ORD;
       st = {
         x: e.touches[0].clientX,
         y: e.touches[0].clientY,

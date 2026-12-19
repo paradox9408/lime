@@ -16,7 +16,7 @@
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) hidAt = Date.now();
     else if (hidAt && Date.now() - hidAt > 10 * 60e3) {
-      go('home');
+      go(typeof shareSafe === 'function' && shareSafe() ? 'stk' : 'home');
       [].forEach.call(document.querySelectorAll('.md.on'), function (m) {
         m.classList.remove('on');
       });
@@ -27,6 +27,8 @@
     return;
   }
   $('ob').classList.add('off');
+  applyPriv();
+  applyShare();
   var c = sget('lime_d');
   if (c) {
     try {
@@ -37,7 +39,6 @@
     } catch (e) {}
   }
   if (!splash()) showQuote(pickQuote());
-  applyPriv();
   reloadAll(false);
   startLive();
   rptCard();
