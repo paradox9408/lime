@@ -1,0 +1,223 @@
+/* ===== Discovery screener layout ===== */
+.dxs {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.dxs .in {
+  flex: 1;
+  padding: 12px 14px;
+}
+.dxs button {
+  border: 0;
+  background: var(--tx);
+  color: var(--bg);
+  border-radius: 12px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+.dxsec {
+  margin: 18px 0 0;
+}
+.dxsec:first-child {
+  margin-top: 0;
+}
+.dxsec .sh h2 {
+  font-size: 17px;
+}
+.dxm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.dxm div {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+.dxm small {
+  display: block;
+  font-size: 12px;
+  color: var(--mu);
+}
+.dxm b {
+  font-size: 20px;
+  font-weight: 800;
+}
+.dxm em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  margin-left: 6px;
+}
+.lt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.lt i {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--tx2);
+  white-space: nowrap;
+}
+.lt i.k {
+  background: var(--key-soft);
+  color: var(--key-tx);
+}
+.rsn {
+  display: inline-block;
+  min-width: 34px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 3px 6px;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--tx2);
+}
+.rsn.h {
+  background: var(--key-soft);
+  color: var(--key-tx);
+}
+.ind {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ln);
+}
+.ind:last-child {
+  border-bottom: 0;
+}
+.ind .k {
+  width: 20px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--mu);
+}
+.ind .nm b {
+  font-size: 15px;
+}
+.ind .nm span {
+  font-size: 12px;
+}
+.rsbar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--card);
+  overflow: hidden;
+  width: 64px;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.rsbar i {
+  display: block;
+  height: 100%;
+  background: var(--key);
+  border-radius: 3px;
+}
+.dxd .hh {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+.dxd .hh .nm b {
+  font-size: 20px;
+}
+.dxd .pr {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 2px 0 10px;
+}
+.cck {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 4px 14px;
+  margin: 12px 0;
+}
+.cck div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ln);
+  font-size: 14px;
+}
+.cck div:last-child {
+  border-bottom: 0;
+}
+.cck b {
+  font-size: 14px;
+}
+.cck .ok {
+  color: var(--key-tx);
+}
+.cck .no {
+  color: var(--up);
+}
+.cck .na {
+  color: var(--mu);
+}
+.yoy {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0 12px;
+}
+.yoy div {
+  flex: 1;
+  background: var(--card);
+  border-radius: 12px;
+  padding: 8px 4px;
+  text-align: center;
+}
+.yoy small {
+  display: block;
+  font-size: 12px;
+  color: var(--mu);
+}
+.yoy b {
+  font-size: 14px;
+}
+.tyc {
+  display: flex;
+  gap: 6px;
+  margin: 4px 0 0;
+}
+.tyc button {
+  flex: 1;
+  border: 1.5px solid var(--ln);
+  background: none;
+  border-radius: 12px;
+  padding: 9px 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tx2);
+  font-family: inherit;
+  cursor: pointer;
+}
+.tyc button.on {
+  border-color: var(--key);
+  background: var(--key-soft);
+  color: var(--key-tx);
+}
+.wty {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: var(--key-soft);
+  color: var(--key-tx);
+  margin-right: 4px;
+}

@@ -1,0 +1,22 @@
+/* ===== Bottom tab navigation ===== */
+/* 탭 */
+function go(p) {
+  [].forEach.call(document.querySelectorAll('.pg'), function (x) {
+    x.classList.toggle('on', x.id === 'p_' + p);
+  });
+  [].forEach.call(document.querySelectorAll('#tb button'), function (b) {
+    b.classList.toggle('on', b.dataset.p === p);
+  });
+  $('ttl').textContent = TT[p];
+  $('sc').scrollTop = 0;
+  sset('lime_tab', p);
+  if (p === 'nws' && TOK) loadNews();
+  if (p === 'cal' && TOK) loadCal();
+  if (p === 'stk' && SEG === 'watch' && TOK) loadWatch();
+  if (p === 'stk' && SEG === 'disc' && TOK) loadDX();
+  if (p === 'stk' && SEG === 'hlt' && HSEG === 'watch' && TOK) loadWH();
+}
+$('tb').onclick = function (e) {
+  var b = e.target.closest('button');
+  if (b) go(b.dataset.p);
+};

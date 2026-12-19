@@ -1,0 +1,253 @@
+/* ===== Correction buy-plan card and ladder ===== */
+.sg {
+  border: 1px solid var(--ln);
+  border-radius: 20px;
+  padding: 18px;
+}
+.sgh {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 700;
+}
+.mu2 {
+  color: var(--mu);
+  font-weight: 500;
+  font-size: 12px;
+}
+.sgb {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  margin: 8px 0 4px;
+  color: var(--key-tx);
+}
+.sgs {
+  font-size: 13px;
+  color: var(--tx2);
+  line-height: 1.5;
+}
+.lad {
+  position: relative;
+  height: 40px;
+  margin: 18px 6px 2px;
+}
+.lad .ln {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12px;
+  height: 4px;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--key-soft) 0%,
+    var(--key-soft) var(--z),
+    var(--ln) var(--z)
+  );
+}
+.lad .mk {
+  position: absolute;
+  top: 16px;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 11px;
+  color: var(--mu);
+  white-space: nowrap;
+}
+.lad .mk i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin: 3px auto 8px;
+  background: var(--ln);
+}
+.lad .mk.hit i {
+  background: var(--key-tx);
+}
+.lad .mk {
+  top: 8px !important;
+  font-size: 12px;
+}
+.lad .mk.hit {
+  color: var(--key-tx);
+  font-weight: 700;
+}
+.lad .cur {
+  position: absolute;
+  top: 5px;
+  transform: translateX(-50%);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.lad .cur:after {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--key);
+  border: 3px solid var(--bg);
+  margin: 0 auto;
+  box-shadow: 0 0 0 1px var(--ln);
+}
+.sgc {
+  position: relative;
+  margin-top: 10px;
+}
+.sgc svg {
+  width: 100%;
+  height: 120px;
+  display: block;
+  overflow: visible;
+}
+.tip2 {
+  position: absolute;
+  top: -6px;
+  transform: translateX(-50%);
+  background: var(--tx);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+}
+.sgl {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--tx2);
+  margin-top: 6px;
+  align-items: center;
+}
+.sgl i {
+  display: inline-block;
+  width: 10px;
+  height: 3px;
+  border-radius: 2px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.sgl .mu2 {
+  margin-left: auto;
+}
+.stp {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+.stp li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  border-top: 1px solid var(--ln);
+  font-size: 14px;
+}
+.stp .n {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--mu);
+  font-size: 12px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex: 0 0 22px;
+}
+.stp li.done .n {
+  background: var(--key);
+  color: var(--key-ink);
+}
+.stp .tx {
+  flex: 1;
+}
+.stp .tx b {
+  display: block;
+  font-weight: 700;
+}
+.stp .tx span {
+  font-size: 12px;
+  color: var(--mu);
+}
+.stp em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--tx2);
+  white-space: nowrap;
+}
+.stp li.done em {
+  background: var(--key-soft);
+  color: var(--key-tx);
+}
+.sgs b {
+  color: var(--tx);
+}
+.sgd {
+  margin-top: 6px;
+}
+.sgd summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mu);
+  text-align: center;
+  padding: 8px 0 0;
+}
+.sgd summary::-webkit-details-marker {
+  display: none;
+}
+.sgd summary:after {
+  content: " ⌄";
+}
+.sgd[open] summary:after {
+  content: " ⌃";
+}
+.sgf {
+  font-size: 12px;
+  color: var(--mu);
+  line-height: 1.6;
+  margin: 12px 0 0;
+}
+.wq {
+  margin: 2px 0 16px;
+}
+.wq .wbar {
+  margin: 0 0 10px;
+  height: 12px;
+}
+.wq ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 13px;
+}
+.wq li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--tx2);
+}
+.wq li i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+.wq li b {
+  color: var(--tx);
+  font-weight: 700;
+}

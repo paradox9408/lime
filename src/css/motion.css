@@ -1,0 +1,319 @@
+/* ===== Motion, press feedback, reduced-motion, sheet animation ===== */
+/* 3단계 · 움직임과 손맛 (Emil Design Eng) */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-io: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  color-scheme: light dark;
+}
+/* 탭 전환: 하루 수십 번 보는 움직임이라 짧고 조용하게 */
+.pg.on {
+  animation: fo 0.16s var(--ease-out);
+}
+.pg.inR {
+  animation: inR 0.2s var(--ease-out);
+}
+.pg.inL {
+  animation: inL 0.2s var(--ease-out);
+}
+@keyframes inR {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes inL {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fo {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* 바텀시트: 아래에서 자기 높이만큼 올라오고, 배경은 같이 어두워짐 */
+.sheet {
+  overscroll-behavior: contain;
+}
+/* 펼치기·접기 */
+.det.on {
+  animation: detIn 0.2s var(--ease-out);
+}
+@keyframes detIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* 토스트: 같은 방향으로 들어오고 나감 */
+.toast {
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s var(--ease-out);
+}
+/* 누르는 느낌: 눌렀다는 걸 바로 알려주는 0.97 */
+.chip,
+.cta,
+.fab,
+.srow,
+.rcard,
+.ic,
+.seg button,
+.tk button,
+.tyc button,
+.spm button,
+.grc button,
+.ck,
+.gedit,
+.pedit,
+.addw,
+.gnone,
+.sgx,
+.eye,
+.dxs button,
+.tb button,
+.qt,
+.ptc {
+  transition:
+    transform 0.16s var(--ease-out),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+.chip:active,
+.cta:active,
+.fab:active,
+.srow:active,
+.rcard:active,
+.ic:active,
+.seg button:active,
+.tk button:active,
+.tyc button:active,
+.spm button:active,
+.grc button:active,
+.ck:active,
+.gedit:active,
+.pedit:active,
+.addw:active,
+.gnone:active,
+.sgx:active,
+.eye:active,
+.dxs button:active,
+.ptc:active {
+  transform: scale(0.97);
+}
+.fab:active {
+  transform: scale(0.96);
+}
+.tb button:active svg {
+  transform: scale(0.9);
+}
+.tb button svg {
+  transition: transform 0.16s var(--ease-out);
+}
+.row,
+.ar,
+.ce {
+  transition: background-color 0.15s ease;
+}
+.row:active,
+.ar:active {
+  background: var(--card);
+}
+.cta:disabled:active,
+.sgx:disabled:active {
+  transform: none;
+}
+/* 마우스가 있는 기기에서만 hover */
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover,
+  .ic:hover,
+  .srow:hover,
+  .gedit:hover,
+  .pedit:hover {
+    filter: brightness(0.97);
+  }
+  .cta:hover,
+  .fab:hover,
+  .sgx:hover {
+    filter: brightness(1.04);
+  }
+  .row:hover,
+  .ar:hover {
+    background: var(--card);
+  }
+}
+/* 라임이: 처음 열 때 한 번만 쏙 올라오고, 말풍선은 살짝 뒤에 */
+.bsvg {
+  animation: peek 0.5s var(--ease-out) 0.1s both;
+}
+@keyframes peek {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.bub {
+  transition:
+    opacity 0.3s var(--ease-out) 0.25s,
+    transform 0.3s var(--ease-out) 0.25s;
+}
+/* 숫자 카드가 바뀔 때 눈에 덜 걸리게 */
+.hero .v,
+.mini b,
+.acct b,
+.gtop b {
+  transition: color 0.2s ease;
+}
+/* 움직임 줄이기: 이동은 빼고 페이드만 남김 */
+@media (prefers-reduced-motion: reduce) {
+  .pg.on,
+  .pg.inR,
+  .pg.inL,
+  .det.on,
+  .qt.fade span,
+  .qt.fade small,
+  .spl.on,
+  .bsvg {
+    animation: fo 0.15s ease !important;
+  }
+  .toast,
+  .bub {
+    transition: opacity 0.2s ease !important;
+    transform: translateX(-50%) !important;
+  }
+  .bub {
+    transform: none !important;
+  }
+  .top small i.lv,
+  #rf.spin svg,
+  .ptr.spin svg,
+  .ld * {
+    animation: none !important;
+  }
+  .chip:active,
+  .cta:active,
+  .fab:active,
+  .srow:active,
+  .rcard:active,
+  .ic:active,
+  .seg button:active {
+    transform: none;
+  }
+  .sw .swr {
+    transition: none;
+  }
+}
+/* 4단계 · 기본기 (Web Interface Guidelines) */
+button,
+.row,
+.ar,
+a {
+  touch-action: manipulation;
+}
+.scroll {
+  overscroll-behavior-y: contain;
+  scroll-padding-top: 80px;
+}
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+.sgs,
+.note,
+.rcard small,
+.gnone small,
+.foot,
+.hint {
+  text-wrap: pretty;
+}
+.nm,
+.an,
+.av,
+.rt {
+  min-width: 0;
+}
+.nm span,
+.an span {
+  overflow-wrap: anywhere;
+}
+[role="button"]:focus-visible,
+.row:focus-visible,
+.ar:focus-visible {
+  outline: 2px solid var(--key-tx);
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+
+/* 바텀시트: 열고 닫기 모두 움직이게 (닫힐 때가 더 빠름) */
+.md {
+  display: flex;
+  visibility: hidden;
+  background: rgba(0, 0, 0, 0);
+  pointer-events: none;
+  transition:
+    background-color 0.24s ease,
+    visibility 0s linear 0.26s;
+}
+.md.on {
+  visibility: visible;
+  background: rgba(0, 0, 0, 0.4);
+  pointer-events: auto;
+  transition:
+    background-color 0.2s ease,
+    visibility 0s;
+}
+.md .sheet {
+  transform: translateY(100%);
+  transition: transform 0.26s var(--ease-io);
+}
+.md.on .sheet {
+  transform: none;
+  transition: transform 0.42s var(--ease-drawer);
+}
+.md .sheet.drag {
+  transition: none;
+}
+.grab {
+  width: 40px;
+  height: 5px;
+  border-radius: 3px;
+  margin: 0 auto 16px;
+  cursor: grab;
+  position: relative;
+}
+.grab:before {
+  content: "";
+  position: absolute;
+  inset: -14px -60px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .md .sheet,
+  .md.on .sheet {
+    transform: none !important;
+    transition: none !important;
+  }
+}
