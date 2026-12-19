@@ -208,6 +208,8 @@ function pinDone(v) {
         $('ob').classList.add('off');
         if (j.first) toast('비밀번호를 정했어요');
         showQuote(pickQuote());
+        applyPriv();
+        applyShare();
         reloadAll(false);
         startLive();
       } else shake(j.err || '다시 시도해 주세요');

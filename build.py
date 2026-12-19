@@ -22,6 +22,7 @@ CSS_FILES = [
     'css/theme.css',
     'css/motion.css',
     'css/polish.css',
+    'css/share.css',
 ]
 JS_FILES = [
     'js/core.js',

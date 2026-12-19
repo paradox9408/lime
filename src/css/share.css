@@ -1,0 +1,161 @@
+/* ===== Calendar week summary, consensus pills, Share-Safe Mode ===== */
+.csum {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 14px 14px 12px;
+  margin: 8px 0 10px;
+}
+.csum .sh {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.csum .sh h2 {
+  font-size: 16px;
+  margin: 0;
+}
+.csumg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.csumg div {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 10px 10px 8px;
+}
+.csumg small {
+  display: block;
+  font-size: 12px;
+  color: var(--mu);
+}
+.csumg b {
+  font-size: 20px;
+  font-weight: 800;
+}
+.cnext {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.cnext b {
+  display: block;
+  font-size: 14px;
+}
+.cnext span {
+  color: var(--key-tx);
+  font-weight: 700;
+}
+.cpil {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tx2);
+}
+.cpil + .cpil {
+  margin-top: 3px;
+}
+.cpil b {
+  font-weight: 800;
+  color: var(--tx);
+  margin-right: 2px;
+}
+.cpil i {
+  font-style: normal;
+  color: var(--mu);
+  font-weight: 600;
+}
+.cmac {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.cmac a {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--key-tx);
+  text-decoration: none;
+  background: var(--key-soft);
+  border-radius: 999px;
+  padding: 4px 9px;
+}
+.cmac .in {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+.sharebar[hidden],
+.sharefoot[hidden] {
+  display: none !important;
+}
+.sharebar {
+  display: none;
+  margin: 0 20px 10px;
+  background: var(--key-soft);
+  color: var(--key-tx);
+  border-radius: 999px;
+  padding: 8px 8px 8px 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.sharebar button {
+  border: 0;
+  background: var(--bg);
+  color: var(--tx);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+}
+.sharefoot {
+  display: none;
+  margin: 18px 20px 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--mu);
+  line-height: 1.5;
+}
+#shareBtn.on {
+  background: var(--key-soft);
+  color: var(--key-tx);
+}
+#ph.share .sharebar {
+  display: flex;
+}
+#ph.share .sharefoot {
+  display: block;
+}
+#ph.share #fab,
+#ph.share #tb button[data-p='home'],
+#ph.share #tb button[data-p='ast'],
+#ph.share #tb button[data-p='nws'],
+#ph.share #p_home,
+#ph.share #p_ast,
+#ph.share #p_nws,
+#ph.share #seg button[data-v='hold'],
+#ph.share #seg button[data-v='watch'],
+#ph.share #seg button[data-v='hlt'],
+#ph.share .privs,
+#ph.share .wty,
+#ph.share .hs,
+#ph.share .ce b em {
+  display: none !important;
+}
+#ph.share #seg {
+  display: none;
+}
+#ph.share .scroll {
+  padding-bottom: calc(120px + env(safe-area-inset-bottom));
+}

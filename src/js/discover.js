@@ -28,6 +28,109 @@ var LS = {
   val: '저평가 성장',
   high: '신고가'
 };
+var DXMEMO = {};
+function kstYmd(dt) {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Seoul',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(dt || new Date());
+}
+function isoWeekKey(dt) {
+  var ymd = kstYmd(dt).split('-'),
+    utc = new Date(Date.UTC(+ymd[0], +ymd[1] - 1, +ymd[2])),
+    day = utc.getUTCDay() || 7;
+  utc.setUTCDate(utc.getUTCDate() + 4 - day);
+  var yearStart = new Date(Date.UTC(utc.getUTCFullYear(), 0, 1)),
+    week = Math.ceil(((utc - yearStart) / 86400000 + 1) / 7),
+    y = utc.getUTCFullYear();
+  return y + '-W' + (week < 10 ? '0' : '') + week;
+}
+function discHist() {
+  var h = sjson('lime_disc_hist');
+  return h && typeof h === 'object' && !Array.isArray(h) ? h : {};
+}
+function saveDiscSnap(five) {
+  var hist = discHist(),
+    wk = isoWeekKey(),
+    keys;
+  hist[wk] = (five || []).slice(0, 5);
+  keys = Object.keys(hist).sort();
+  while (keys.length > 8) delete hist[keys.shift()];
+  sset('lime_disc_hist', JSON.stringify(hist));
+}
+function prevDiscSnap() {
+  var hist = discHist(),
+    wk = isoWeekKey(),
+    keys = Object.keys(hist)
+      .filter(function (k) {
+        return k !== wk && Array.isArray(hist[k]);
+      })
+      .sort();
+  return keys.length ? hist[keys[keys.length - 1]] : null;
+}
+function discNotes() {
+  var n = sjson('lime_disc_notes');
+  return n && typeof n === 'object' && !Array.isArray(n) ? n : {};
+}
+function dxChgBadge(t, i, prev) {
+  var j;
+  if (!prev) return '';
+  j = prev.indexOf(t);
+  if (j < 0) return '<i class="chgbd nw">NEW</i>';
+  if (j === i) return '<i class="chgbd">유지</i>';
+  if (j > i) return '<i class="chgbd ru">▲' + (j - i) + '</i>';
+  return '<i class="chgbd rd">▼' + (i - j) + '</i>';
+}
+function dxStudy(t) {
+  var notes = discNotes(),
+    memo = notes[t] || '',
+    open = !!DXMEMO[t],
+    share = typeof shareSafe === 'function' && shareSafe(),
+    tk = encodeURIComponent(t);
+  return (
+    '<div class="dxst">' +
+    '<button type="button" class="dxmb" onclick="event.stopPropagation();dxMemoTog(\'' +
+    esc(t) +
+    '\')">' +
+    (share ? '리서치' : open ? '메모 접기' : '메모 · 리서치') +
+    '</button>' +
+    (open
+      ? '<div class="dxnote" onclick="event.stopPropagation()">' +
+        (share
+          ? ''
+          : '<input class="in" maxlength="80" autocomplete="off" placeholder="공부 메모 한 줄" value="' +
+            esc(memo) +
+            '" oninput="dxMemoSave(\'' +
+            esc(t) +
+            '\',this.value)">') +
+        '<div class="dxlnk">' +
+        '<a href="https://finance.yahoo.com/quote/' +
+        tk +
+        '" target="_blank" rel="noopener noreferrer">Yahoo Finance</a>' +
+        '<a href="https://seekingalpha.com/symbol/' +
+        tk +
+        '" target="_blank" rel="noopener noreferrer">Seeking Alpha</a>' +
+        '</div></div>'
+      : '') +
+    '</div>'
+  );
+}
+function dxMemoTog(t) {
+  DXMEMO[t] = !DXMEMO[t];
+  if ($('md9').classList.contains('on') && DXD && DXD.t === t) dxDet();
+  else if (DX) renderDX();
+}
+function dxMemoSave(t, v) {
+  var n = discNotes();
+  v = String(v || '')
+    .trim()
+    .slice(0, 80);
+  if (v) n[t] = v;
+  else delete n[t];
+  sset('lime_disc_notes', JSON.stringify(n));
+}
 function loadDX() {
   if (DX) renderDX();
   else
@@ -54,10 +157,11 @@ function rsn(v) {
     ? '<span class="rsn">-</span>'
     : '<span class="rsn' + (v >= 80 ? ' h' : '') + '">' + v + '</span>';
 }
-function dxRow(t, mode) {
+function dxRow(t, mode, badge) {
   var o = DX.I[t];
   if (!o) return '';
-  var L = (o.L || []).filter(function (k) {
+  var share = typeof shareSafe === 'function' && shareSafe(),
+    L = (o.L || []).filter(function (k) {
       return LS[k];
     }),
     sub;
@@ -74,16 +178,17 @@ function dxRow(t, mode) {
     lgo({ t: t, logo: o.logo }) +
     '<div class="nm"><b>' +
     esc(t) +
-    (o.my ? ' <i class="wty">보유</i>' : '') +
+    (!share && o.my ? ' <i class="wty">보유</i>' : '') +
+    (badge || '') +
     '</b><span>' +
     esc(sub) +
     '</span>' +
-    (mode === 'five' && (L.length || o.same)
+    (mode === 'five' && (L.length || (!share && o.same))
       ? '<div class="lt">' +
         L.map(function (k) {
           return '<i class="k">' + LS[k] + '</i>';
         }).join('') +
-        (o.same ? '<i class="hs">보유 업종 · ' + esc(o.same) + '</i>' : '') +
+        (!share && o.same ? '<i class="hs">보유 업종 · ' + esc(o.same) + '</i>' : '') +
         '</div>'
       : '') +
     '</div><div class="rt">' +
@@ -119,15 +224,33 @@ function renderDX() {
       ? '<p class="foot" style="padding:8px 0 0;text-align:left">주도주 변화와 추세는 기록이 2주 쌓이면 보여요 (매주 토요일 저장)</p>'
       : '') +
     '</div>';
-  if (d.five.length)
+  if (d.five.length) {
+    var prevFive = prevDiscSnap(),
+      dropped = prevFive
+        ? prevFive.filter(function (t) {
+            return d.five.indexOf(t) < 0;
+          })
+        : [];
+    saveDiscSnap(d.five);
     h +=
       '<div class="dxsec"><div class="sh"><h2>이번 주 발굴 5선</h2><span class="mu2">렌즈 점수순 · 같은 업종 최대 2개</span></div>' +
       d.five
-        .map(function (t) {
-          return dxRow(t, 'five');
+        .map(function (t, i) {
+          return (
+            '<div class="dx5">' +
+            dxRow(t, 'five', dxChgBadge(t, i, prevFive)) +
+            dxStudy(t) +
+            '</div>'
+          );
         })
         .join('') +
+      (prevFive
+        ? dropped.length
+          ? '<p class="dxft">지난주 대비 이탈: ' + dropped.map(esc).join(', ') + '</p>'
+          : '<p class="dxft">지난주 5선과 종목 구성이 같아요</p>'
+        : '<p class="dxft">다음 주부터 지난주 대비 변화가 자동으로 비교돼요</p>') +
       '</div>';
+  }
   if (d.inds.length)
     h +=
       '<div class="dxsec"><div class="sh"><h2>주도 업종</h2><span class="mu2">업종 주도력 중앙값</span></div>' +
@@ -155,14 +278,17 @@ function renderDX() {
         })
         .join('') +
       '</div>';
-  var held = {};
-  if (M && M.H)
+  var share = typeof shareSafe === 'function' && shareSafe(),
+    held = {};
+  if (!share && M && M.H)
     M.H.forEach(function (x) {
       held[x.t] = 1;
     });
-  var my = (d.my || []).filter(function (t) {
-    return !M || held[t];
-  });
+  var my = share
+    ? []
+    : (d.my || []).filter(function (t) {
+        return !M || held[t];
+      });
   if (my.length)
     h +=
       '<div class="dxsec"><div class="sh"><h2>내 종목 주도력</h2><span class="mu2">높을수록 시장보다 강함</span></div>' +
@@ -276,9 +402,12 @@ function dxOpen(t) {
 function dxDet() {
   var d = DXD,
     hg = d.h52 && d.p ? (d.p / d.h52 - 1) * 100 : null,
-    inW = (WL || []).some(function (w) {
-      return w.t === d.t;
-    });
+    share = typeof shareSafe === 'function' && shareSafe(),
+    inW =
+      !share &&
+      (WL || []).some(function (w) {
+        return w.t === d.t;
+      });
   function ck(v, a, b) {
     return v == null
       ? '<b class="na">데이터 없음</b>'
@@ -410,7 +539,10 @@ function dxDet() {
       Math.round((r.b / tt) * 100) +
       '%</span></div>';
   }
-  if (inW)
+  h += dxStudy(d.t);
+  if (share) {
+    /* 공유 안심 모드에서는 관심·보유 표시와 담기 UI를 숨긴다 */
+  } else if (inW)
     h += '<button class="cta ghost" style="margin-top:18px" disabled>관심종목에 있어요</button>';
   else
     h +=

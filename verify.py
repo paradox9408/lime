@@ -98,6 +98,23 @@ def main():
     if VAPID not in current:
         errors.append('index.html is missing the VAPID public key')
 
+    for needle in (
+        'lime_disc_hist',
+        'lime_disc_notes',
+        '공유 안심 모드',
+        '이번 주 핵심 일정 요약',
+        'https://finance.yahoo.com/quote/',
+        'https://seekingalpha.com/symbol/',
+        'https://kr.investing.com/economic-calendar/',
+        '참고용 데이터이며 매수·매도 추천이 아닙니다',
+        '/api/macro',
+        "credentials: 'same-origin'",
+    ):
+        if needle not in current:
+            errors.append('index.html is missing expected feature text: ' + needle)
+    if 'apps-script/' in current or 'lime_api.gs' in current:
+        errors.append('index.html must not include Apps Script sources')
+
     body = read('body.html')
     js_src = concat(JS_FILES)
     js_built = extract_script(current) if current else js_src.replace('__API__', API).replace('__VAPID__', VAPID)
