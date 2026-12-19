@@ -7775,14 +7775,42 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 var CAL = null,
   CK = 'all',
   WD = ['일', '월', '화', '수', '목', '금', '토'],
-  CALMEMO = {};
+  CALMEMO = {},
+  MACRO = null,
+  MACRO_BUSY = 0;
+function loadMacro() {
+  if (MACRO) return Promise.resolve(MACRO);
+  if (MACRO_BUSY) return Promise.resolve(MACRO || []);
+  MACRO_BUSY = 1;
+  return fetch('/api/macro', { credentials: 'omit' })
+    .then(function (r) {
+      return r.json();
+    })
+    .then(function (j) {
+      MACRO_BUSY = 0;
+      MACRO = j && j.ok && Array.isArray(j.d) ? j.d : [];
+      return MACRO;
+    })
+    .catch(function () {
+      MACRO_BUSY = 0;
+      return MACRO || [];
+    });
+}
 function loadCal(force) {
-  if (CAL && !force) return renderCal();
+  if (CAL && !force) {
+    loadMacro().then(function () {
+      if (CAL) renderCal();
+    });
+    return renderCal();
+  }
   $('cal').innerHTML = [1, 2, 3]
     .map(function () {
       return '<div class="sk"><i style="width:30%"></i><i style="width:90%;height:14px"></i></div>';
     })
     .join('');
+  loadMacro().then(function () {
+    if (CAL) renderCal();
+  });
   api('cal')
     .then(function (j) {
       CAL = j.ok ? j.d : [];
@@ -7827,16 +7855,73 @@ function calFmt(v) {
   if (typeof v === 'number' && isFinite(v)) return f(v, Math.abs(v) >= 100 ? 1 : 2);
   return String(v);
 }
-function calNums(e) {
-  return {
-    prev: calPick(e, ['prev', 'previous', 'prior', 'prevActual']),
-    est: calPick(e, ['est', 'estimate', 'consensus', 'forecast', 'epsEst', 'epsEstimate', 'expected']),
-    act: calPick(e, ['actual', 'act', 'epsActual'])
-  };
-}
 function calMacroName(e) {
   var t = String(e.t || '') + ' ' + String(e.id || '') + ' ' + String(e.s || '');
-  return /pce|cpi|gdp|fomc|고용|물가|금리|payroll|nonfarm/i.test(t);
+  return /pce|cpi|gdp|fomc|고용|물가|금리|payroll|nonfarm|실업|ppi|소매/i.test(t);
+}
+function calCat(e) {
+  var id = String(e.id || '').toLowerCase(),
+    t = (String(e.t || '') + ' ' + String(e.s || '') + ' ' + id).toLowerCase();
+  if (id === 'pce' || /pce|개인소비/.test(t)) return /core|근원/.test(t) ? 'core-pce' : 'pce';
+  if (id === 'cpi' || /cpi|소비자물가/.test(t)) return /core|근원/.test(t) ? 'core-cpi' : 'cpi';
+  if (id === 'job' || /고용|nfp|payroll|nonfarm|실업/.test(t))
+    return /실업|unemployment/.test(t) && !/고용보고서|nfp|payroll/.test(t) ? 'unemployment' : 'nfp';
+  if (id === 'fomc' || /fomc|연방기금|금리결정/.test(t)) return 'fomc';
+  if (/gdp|국내총생산/.test(t)) return 'gdp';
+  if (/ppi|생산자물가/.test(t)) return /core|근원/.test(t) ? 'core-ppi' : 'ppi';
+  if (/retail|소매판매/.test(t)) return 'retail';
+  if (id === 'cpi' || /물가/.test(t)) return 'cpi';
+  return '';
+}
+function calPref(cat, coreHint) {
+  if (cat === 'pce' || cat === 'core-pce')
+    return coreHint || cat === 'core-pce'
+      ? ['core-pce|yoy', 'core-pce|mom', 'core-pce|', 'pce|yoy', 'pce|mom', 'pce|']
+      : ['pce|yoy', 'core-pce|yoy', 'pce|mom', 'core-pce|mom', 'pce|', 'core-pce|'];
+  if (cat === 'cpi' || cat === 'core-cpi')
+    return coreHint || cat === 'core-cpi'
+      ? ['core-cpi|yoy', 'core-cpi|mom', 'core-cpi|', 'cpi|yoy', 'cpi|mom', 'cpi|']
+      : ['cpi|yoy', 'core-cpi|yoy', 'cpi|mom', 'core-cpi|mom', 'cpi|', 'core-cpi|'];
+  if (cat === 'nfp') return ['nfp|', 'nfp|mom', 'unemployment|'];
+  if (cat === 'gdp') return ['gdp|qoq', 'gdp|', 'gdp|yoy'];
+  if (cat === 'ppi' || cat === 'core-ppi') return ['ppi|mom', 'core-ppi|mom', 'ppi|', 'core-ppi|'];
+  if (cat === 'retail') return ['retail|mom', 'retail|'];
+  if (cat === 'fomc') return ['fomc|'];
+  return [cat + '|'];
+}
+function calMacroMatch(e) {
+  var cat, hint, prefs, i, j, m, key, dd, best = null, bestRank = 99;
+  if (!MACRO || !MACRO.length || !(e.k === 'macro' || calMacroName(e))) return null;
+  cat = calCat(e);
+  if (!cat) return null;
+  hint = /core|근원/.test(String(e.t || '') + ' ' + String(e.s || ''));
+  prefs = calPref(cat, hint);
+  for (i = 0; i < MACRO.length; i++) {
+    m = MACRO[i];
+    dd = Math.abs(ymdDiff(m.dateKst, e.d));
+    if (dd > 1) continue;
+    key = m.category + '|' + (m.series || '');
+    for (j = 0; j < prefs.length; j++) {
+      if (prefs[j] === key || (prefs[j].slice(-1) === '|' && m.category === prefs[j].slice(0, -1))) {
+        if (j < bestRank || (j === bestRank && best && dd < Math.abs(ymdDiff(best.dateKst, e.d)))) {
+          best = m;
+          bestRank = j;
+        }
+      }
+    }
+  }
+  return best;
+}
+function calNums(e) {
+  var m = calMacroMatch(e);
+  return {
+    prev: calPick(e, ['prev', 'previous', 'prior', 'prevActual']) || (m && m.previous) || null,
+    est:
+      calPick(e, ['est', 'estimate', 'consensus', 'forecast', 'epsEst', 'epsEstimate', 'expected']) ||
+      (m && m.forecast) ||
+      null,
+    act: calPick(e, ['actual', 'act', 'epsActual']) || (m && m.actual) || null
+  };
 }
 function calNotes() {
   var n = sjson('lime_cal_notes');

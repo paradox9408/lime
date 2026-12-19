@@ -14,6 +14,10 @@
   - 빌드된 `<script>`가 `node --check`를 통과하는지
   - 공유 안심 모드·발굴 주간 기록·일정 요약 UI 문자열이 빌드에 들어 있는지
 - 배포: index.html·아이콘을 GitHub(paradox9408/lime) main에 올리면 Vercel(limeport.vercel.app) 자동 배포
+- 공개 매크로 숫자: `api/macro.js` → `/api/macro`
+  - ForexFactory 주간 JSON(`ff_calendar_thisweek.json`, `ff_calendar_nextweek.json`)과 ShowMyTrades 공개 USD 캘린더를 합쳐 `previous`/`forecast`/`actual`만 반환
+  - 숫자는 업스트림 값만 쓰고 비어 있으면 비워 둠. CDN 캐시 `s-maxage=3600, stale-while-revalidate=7200`
+  - 일정 탭이 `/api/macro`를 한 번 받아 날짜(±1일)와 지표 키워드로 카드에 `이전 · 예상`을 붙임. 피드에 없으면 Investing.com 링크로 폴백
 - API: Google Apps Script "라임 API" (apps-script/lime_api.gs = 에디터 사본)
   - FINNHUB 키는 사본에서 `__FINNHUB__`로 가려둠. 실제 키는 에디터/Script Properties에만 있음
   - 에디터 수정: 브라우저 창에서 monaco pushEditOperations로 old→new 교체 → 해시 확인
