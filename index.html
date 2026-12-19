@@ -4367,6 +4367,14 @@ h4 {
   font-weight: 700;
   color: var(--tx2);
 }
+.cpil + .cpil {
+  margin-top: 3px;
+}
+.cpil b {
+  font-weight: 800;
+  color: var(--tx);
+  margin-right: 2px;
+}
 .cpil i {
   font-style: normal;
   color: var(--mu);
@@ -7777,24 +7785,25 @@ var CAL = null,
   WD = ['일', '월', '화', '수', '목', '금', '토'],
   CALMEMO = {},
   MACRO = null,
-  MACRO_BUSY = 0;
+  MACRO_WAIT = null;
 function loadMacro() {
   if (MACRO) return Promise.resolve(MACRO);
-  if (MACRO_BUSY) return Promise.resolve(MACRO || []);
-  MACRO_BUSY = 1;
-  return fetch('/api/macro', { credentials: 'omit' })
+  if (MACRO_WAIT) return MACRO_WAIT;
+  MACRO_WAIT = fetch('/api/macro', { credentials: 'same-origin', cache: 'no-store' })
     .then(function (r) {
+      if (!r.ok) throw new Error('macro');
       return r.json();
     })
     .then(function (j) {
-      MACRO_BUSY = 0;
+      MACRO_WAIT = null;
       MACRO = j && j.ok && Array.isArray(j.d) ? j.d : [];
       return MACRO;
     })
     .catch(function () {
-      MACRO_BUSY = 0;
+      MACRO_WAIT = null;
       return MACRO || [];
     });
+  return MACRO_WAIT;
 }
 function loadCal(force) {
   if (CAL && !force) {
@@ -7815,6 +7824,10 @@ function loadCal(force) {
     .then(function (j) {
       CAL = j.ok ? j.d : [];
       renderCal();
+      return loadMacro();
+    })
+    .then(function () {
+      if (CAL) renderCal();
     })
     .catch(function (e) {
       if (e.message !== 'auth')
@@ -7834,9 +7847,14 @@ function ymdAdd(ymd, n) {
     dt = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n));
   return dt.toISOString().slice(0, 10);
 }
+function ymdOk(s) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(String(s || ''));
+}
 function ymdDiff(a, b) {
-  var pa = a.split('-'),
-    pb = b.split('-');
+  var pa, pb;
+  if (!ymdOk(a) || !ymdOk(b)) return 99;
+  pa = a.split('-');
+  pb = b.split('-');
   return Math.round(
     (Date.UTC(+pa[0], +pa[1] - 1, +pa[2]) - Date.UTC(+pb[0], +pb[1] - 1, +pb[2])) / 864e5
   );
@@ -7859,10 +7877,14 @@ function calMacroName(e) {
   var t = String(e.t || '') + ' ' + String(e.id || '') + ' ' + String(e.s || '');
   return /pce|cpi|gdp|fomc|고용|물가|금리|payroll|nonfarm|실업|ppi|소매/i.test(t);
 }
+function calText(e) {
+  return (String(e.t || '') + ' ' + String(e.s || '') + ' ' + String(e.id || '')).toLowerCase();
+}
 function calCat(e) {
   var id = String(e.id || '').toLowerCase(),
-    t = (String(e.t || '') + ' ' + String(e.s || '') + ' ' + id).toLowerCase();
-  if (id === 'pce' || /pce|개인소비/.test(t)) return /core|근원/.test(t) ? 'core-pce' : 'pce';
+    t = calText(e);
+  if (id === 'pce' || /pce|개인소비/.test(t))
+    return /core|근원|연준/.test(t) ? 'core-pce' : 'pce';
   if (id === 'cpi' || /cpi|소비자물가/.test(t)) return /core|근원/.test(t) ? 'core-cpi' : 'cpi';
   if (id === 'job' || /고용|nfp|payroll|nonfarm|실업/.test(t))
     return /실업|unemployment/.test(t) && !/고용보고서|nfp|payroll/.test(t) ? 'unemployment' : 'nfp';
@@ -7872,6 +7894,28 @@ function calCat(e) {
   if (/retail|소매판매/.test(t)) return 'retail';
   if (id === 'cpi' || /물가/.test(t)) return 'cpi';
   return '';
+}
+function calCats(e) {
+  var t = calText(e),
+    cats = [],
+    id = String(e.id || '').toLowerCase();
+  if (id === 'pce' || /pce|개인소비/.test(t))
+    cats.push(/core|근원|연준/.test(t) ? 'core-pce' : 'pce');
+  if (/gdp|국내총생산/.test(t)) cats.push('gdp');
+  if (id === 'cpi' || /cpi|소비자물가/.test(t))
+    cats.push(/core|근원/.test(t) ? 'core-cpi' : 'cpi');
+  if (id === 'job' || /고용보고서|nfp|payroll|nonfarm/.test(t)) cats.push('nfp');
+  if (/실업률|unemployment rate/.test(t)) cats.push('unemployment');
+  if (id === 'fomc' || /fomc|연방기금|금리결정/.test(t)) cats.push('fomc');
+  if (/ppi|생산자물가/.test(t)) cats.push(/core|근원/.test(t) ? 'core-ppi' : 'ppi');
+  if (/retail|소매판매/.test(t)) cats.push('retail');
+  if (!cats.length) {
+    var one = calCat(e);
+    if (one) cats.push(one);
+  }
+  return cats.filter(function (c, i) {
+    return cats.indexOf(c) === i;
+  });
 }
 function calPref(cat, coreHint) {
   if (cat === 'pce' || cat === 'core-pce')
@@ -7889,12 +7933,10 @@ function calPref(cat, coreHint) {
   if (cat === 'fomc') return ['fomc|'];
   return [cat + '|'];
 }
-function calMacroMatch(e) {
-  var cat, hint, prefs, i, j, m, key, dd, best = null, bestRank = 99;
-  if (!MACRO || !MACRO.length || !(e.k === 'macro' || calMacroName(e))) return null;
-  cat = calCat(e);
-  if (!cat) return null;
-  hint = /core|근원/.test(String(e.t || '') + ' ' + String(e.s || ''));
+function calMacroMatchCat(e, cat) {
+  var hint, prefs, i, j, m, key, dd, best = null, bestRank = 99;
+  if (!MACRO || !MACRO.length || !cat) return null;
+  hint = /core|근원|연준/.test(calText(e));
   prefs = calPref(cat, hint);
   for (i = 0; i < MACRO.length; i++) {
     m = MACRO[i];
@@ -7912,6 +7954,26 @@ function calMacroMatch(e) {
   }
   return best;
 }
+function calMacroMatch(e) {
+  var cats, i, m;
+  if (!MACRO || !MACRO.length || !(e.k === 'macro' || calMacroName(e))) return null;
+  cats = calCats(e);
+  for (i = 0; i < cats.length; i++) {
+    m = calMacroMatchCat(e, cats[i]);
+    if (m) return m;
+  }
+  return null;
+}
+function calMacroMatches(e) {
+  var cats, i, m, out = [];
+  if (!MACRO || !MACRO.length || !(e.k === 'macro' || calMacroName(e))) return out;
+  cats = calCats(e);
+  for (i = 0; i < cats.length; i++) {
+    m = calMacroMatchCat(e, cats[i]);
+    if (m) out.push(m);
+  }
+  return out;
+}
 function calNums(e) {
   var m = calMacroMatch(e);
   return {
@@ -7922,6 +7984,19 @@ function calNums(e) {
       null,
     act: calPick(e, ['actual', 'act', 'epsActual']) || (m && m.actual) || null
   };
+}
+function calPill(label, prev, est, act) {
+  var bits = [];
+  if (prev != null && prev !== '') bits.push('이전 ' + esc(calFmt(prev)));
+  if (est != null && est !== '') bits.push('예상 ' + esc(calFmt(est)));
+  if (act != null && act !== '') bits.push('발표 ' + esc(calFmt(act)));
+  if (!bits.length) return '';
+  return (
+    '<div class="cpil">' +
+    (label ? '<b>' + esc(label) + '</b>' : '') +
+    bits.join('<i>·</i>') +
+    '</div>'
+  );
 }
 function calNotes() {
   var n = sjson('lime_cal_notes');
@@ -7985,18 +8060,27 @@ function calWeekCard(all) {
 }
 function calExtra(e) {
   var n = calNums(e),
-    bits = [],
+    matches = calMacroMatches(e),
     share = typeof shareSafe === 'function' && shareSafe(),
     macro = e.k === 'macro' || calMacroName(e),
     key = calNoteKey(e),
     notes = calNotes(),
     memo = notes[key] || '',
-    h = '';
-  if (n.prev != null) bits.push('이전 ' + esc(calFmt(n.prev)));
-  if (n.est != null) bits.push('예상 ' + esc(calFmt(n.est)));
-  if (n.act != null) bits.push('발표 ' + esc(calFmt(n.act)));
-  if (bits.length) h += '<div class="cpil">' + bits.join('<i>·</i>') + '</div>';
-  if (macro && n.prev == null && n.est == null) {
+    h = '',
+    i,
+    m,
+    label;
+  if (e.k !== 'macro' && (n.prev != null || n.est != null || n.act != null))
+    h += calPill('', n.prev, n.est, n.act);
+  for (i = 0; i < matches.length; i++) {
+    m = matches[i];
+    label = matches.length > 1 || /core-/.test(m.category) ? m.title.replace(/ (YOY|MOM|QOQ)$/, '') : '';
+    h += calPill(label, m.previous, m.forecast, m.actual);
+  }
+  if (!h && e.k === 'macro') {
+    n = { prev: null, est: null };
+  }
+  if (macro && !h) {
     h +=
       '<div class="cmac"><a href="https://kr.investing.com/economic-calendar/" target="_blank" rel="noopener noreferrer">예상치 확인</a>';
     if (!share) {

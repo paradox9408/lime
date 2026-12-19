@@ -57,6 +57,14 @@
   font-weight: 700;
   color: var(--tx2);
 }
+.cpil + .cpil {
+  margin-top: 3px;
+}
+.cpil b {
+  font-weight: 800;
+  color: var(--tx);
+  margin-right: 2px;
+}
 .cpil i {
   font-style: normal;
   color: var(--mu);

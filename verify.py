@@ -108,6 +108,7 @@ def main():
         'https://kr.investing.com/economic-calendar/',
         '참고용 데이터이며 매수·매도 추천이 아닙니다',
         '/api/macro',
+        "credentials: 'same-origin'",
     ):
         if needle not in current:
             errors.append('index.html is missing expected feature text: ' + needle)
