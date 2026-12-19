@@ -1,7 +1,7 @@
 /* ===== Correction buy-plan card and ladder ===== */
 .sg {
   border: 1px solid var(--ln);
-  border-radius: 20px;
+  border-radius: 2px;
   padding: 18px;
 }
 .sgh {
@@ -38,13 +38,8 @@
   right: 0;
   top: 12px;
   height: 4px;
-  border-radius: 3px;
-  background: linear-gradient(
-    90deg,
-    var(--key-soft) 0%,
-    var(--key-soft) var(--z),
-    var(--ln) var(--z)
-  );
+  border-radius: 2px;
+  background: var(--hairline-soft);
 }
 .lad .mk {
   position: absolute;
@@ -91,7 +86,6 @@
   background: var(--key);
   border: 3px solid var(--bg);
   margin: 0 auto;
-  box-shadow: 0 0 0 1px var(--ln);
 }
 .sgc {
   position: relative;
@@ -112,7 +106,7 @@
   font-size: 12px;
   font-weight: 600;
   padding: 4px 8px;
-  border-radius: 8px;
+  border-radius: 4px;
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
@@ -181,7 +175,7 @@
   font-size: 12px;
   font-weight: 700;
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--card);
   color: var(--tx2);
   white-space: nowrap;

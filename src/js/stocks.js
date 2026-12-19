@@ -215,7 +215,7 @@ function mini(h) {
     W +
     '" cy="' +
     Y(v[v.length - 1]).toFixed(1) +
-    '" r="3.5" fill="var(--key)"/></svg>';
+    '" r="3.5" fill="var(--ink)"/></svg>';
   return (
     '<div class="mcw"><div class="mch"><span>최근 3개월</span><span class="mcl"><i style="background:rgba(59,228,119,.5)"></i>지지 <i style="background:rgba(240,68,82,.35)"></i>저항' +
     (avgIn ? ' <i class="ds"></i>평단' : '') +

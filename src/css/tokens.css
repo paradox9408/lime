@@ -1,44 +1,37 @@
-/* ===== Design tokens, dark-mode palette, reset, type ===== */
+/* ===== Design tokens, Palantir light-mode palette, reset, type ===== */
 
 :root {
-  --key: #3be477;
-  --key-tx: #12a04a;
-  --key-soft: #e6fbee;
-  --key-ink: #0b1f12;
-  --bg: #fff;
-  --band: #f2f4f6;
-  --card: #f9fafb;
-  --tx: #191f28;
-  --tx2: #4e5968;
-  --mu: #8b95a1;
-  --ln: #e5e8eb;
+  --canvas: #ffffff;
+  --canvas-soft: #f7f7f7;
+  --ink: #1e2124;
+  --surface-dark: #1e2124;
+  --on-dark: #ffffff;
+  --graphite: #767676;
+  --silver: #aaaaaa;
+  --hairline: #aaaaaa;
+  --hairline-soft: #e5e5e5;
+  --accent: #2b5945;
+  --key: #1e2124;
+  --key-tx: #1e2124;
+  --key-soft: #f7f7f7;
+  --key-ink: #ffffff;
+  --bg: #ffffff;
+  --band: #f7f7f7;
+  --card: #f7f7f7;
+  --tx: #1e2124;
+  --tx2: #3d4146;
+  --mu: #767676;
+  --ln: #e5e5e5;
   --up: #f04452;
   --down: #3182f6;
-  --s1: #2a78d6;
-  --s2: #eb6834;
-  --s3: #1baf7a;
-  --s4: #eda100;
-  --s5: #e87ba4;
-  --s6: #008300;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #101215;
-    --band: #1b1e23;
-    --card: #181b20;
-    --tx: #f2f4f6;
-    --tx2: #c4cad1;
-    --mu: #8b95a1;
-    --ln: #2a2e35;
-    --key-soft: #173524;
-    --key-tx: #3be477;
-    --s1: #3987e5;
-    --s2: #d95926;
-    --s3: #199e70;
-    --s4: #c98500;
-    --s5: #d55181;
-    --s6: #0ca30c;
-  }
+  --s1: #1e2124;
+  --s2: #3d4146;
+  --s3: #767676;
+  --s4: #aaaaaa;
+  --s5: #c8c8c8;
+  --s6: #e5e5e5;
+  --r-card: 2px;
+  --r-ctrl: 4px;
 }
 * {
   box-sizing: border-box;
@@ -47,13 +40,16 @@
 html,
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--tx);
+  background: var(--canvas);
+  color: var(--ink);
   font-family:
+    Inter,
     Pretendard,
     -apple-system,
+    BlinkMacSystemFont,
     "Apple SD Gothic Neo",
     "Noto Sans KR",
     sans-serif;
   -webkit-font-smoothing: antialiased;
+  color-scheme: light;
 }

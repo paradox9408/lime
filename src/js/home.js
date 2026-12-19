@@ -184,7 +184,7 @@ function sparkCmp() {
     Y(0).toFixed(1) +
     '" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/><path d="' +
     pth(bn) +
-    '" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="' +
+    '" fill="none" stroke="#aaaaaa" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="' +
     pth(me) +
     '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><line id="xh" y1="0" y2="' +
     H +
@@ -565,9 +565,9 @@ function plan() {
   svg.innerHTML =
     '<path d="' +
     pth(3) +
-    '" fill="none" stroke="#B8BEC7" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="' +
+    '" fill="none" stroke="#aaaaaa" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="' +
     pth(2) +
-    '" fill="none" stroke="var(--key)" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="' +
+    '" fill="none" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="' +
     pth(1) +
     '" fill="none" stroke="var(--tx)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><line id="xh2" y1="0" y2="' +
     Hh +

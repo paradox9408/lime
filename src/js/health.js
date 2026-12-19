@@ -91,7 +91,7 @@ function hCard(h, x, dd, sub) {
       tt +
       '명</span><span class="ab"><span style="flex:' +
       (r.b || 0.01) +
-      ';background:var(--key)"></span><span style="flex:' +
+      ';background:var(--ink)"></span><span style="flex:' +
       (r.h || 0.01) +
       ';background:#C3C8CF"></span><span style="flex:' +
       (r.s || 0.01) +

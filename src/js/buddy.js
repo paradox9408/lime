@@ -1,7 +1,7 @@
 /* ===== Home buddy speech bubble (wraps renderHome) ===== */
 /* 시안 B · 라임이 표정과 한마디 */
 (function () {
-  var I = '#0B1F12';
+  var I = '#ffffff';
   var EY = {
     n:
       '<rect x="33" y="50" width="8" height="17" rx="4" fill="' +

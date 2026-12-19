@@ -33,7 +33,7 @@ body {
 .hchips .today {
   margin: 0;
   background: #fff;
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 6px 11px;
   font-size: 13px;
   opacity: 1;
@@ -49,9 +49,14 @@ body {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
 }
+@media (max-width: 420px) {
+  .minis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .mini {
   padding: 10px 10px 9px;
-  border-radius: 16px;
+  border-radius: 2px;
 }
 .mini small {
   font-size: 12px;
@@ -110,11 +115,6 @@ body {
   outline: 2px solid var(--key-tx);
   outline-offset: 2px;
 }
-@media (prefers-color-scheme: dark) {
-  .hero {
-    background: #2fcf6a;
-  }
-}
 
 /* 시안 B · 라임이 */
 .buddy {
@@ -134,7 +134,7 @@ body {
   white-space: nowrap;
   background: var(--card);
   color: var(--tx);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 8px 12px;
   font-size: 13.5px;
   font-weight: 600;
@@ -191,7 +191,7 @@ body {
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: 12px;
+  border-radius: 4px;
   background: var(--bg);
   color: var(--key-tx);
   font-size: 0;

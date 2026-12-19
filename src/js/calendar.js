@@ -259,7 +259,7 @@ function calWeekCard(all) {
   var dd = next ? ymdDiff(next.d, today) : null,
     dlab = dd == null ? '' : dd === 0 ? '오늘' : dd === 1 ? '내일' : 'D-' + dd;
   return (
-    '<div class="csum"><div class="sh"><h2>이번 주 핵심 일정 요약</h2><span class="mu2">앞으로 7일 · 한국 시간</span></div>' +
+    '<div class="csum"><div class="sh"><h2>이번 주 핵심 일정 요약</h2><span class="idx">/0.1</span><span class="mu2">앞으로 7일 · 한국 시간</span></div>' +
     '<div class="csumg"><div><small>경제지표</small><b>' +
     macro +
     '</b></div><div><small>휴장·만기</small><b>' +

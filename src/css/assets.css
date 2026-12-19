@@ -68,7 +68,7 @@
   font-weight: 700;
   color: var(--key-tx);
   background: var(--key-soft);
-  border-radius: 8px;
+  border-radius: 4px;
   padding: 1px 5px;
   margin-left: 4px;
   vertical-align: 1px;
@@ -89,7 +89,7 @@
   border: 0;
   background: rgba(0, 0, 0, 0.07);
   color: inherit;
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 5px 11px;
   font-size: 12px;
   font-weight: 700;
@@ -125,7 +125,7 @@
 .acc .wbar {
   display: flex;
   height: 10px;
-  border-radius: 8px;
+  border-radius: 4px;
   overflow: hidden;
   gap: 2px;
   margin-bottom: 6px;
@@ -141,7 +141,7 @@
 .ar > i {
   width: 10px;
   height: 10px;
-  border-radius: 3px;
+  border-radius: 2px;
   flex: 0 0 10px;
 }
 .an {
@@ -173,7 +173,7 @@
 }
 .ad {
   background: var(--card);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 4px 12px 12px;
   margin: 6px 0 4px;
 }
@@ -197,7 +197,7 @@
   margin-top: 10px;
   border: 0;
   background: var(--bg);
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 10px;
   font-weight: 700;
   font-size: 14px;
@@ -224,7 +224,7 @@
   top: 10px;
   bottom: 10px;
   width: 80px;
-  border-radius: 16px;
+  border-radius: 2px;
   border: 0;
   background: #f04452;
   color: #fff;
@@ -272,7 +272,7 @@
   margin: 4px 20px 8px;
   border: 0;
   background: var(--key-soft);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 14px 16px;
   text-align: left;
   cursor: pointer;
@@ -312,7 +312,7 @@
 }
 .rs {
   background: var(--card);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 14px 16px;
   margin: 10px 0;
 }
@@ -356,13 +356,13 @@
   flex: 1;
   height: 10px;
   background: var(--bg);
-  border-radius: 8px;
+  border-radius: 4px;
   overflow: hidden;
 }
 .rbt i {
   display: block;
   height: 100%;
-  border-radius: 8px;
+  border-radius: 4px;
   background: #c9ced6;
 }
 .rbt i.me.p {
@@ -427,7 +427,7 @@
   margin-top: 12px;
   border: 0;
   background: var(--card);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 14px 16px;
   text-align: left;
   cursor: pointer;
@@ -452,7 +452,7 @@
   display: flex;
   height: 10px;
   background: var(--bg);
-  border-radius: 8px;
+  border-radius: 4px;
   overflow: hidden;
   margin: 10px 0 8px;
 }
@@ -462,7 +462,7 @@
   background: var(--key);
 }
 .ptb i.irp {
-  background: #12a04a;
+  background: var(--graphite);
 }
 .ptb em {
   position: absolute;
@@ -544,7 +544,7 @@
 .gedit {
   border: 0;
   background: var(--card);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 6px 12px;
   font-size: 13px;
   font-weight: 700;
@@ -577,7 +577,7 @@
   position: relative;
   height: 12px;
   background: var(--card);
-  border-radius: 8px;
+  border-radius: 4px;
   overflow: hidden;
   margin: 10px 0 6px;
 }
@@ -585,7 +585,7 @@
   display: block;
   height: 100%;
   background: var(--key);
-  border-radius: 8px;
+  border-radius: 4px;
 }
 .gbar s {
   position: absolute;
@@ -603,7 +603,7 @@
 }
 .gcalc {
   background: var(--card);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 12px 14px;
   margin-top: 10px;
 }
@@ -636,7 +636,7 @@
 .grc button {
   border: 0;
   background: var(--bg);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 5px 10px;
   font-size: 12px;
   font-weight: 700;
@@ -660,7 +660,7 @@
   width: 100%;
   border: 1.5px dashed var(--ln);
   background: none;
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 14px 16px;
   text-align: left;
   cursor: pointer;
@@ -687,7 +687,7 @@
   font-size: 20px;
 }
 .bcard {
-  background: #fff6d6;
+  background: var(--canvas-soft);
 }
 .bgrid {
   display: grid;
@@ -697,7 +697,7 @@
 }
 .bd {
   background: var(--card);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 14px;
   text-align: center;
   opacity: 0.75;
@@ -731,12 +731,11 @@
   font-weight: 700;
 }
 .bd.nw {
-  box-shadow: 0 0 0 2px var(--key) inset;
 }
 .bp {
   height: 6px;
   background: var(--bg);
-  border-radius: 3px;
+  border-radius: 2px;
   overflow: hidden;
   margin: 6px 0;
 }

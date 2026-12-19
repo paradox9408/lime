@@ -47,7 +47,7 @@ function goal(m) {
   var need =
     left > 0 ? ((g.amt - cur * Math.pow(1 + i, left)) * i) / (Math.pow(1 + i, left) - 1) : null;
   var h =
-    '<div class="sh"><h2>목표 자산</h2><button class="gedit" onclick="goalOpen()">수정</button></div>' +
+    '<div class="sh"><h2>목표 자산</h2><span class="idx">/0.2</span><button class="gedit" onclick="goalOpen()">수정</button></div>' +
     '<div class="gtop"><b>' +
     won(cur) +
     '</b><span>/ ' +

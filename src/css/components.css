@@ -60,7 +60,7 @@
 .det {
   display: none;
   background: var(--card);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 14px 16px;
   margin: 0 0 8px;
 }
@@ -86,7 +86,7 @@
 .rng .t {
   position: relative;
   height: 6px;
-  border-radius: 3px;
+  border-radius: 2px;
   background: var(--ln);
   margin: 8px 0;
 }
@@ -95,7 +95,7 @@
   left: 0;
   top: 0;
   bottom: 0;
-  border-radius: 3px;
+  border-radius: 2px;
   background: var(--key-tx);
   opacity: 0.25;
 }
@@ -120,7 +120,7 @@
   font-size: 12px;
   font-weight: 700;
   padding: 3px 8px;
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--key-soft);
   color: var(--key-tx);
   margin-top: 12px;
@@ -135,7 +135,7 @@
 .chip {
   border: 0;
   background: var(--card);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 8px 14px;
   font-size: 14px;
   font-weight: 600;
@@ -152,7 +152,7 @@
   display: flex;
   gap: 2px;
   height: 14px;
-  border-radius: 8px;
+  border-radius: 4px;
   overflow: hidden;
   margin: 14px 0 6px;
 }
@@ -163,10 +163,10 @@
   cursor: pointer;
 }
 .wbar span:first-child {
-  border-radius: 7px 0 0 7px;
+  border-radius: 2px 0 0 2px;
 }
 .wbar span:last-child {
-  border-radius: 0 7px 7px 0;
+  border-radius: 0 2px 2px 0;
 }
 .leg {
   list-style: none;
@@ -183,7 +183,7 @@
 .leg i {
   width: 10px;
   height: 10px;
-  border-radius: 3px;
+  border-radius: 2px;
   flex: 0 0 10px;
 }
 .leg b {
@@ -203,7 +203,7 @@
 .note {
   background: var(--key-soft);
   color: var(--tx);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 12px 14px;
   font-size: 13px;
   line-height: 1.5;
@@ -222,7 +222,7 @@
 .sk i {
   display: block;
   height: 12px;
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--card);
   margin: 6px 0;
 }

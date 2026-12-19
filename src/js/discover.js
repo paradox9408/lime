@@ -211,7 +211,7 @@ function renderDX() {
   var nlb = d.br && d.br.length > 1 ? d.br[d.br.length - 2].nl : null,
     dl = nlb != null ? d.nl - nlb : null;
   h +=
-    '<div class="dxsec"><div class="sh"><h2>시장 체력</h2><span class="mu2">' +
+    '<div class="dxsec"><div class="sh"><h2>시장 체력</h2><span class="idx">/0.1</span><span class="mu2">' +
     esc(d.at) +
     ' 기준</span></div><div class="dxm"><div><small>주도주 수</small><b>' +
     d.nl +
@@ -233,7 +233,7 @@ function renderDX() {
         : [];
     saveDiscSnap(d.five);
     h +=
-      '<div class="dxsec"><div class="sh"><h2>이번 주 발굴 5선</h2><span class="mu2">렌즈 점수순 · 같은 업종 최대 2개</span></div>' +
+      '<div class="dxsec"><div class="sh"><h2>이번 주 발굴 5선</h2><span class="idx">/0.2</span><span class="mu2">렌즈 점수순 · 같은 업종 최대 2개</span></div>' +
       d.five
         .map(function (t, i) {
           return (
@@ -253,7 +253,7 @@ function renderDX() {
   }
   if (d.inds.length)
     h +=
-      '<div class="dxsec"><div class="sh"><h2>주도 업종</h2><span class="mu2">업종 주도력 중앙값</span></div>' +
+      '<div class="dxsec"><div class="sh"><h2>주도 업종</h2><span class="idx">/0.3</span><span class="mu2">업종 주도력 중앙값</span></div>' +
       d.inds
         .map(function (x, i) {
           return (
@@ -291,7 +291,7 @@ function renderDX() {
       });
   if (my.length)
     h +=
-      '<div class="dxsec"><div class="sh"><h2>내 종목 주도력</h2><span class="mu2">높을수록 시장보다 강함</span></div>' +
+      '<div class="dxsec"><div class="sh"><h2>내 종목 주도력</h2><span class="idx">/0.4</span><span class="mu2">높을수록 시장보다 강함</span></div>' +
       my
         .map(function (t) {
           var o = d.I[t];
@@ -330,7 +330,7 @@ function renderDX() {
   if (ks.indexOf(DXL) < 0) DXL = 'lead';
   var lst = DXL === 'nw' ? d.nw : DXL === 'out' ? d.out : d.lens[DXL] || [];
   h +=
-    '<div class="dxsec"><div class="sh"><h2>렌즈로 찾기</h2></div><div class="chips wrap" id="dxC">' +
+    '<div class="dxsec"><div class="sh"><h2>렌즈로 찾기</h2><span class="idx">/0.5</span></div><div class="chips wrap" id="dxC">' +
     ks
       .map(function (k) {
         return (
@@ -531,7 +531,7 @@ function dxDet() {
       tt +
       '명</span><span class="ab"><span style="flex:' +
       (r.b || 0.01) +
-      ';background:var(--key)"></span><span style="flex:' +
+      ';background:var(--ink)"></span><span style="flex:' +
       (r.h || 0.01) +
       ';background:#C3C8CF"></span><span style="flex:' +
       (r.s || 0.01) +

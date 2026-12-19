@@ -19,7 +19,7 @@
   font-weight: 600;
   color: var(--tx2);
   background: var(--bg);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 5px 10px;
   white-space: nowrap;
 }
@@ -45,14 +45,7 @@
   margin: 30px 6px 0;
 }
 .lad .ln {
-  background: linear-gradient(
-    90deg,
-    var(--ln) 0,
-    var(--ln) var(--z),
-    rgba(49, 130, 246, 0.28) var(--z),
-    rgba(49, 130, 246, 0.28) var(--pk),
-    var(--ln) var(--pk)
-  );
+  background: var(--hairline-soft);
 }
 .lad .mk small {
   display: block;
@@ -84,7 +77,6 @@
   width: 12px;
   height: 12px;
   border-width: 2px;
-  box-shadow: 0 0 0 1px var(--key-tx);
 }
 .lad .mk i {
   width: 7px;
@@ -143,12 +135,6 @@
   background: #fff4d6;
   color: #9a6b00;
 }
-@media (prefers-color-scheme: dark) {
-  .lt i.hs {
-    background: #3a2a10;
-    color: #ffd08a;
-  }
-}
 
 /* 연간 투자 수익 */
 .ygm {
@@ -177,7 +163,7 @@
   display: block;
   width: 70%;
   max-width: 16px;
-  border-radius: 4px 4px 2px 2px;
+  border-radius: 2px 2px 2px 2px;
   background: var(--key-soft);
 }
 .ygm span i.neg {
@@ -208,7 +194,7 @@
   width: 100%;
   border: 1.5px dashed var(--ln);
   background: none;
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 10px;
   font-size: 13px;
   font-weight: 700;
@@ -235,7 +221,7 @@
 .bbar {
   display: flex;
   height: 14px;
-  border-radius: 8px;
+  border-radius: 4px;
   overflow: hidden;
   gap: 2px;
   margin: 12px 0 10px;
@@ -277,14 +263,8 @@
 
 /* Taste 점검: 글자 대비(4.5:1 이상) · 터치 영역(44px 이상) */
 :root {
-  --mu: #66707c;
-  --key-tx: #0b8139;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --mu: #8b95a1;
-    --key-tx: #3be477;
-  }
+  --mu: #767676;
+  --key-tx: #1e2124;
 }
 .gedit,
 .chip,
@@ -416,7 +396,7 @@
 .lvd {
   display: none;
   background: var(--card);
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 4px 12px;
   margin: 2px 0 6px;
 }
@@ -474,7 +454,7 @@
   color: var(--key-tx);
   font-size: 12px;
   font-weight: 700;
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 6px 10px;
   font-family: inherit;
   cursor: pointer;
@@ -492,11 +472,6 @@
 }
 
 /* 12월 다듬기 */
-@media (prefers-color-scheme: dark) {
-  .bcard {
-    background: #3a2e10;
-  }
-}
 .ii {
   vertical-align: -2px;
   margin-right: 6px;
@@ -610,7 +585,7 @@
   font-weight: 700;
   color: var(--key-tx);
   background: var(--key-soft);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 3px 8px;
   margin-left: 4px;
 }
@@ -620,7 +595,7 @@
   margin: 6px 0 0;
   padding: 10px 12px;
   background: var(--card);
-  border-radius: 12px;
+  border-radius: 4px;
 }
 .bcd b {
   color: var(--tx);
@@ -638,7 +613,7 @@
   margin-top: 14px;
   padding: 12px 14px;
   background: var(--card);
-  border-radius: 12px;
+  border-radius: 4px;
   font-size: 13.5px;
   color: var(--tx2);
 }
@@ -775,7 +750,7 @@
 .rkc {
   margin-top: 12px;
   padding: 14px 16px;
-  border-radius: 20px;
+  border-radius: 2px;
   background: var(--card);
 }
 .rkh {
@@ -855,7 +830,7 @@
 }
 .svr .cu {
   border: 0;
-  border-radius: 12px;
+  border-radius: 4px;
   background: var(--card);
   font: inherit;
   font-weight: 700;

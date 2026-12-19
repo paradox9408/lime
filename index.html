@@ -8,54 +8,49 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="라임">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101215" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<style>/* ===== Design tokens, dark-mode palette, reset, type ===== */
+<style>/* ===== Design tokens, Palantir light-mode palette, reset, type ===== */
 
 :root {
-  --key: #3be477;
-  --key-tx: #12a04a;
-  --key-soft: #e6fbee;
-  --key-ink: #0b1f12;
-  --bg: #fff;
-  --band: #f2f4f6;
-  --card: #f9fafb;
-  --tx: #191f28;
-  --tx2: #4e5968;
-  --mu: #8b95a1;
-  --ln: #e5e8eb;
+  --canvas: #ffffff;
+  --canvas-soft: #f7f7f7;
+  --ink: #1e2124;
+  --surface-dark: #1e2124;
+  --on-dark: #ffffff;
+  --graphite: #767676;
+  --silver: #aaaaaa;
+  --hairline: #aaaaaa;
+  --hairline-soft: #e5e5e5;
+  --accent: #2b5945;
+  --key: #1e2124;
+  --key-tx: #1e2124;
+  --key-soft: #f7f7f7;
+  --key-ink: #ffffff;
+  --bg: #ffffff;
+  --band: #f7f7f7;
+  --card: #f7f7f7;
+  --tx: #1e2124;
+  --tx2: #3d4146;
+  --mu: #767676;
+  --ln: #e5e5e5;
   --up: #f04452;
   --down: #3182f6;
-  --s1: #2a78d6;
-  --s2: #eb6834;
-  --s3: #1baf7a;
-  --s4: #eda100;
-  --s5: #e87ba4;
-  --s6: #008300;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #101215;
-    --band: #1b1e23;
-    --card: #181b20;
-    --tx: #f2f4f6;
-    --tx2: #c4cad1;
-    --mu: #8b95a1;
-    --ln: #2a2e35;
-    --key-soft: #173524;
-    --key-tx: #3be477;
-    --s1: #3987e5;
-    --s2: #d95926;
-    --s3: #199e70;
-    --s4: #c98500;
-    --s5: #d55181;
-    --s6: #0ca30c;
-  }
+  --s1: #1e2124;
+  --s2: #3d4146;
+  --s3: #767676;
+  --s4: #aaaaaa;
+  --s5: #c8c8c8;
+  --s6: #e5e5e5;
+  --r-card: 2px;
+  --r-ctrl: 4px;
 }
 * {
   box-sizing: border-box;
@@ -64,15 +59,18 @@
 html,
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--tx);
+  background: var(--canvas);
+  color: var(--ink);
   font-family:
+    Inter,
     Pretendard,
     -apple-system,
+    BlinkMacSystemFont,
     "Apple SD Gothic Neo",
     "Noto Sans KR",
     sans-serif;
   -webkit-font-smoothing: antialiased;
+  color-scheme: light;
 }
 /* ===== Phone shell, scroll area, top bar, pages ===== */
 button {
@@ -166,7 +164,7 @@ button {
   margin: 6px 20px 0;
   background: var(--key);
   color: var(--key-ink);
-  border-radius: 20px;
+  border-radius: 2px;
   padding: 22px 22px 16px;
   position: relative;
   overflow: hidden;
@@ -211,7 +209,7 @@ button {
   align-items: center;
   margin-top: 12px;
   background: rgba(255, 255, 255, 0.22);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 6px 12px;
   font-size: 14px;
   font-weight: 700;
@@ -236,7 +234,7 @@ button {
   font-size: 12px;
   font-weight: 700;
   padding: 4px 8px;
-  border-radius: 8px;
+  border-radius: 4px;
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
@@ -266,7 +264,7 @@ button {
   font-size: 12px;
   font-weight: 700;
   padding: 2px 7px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: #fff4d6;
   color: #9a6b00;
   vertical-align: 3px;
@@ -274,7 +272,7 @@ button {
 }
 .mini {
   background: var(--card);
-  border-radius: 20px;
+  border-radius: 2px;
   padding: 13px 14px;
 }
 .mini small {
@@ -382,7 +380,7 @@ button {
 .det {
   display: none;
   background: var(--card);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 14px 16px;
   margin: 0 0 8px;
 }
@@ -408,7 +406,7 @@ button {
 .rng .t {
   position: relative;
   height: 6px;
-  border-radius: 3px;
+  border-radius: 2px;
   background: var(--ln);
   margin: 8px 0;
 }
@@ -417,7 +415,7 @@ button {
   left: 0;
   top: 0;
   bottom: 0;
-  border-radius: 3px;
+  border-radius: 2px;
   background: var(--key-tx);
   opacity: 0.25;
 }
@@ -442,7 +440,7 @@ button {
   font-size: 12px;
   font-weight: 700;
   padding: 3px 8px;
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--key-soft);
   color: var(--key-tx);
   margin-top: 12px;
@@ -457,7 +455,7 @@ button {
 .chip {
   border: 0;
   background: var(--card);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 8px 14px;
   font-size: 14px;
   font-weight: 600;
@@ -474,7 +472,7 @@ button {
   display: flex;
   gap: 2px;
   height: 14px;
-  border-radius: 8px;
+  border-radius: 4px;
   overflow: hidden;
   margin: 14px 0 6px;
 }
@@ -485,10 +483,10 @@ button {
   cursor: pointer;
 }
 .wbar span:first-child {
-  border-radius: 7px 0 0 7px;
+  border-radius: 2px 0 0 2px;
 }
 .wbar span:last-child {
-  border-radius: 0 7px 7px 0;
+  border-radius: 0 2px 2px 0;
 }
 .leg {
   list-style: none;
@@ -505,7 +503,7 @@ button {
 .leg i {
   width: 10px;
   height: 10px;
-  border-radius: 3px;
+  border-radius: 2px;
   flex: 0 0 10px;
 }
 .leg b {
@@ -525,7 +523,7 @@ button {
 .note {
   background: var(--key-soft);
   color: var(--tx);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 12px 14px;
   font-size: 13px;
   line-height: 1.5;
@@ -544,7 +542,7 @@ button {
 .sk i {
   display: block;
   height: 12px;
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--card);
   margin: 6px 0;
 }
@@ -558,14 +556,13 @@ button {
   border: 0;
   background: var(--key);
   color: var(--key-ink);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 14px 18px;
   font-size: 15px;
   font-weight: 700;
   display: flex;
   align-items: center;
   gap: 6px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
   cursor: pointer;
 }
 .tb {
@@ -615,7 +612,7 @@ button {
   max-height: 92%;
   overflow: auto;
   background: var(--bg);
-  border-radius: 24px 24px 0 0;
+  border-radius: 2px 2px 0 0;
   padding: 10px 20px calc(20px + env(safe-area-inset-bottom));
   animation: up 0.25s ease;
 }
@@ -646,7 +643,7 @@ button {
   display: grid;
   grid-template-columns: 1fr 1fr;
   background: var(--card);
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 4px;
   margin-bottom: 16px;
 }
@@ -654,7 +651,7 @@ button {
   border: 0;
   background: none;
   padding: 10px;
-  border-radius: 8px;
+  border-radius: 4px;
   font-size: 15px;
   font-weight: 700;
   color: var(--mu);
@@ -663,7 +660,6 @@ button {
 .seg button.on {
   background: var(--bg);
   color: var(--tx);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 .sub {
   font-size: 14px;
@@ -673,7 +669,7 @@ button {
 .diff {
   margin-top: 14px;
   background: var(--key-soft);
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 12px 14px;
   font-size: 14px;
   font-weight: 600;
@@ -706,7 +702,7 @@ button {
   flex: 0 0 auto;
   border: 1.5px solid var(--ln);
   background: var(--bg);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 8px 14px;
   font-size: 14px;
   font-weight: 700;
@@ -733,7 +729,7 @@ button {
   width: 100%;
   border: 0;
   background: var(--card);
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 14px;
   font-size: 16px;
   color: var(--tx);
@@ -749,7 +745,7 @@ button {
   border: 0;
   background: var(--key);
   color: var(--key-ink);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 16px;
   font-size: 17px;
   font-weight: 700;
@@ -772,7 +768,7 @@ button {
   flex: 0 0 auto;
   min-width: 118px;
   background: var(--card);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 12px 14px;
 }
 .ec .d {
@@ -815,7 +811,7 @@ button {
   display: flex;
   gap: 2px;
   height: 8px;
-  border-radius: 4px;
+  border-radius: 2px;
   overflow: hidden;
   flex: 1;
   margin: 0 10px;
@@ -827,7 +823,7 @@ button {
 .tpw {
   margin-top: 12px;
   background: var(--card);
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 10px 12px;
 }
 .tpw .r1 {
@@ -850,7 +846,7 @@ button {
 .tpb {
   position: relative;
   height: 6px;
-  border-radius: 3px;
+  border-radius: 2px;
   background: var(--ln);
   margin: 10px 0 6px;
 }
@@ -885,7 +881,7 @@ button {
 }
 .hc {
   border: 1px solid var(--ln);
-  border-radius: 20px;
+  border-radius: 2px;
   padding: 14px 16px;
   margin-top: 10px;
 }
@@ -901,7 +897,7 @@ button {
   font-size: 12px;
   font-weight: 700;
   padding: 4px 9px;
-  border-radius: 999px;
+  border-radius: 2px;
   white-space: nowrap;
 }
 .hb.g {
@@ -939,7 +935,7 @@ button {
   display: block;
   height: 12px;
   width: 70%;
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--card);
   margin-top: 5px;
 }
@@ -969,7 +965,7 @@ button {
 /* ===== Correction buy-plan card and ladder ===== */
 .sg {
   border: 1px solid var(--ln);
-  border-radius: 20px;
+  border-radius: 2px;
   padding: 18px;
 }
 .sgh {
@@ -1006,13 +1002,8 @@ button {
   right: 0;
   top: 12px;
   height: 4px;
-  border-radius: 3px;
-  background: linear-gradient(
-    90deg,
-    var(--key-soft) 0%,
-    var(--key-soft) var(--z),
-    var(--ln) var(--z)
-  );
+  border-radius: 2px;
+  background: var(--hairline-soft);
 }
 .lad .mk {
   position: absolute;
@@ -1059,7 +1050,6 @@ button {
   background: var(--key);
   border: 3px solid var(--bg);
   margin: 0 auto;
-  box-shadow: 0 0 0 1px var(--ln);
 }
 .sgc {
   position: relative;
@@ -1080,7 +1070,7 @@ button {
   font-size: 12px;
   font-weight: 600;
   padding: 4px 8px;
-  border-radius: 8px;
+  border-radius: 4px;
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
@@ -1149,7 +1139,7 @@ button {
   font-size: 12px;
   font-weight: 700;
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--card);
   color: var(--tx2);
   white-space: nowrap;
@@ -1251,7 +1241,7 @@ button {
   display: none;
   margin: 0 20px 12px;
   background: #fff4e5;
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 12px 14px;
   gap: 10px;
   align-items: center;
@@ -1275,22 +1265,12 @@ button {
 .err button {
   border: 0;
   background: #fff;
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 7px 12px;
   font-size: 13px;
   font-weight: 700;
   color: #7a4b00;
   cursor: pointer;
-}
-@media (prefers-color-scheme: dark) {
-  .err {
-    background: #3a2a10;
-    color: #ffd08a;
-  }
-  .err button {
-    background: #4a3618;
-    color: #ffd08a;
-  }
 }
 .ld .hero .v,
 .ld .hero .k,
@@ -1301,15 +1281,9 @@ button {
 .ld .sgb,
 .ld .sgs {
   color: transparent !important;
-  background: linear-gradient(
-    90deg,
-    rgba(127, 127, 127, 0.18),
-    rgba(127, 127, 127, 0.32),
-    rgba(127, 127, 127, 0.18)
-  );
-  background-size: 200% 100%;
+  background: var(--canvas-soft);
   animation: sh 1s infinite;
-  border-radius: 8px;
+  border-radius: 4px;
 }
 .ld .hero .spk,
 .ld .mood {
@@ -1326,7 +1300,7 @@ button {
   border: 0;
   background: var(--key);
   color: var(--key-ink);
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 12px;
   font-size: 15px;
   font-weight: 700;
@@ -1338,7 +1312,7 @@ button {
   font-size: 12px;
   font-weight: 700;
   padding: 5px 10px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--card);
   color: var(--tx2);
   cursor: pointer;
@@ -1503,7 +1477,7 @@ button {
   font-size: 14px;
   font-weight: 600;
   padding: 12px 16px;
-  border-radius: 16px;
+  border-radius: 2px;
   opacity: 0;
   pointer-events: none;
   transition: all 0.25s;
@@ -1547,7 +1521,7 @@ button {
   color: var(--key-tx);
   background: var(--key-soft);
   padding: 2px 6px;
-  border-radius: 8px;
+  border-radius: 4px;
   margin-right: 6px;
 }
 .empty {
@@ -1585,7 +1559,7 @@ button {
   align-items: center;
   border: 0;
   background: var(--card);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 16px;
   font-size: 16px;
   font-weight: 600;
@@ -1760,7 +1734,7 @@ button {
   font-size: 12px;
   font-weight: 700;
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: rgba(0, 0, 0, 0.08);
   vertical-align: 1px;
 }
@@ -1782,7 +1756,7 @@ button {
   margin-top: 4px;
 }
 .ht {
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 10px 10px 8px;
   color: var(--tx);
   min-width: 0;
@@ -1811,7 +1785,7 @@ button {
 .seg {
   display: flex;
   background: var(--card);
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 4px;
   margin: 0 0 14px;
 }
@@ -1820,7 +1794,7 @@ button {
   border: 0;
   background: none;
   padding: 9px 0;
-  border-radius: 8px;
+  border-radius: 4px;
   font-size: 15px;
   font-weight: 700;
   color: var(--mu);
@@ -1830,13 +1804,12 @@ button {
 .seg button.on {
   background: var(--bg);
   color: var(--tx);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 .addw {
   width: 100%;
   border: 1.5px dashed var(--ln);
   background: none;
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 12px;
   font-size: 15px;
   font-weight: 700;
@@ -1921,7 +1894,7 @@ button {
   font-weight: 700;
   color: var(--key-tx);
   background: var(--key-soft);
-  border-radius: 8px;
+  border-radius: 4px;
   padding: 1px 5px;
   margin-left: 4px;
   vertical-align: 1px;
@@ -1942,7 +1915,7 @@ button {
   border: 0;
   background: rgba(0, 0, 0, 0.07);
   color: inherit;
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 5px 11px;
   font-size: 12px;
   font-weight: 700;
@@ -1978,7 +1951,7 @@ button {
 .acc .wbar {
   display: flex;
   height: 10px;
-  border-radius: 8px;
+  border-radius: 4px;
   overflow: hidden;
   gap: 2px;
   margin-bottom: 6px;
@@ -1994,7 +1967,7 @@ button {
 .ar > i {
   width: 10px;
   height: 10px;
-  border-radius: 3px;
+  border-radius: 2px;
   flex: 0 0 10px;
 }
 .an {
@@ -2026,7 +1999,7 @@ button {
 }
 .ad {
   background: var(--card);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 4px 12px 12px;
   margin: 6px 0 4px;
 }
@@ -2050,7 +2023,7 @@ button {
   margin-top: 10px;
   border: 0;
   background: var(--bg);
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 10px;
   font-weight: 700;
   font-size: 14px;
@@ -2077,7 +2050,7 @@ button {
   top: 10px;
   bottom: 10px;
   width: 80px;
-  border-radius: 16px;
+  border-radius: 2px;
   border: 0;
   background: #f04452;
   color: #fff;
@@ -2125,7 +2098,7 @@ button {
   margin: 4px 20px 8px;
   border: 0;
   background: var(--key-soft);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 14px 16px;
   text-align: left;
   cursor: pointer;
@@ -2165,7 +2138,7 @@ button {
 }
 .rs {
   background: var(--card);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 14px 16px;
   margin: 10px 0;
 }
@@ -2209,13 +2182,13 @@ button {
   flex: 1;
   height: 10px;
   background: var(--bg);
-  border-radius: 8px;
+  border-radius: 4px;
   overflow: hidden;
 }
 .rbt i {
   display: block;
   height: 100%;
-  border-radius: 8px;
+  border-radius: 4px;
   background: #c9ced6;
 }
 .rbt i.me.p {
@@ -2280,7 +2253,7 @@ button {
   margin-top: 12px;
   border: 0;
   background: var(--card);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 14px 16px;
   text-align: left;
   cursor: pointer;
@@ -2305,7 +2278,7 @@ button {
   display: flex;
   height: 10px;
   background: var(--bg);
-  border-radius: 8px;
+  border-radius: 4px;
   overflow: hidden;
   margin: 10px 0 8px;
 }
@@ -2315,7 +2288,7 @@ button {
   background: var(--key);
 }
 .ptb i.irp {
-  background: #12a04a;
+  background: var(--graphite);
 }
 .ptb em {
   position: absolute;
@@ -2397,7 +2370,7 @@ button {
 .gedit {
   border: 0;
   background: var(--card);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 6px 12px;
   font-size: 13px;
   font-weight: 700;
@@ -2430,7 +2403,7 @@ button {
   position: relative;
   height: 12px;
   background: var(--card);
-  border-radius: 8px;
+  border-radius: 4px;
   overflow: hidden;
   margin: 10px 0 6px;
 }
@@ -2438,7 +2411,7 @@ button {
   display: block;
   height: 100%;
   background: var(--key);
-  border-radius: 8px;
+  border-radius: 4px;
 }
 .gbar s {
   position: absolute;
@@ -2456,7 +2429,7 @@ button {
 }
 .gcalc {
   background: var(--card);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 12px 14px;
   margin-top: 10px;
 }
@@ -2489,7 +2462,7 @@ button {
 .grc button {
   border: 0;
   background: var(--bg);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 5px 10px;
   font-size: 12px;
   font-weight: 700;
@@ -2513,7 +2486,7 @@ button {
   width: 100%;
   border: 1.5px dashed var(--ln);
   background: none;
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 14px 16px;
   text-align: left;
   cursor: pointer;
@@ -2540,7 +2513,7 @@ button {
   font-size: 20px;
 }
 .bcard {
-  background: #fff6d6;
+  background: var(--canvas-soft);
 }
 .bgrid {
   display: grid;
@@ -2550,7 +2523,7 @@ button {
 }
 .bd {
   background: var(--card);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 14px;
   text-align: center;
   opacity: 0.75;
@@ -2584,12 +2557,11 @@ button {
   font-weight: 700;
 }
 .bd.nw {
-  box-shadow: 0 0 0 2px var(--key) inset;
 }
 .bp {
   height: 6px;
   background: var(--bg);
-  border-radius: 3px;
+  border-radius: 2px;
   overflow: hidden;
   margin: 6px 0;
 }
@@ -2615,7 +2587,7 @@ button {
   border: 0;
   background: var(--tx);
   color: var(--bg);
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 0 16px;
   font-size: 15px;
   font-weight: 700;
@@ -2638,7 +2610,7 @@ button {
 }
 .dxm div {
   background: var(--card);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 12px 14px;
 }
 .dxm small {
@@ -2667,7 +2639,7 @@ button {
   font-size: 12px;
   font-weight: 700;
   padding: 2px 7px;
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--card);
   color: var(--tx2);
   white-space: nowrap;
@@ -2683,7 +2655,7 @@ button {
   font-size: 13px;
   font-weight: 800;
   padding: 3px 6px;
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--card);
   color: var(--tx2);
 }
@@ -2715,7 +2687,7 @@ button {
 }
 .rsbar {
   height: 6px;
-  border-radius: 3px;
+  border-radius: 2px;
   background: var(--card);
   overflow: hidden;
   width: 64px;
@@ -2727,7 +2699,7 @@ button {
   display: block;
   height: 100%;
   background: var(--key);
-  border-radius: 3px;
+  border-radius: 2px;
 }
 .dxd .hh {
   display: flex;
@@ -2745,7 +2717,7 @@ button {
 }
 .cck {
   background: var(--card);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 4px 14px;
   margin: 12px 0;
 }
@@ -2780,7 +2752,7 @@ button {
 .yoy div {
   flex: 1;
   background: var(--card);
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 8px 4px;
   text-align: center;
 }
@@ -2801,7 +2773,7 @@ button {
   flex: 1;
   border: 1.5px solid var(--ln);
   background: none;
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 9px 0;
   font-size: 14px;
   font-weight: 700;
@@ -2819,7 +2791,7 @@ button {
   font-size: 12px;
   font-weight: 700;
   padding: 1px 6px;
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--key-soft);
   color: var(--key-tx);
   margin-right: 4px;
@@ -2832,7 +2804,7 @@ button {
   font-size: 11px;
   font-weight: 800;
   padding: 1px 6px;
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--card);
   color: var(--mu);
   margin-left: 6px;
@@ -2846,11 +2818,6 @@ button {
 .chgbd.rd {
   background: #eef3fb;
   color: var(--down);
-}
-@media (prefers-color-scheme: dark) {
-  .chgbd.rd {
-    background: #1a2740;
-  }
 }
 .dxst {
   margin: -4px 0 8px 54px;
@@ -2884,7 +2851,7 @@ button {
   color: var(--key-tx);
   text-decoration: none;
   background: var(--key-soft);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 5px 10px;
 }
 .dxft {
@@ -2928,7 +2895,7 @@ body {
 .hchips .today {
   margin: 0;
   background: #fff;
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 6px 11px;
   font-size: 13px;
   opacity: 1;
@@ -2944,9 +2911,14 @@ body {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
 }
+@media (max-width: 420px) {
+  .minis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .mini {
   padding: 10px 10px 9px;
-  border-radius: 16px;
+  border-radius: 2px;
 }
 .mini small {
   font-size: 12px;
@@ -3005,11 +2977,6 @@ body {
   outline: 2px solid var(--key-tx);
   outline-offset: 2px;
 }
-@media (prefers-color-scheme: dark) {
-  .hero {
-    background: #2fcf6a;
-  }
-}
 
 /* 시안 B · 라임이 */
 .buddy {
@@ -3029,7 +2996,7 @@ body {
   white-space: nowrap;
   background: var(--card);
   color: var(--tx);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 8px 12px;
   font-size: 13.5px;
   font-weight: 600;
@@ -3086,7 +3053,7 @@ body {
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: 12px;
+  border-radius: 4px;
   background: var(--bg);
   color: var(--key-tx);
   font-size: 0;
@@ -3126,7 +3093,7 @@ body {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-io: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  color-scheme: light dark;
+  color-scheme: light;
 }
 /* 탭 전환: 하루 수십 번 보는 움직임이라 짧고 조용하게 */
 .pg.on {
@@ -3387,7 +3354,7 @@ h4 {
 .ar:focus-visible {
   outline: 2px solid var(--key-tx);
   outline-offset: -2px;
-  border-radius: 12px;
+  border-radius: 4px;
 }
 
 /* 바텀시트: 열고 닫기 모두 움직이게 (닫힐 때가 더 빠름) */
@@ -3422,7 +3389,7 @@ h4 {
 .grab {
   width: 40px;
   height: 5px;
-  border-radius: 3px;
+  border-radius: 2px;
   margin: 0 auto 16px;
   cursor: grab;
   position: relative;
@@ -3460,7 +3427,7 @@ h4 {
   font-weight: 600;
   color: var(--tx2);
   background: var(--bg);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 5px 10px;
   white-space: nowrap;
 }
@@ -3486,14 +3453,7 @@ h4 {
   margin: 30px 6px 0;
 }
 .lad .ln {
-  background: linear-gradient(
-    90deg,
-    var(--ln) 0,
-    var(--ln) var(--z),
-    rgba(49, 130, 246, 0.28) var(--z),
-    rgba(49, 130, 246, 0.28) var(--pk),
-    var(--ln) var(--pk)
-  );
+  background: var(--hairline-soft);
 }
 .lad .mk small {
   display: block;
@@ -3525,7 +3485,6 @@ h4 {
   width: 12px;
   height: 12px;
   border-width: 2px;
-  box-shadow: 0 0 0 1px var(--key-tx);
 }
 .lad .mk i {
   width: 7px;
@@ -3584,12 +3543,6 @@ h4 {
   background: #fff4d6;
   color: #9a6b00;
 }
-@media (prefers-color-scheme: dark) {
-  .lt i.hs {
-    background: #3a2a10;
-    color: #ffd08a;
-  }
-}
 
 /* 연간 투자 수익 */
 .ygm {
@@ -3618,7 +3571,7 @@ h4 {
   display: block;
   width: 70%;
   max-width: 16px;
-  border-radius: 4px 4px 2px 2px;
+  border-radius: 2px 2px 2px 2px;
   background: var(--key-soft);
 }
 .ygm span i.neg {
@@ -3649,7 +3602,7 @@ h4 {
   width: 100%;
   border: 1.5px dashed var(--ln);
   background: none;
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 10px;
   font-size: 13px;
   font-weight: 700;
@@ -3676,7 +3629,7 @@ h4 {
 .bbar {
   display: flex;
   height: 14px;
-  border-radius: 8px;
+  border-radius: 4px;
   overflow: hidden;
   gap: 2px;
   margin: 12px 0 10px;
@@ -3718,14 +3671,8 @@ h4 {
 
 /* Taste 점검: 글자 대비(4.5:1 이상) · 터치 영역(44px 이상) */
 :root {
-  --mu: #66707c;
-  --key-tx: #0b8139;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --mu: #8b95a1;
-    --key-tx: #3be477;
-  }
+  --mu: #767676;
+  --key-tx: #1e2124;
 }
 .gedit,
 .chip,
@@ -3857,7 +3804,7 @@ h4 {
 .lvd {
   display: none;
   background: var(--card);
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 4px 12px;
   margin: 2px 0 6px;
 }
@@ -3915,7 +3862,7 @@ h4 {
   color: var(--key-tx);
   font-size: 12px;
   font-weight: 700;
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 6px 10px;
   font-family: inherit;
   cursor: pointer;
@@ -3933,11 +3880,6 @@ h4 {
 }
 
 /* 12월 다듬기 */
-@media (prefers-color-scheme: dark) {
-  .bcard {
-    background: #3a2e10;
-  }
-}
 .ii {
   vertical-align: -2px;
   margin-right: 6px;
@@ -4051,7 +3993,7 @@ h4 {
   font-weight: 700;
   color: var(--key-tx);
   background: var(--key-soft);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 3px 8px;
   margin-left: 4px;
 }
@@ -4061,7 +4003,7 @@ h4 {
   margin: 6px 0 0;
   padding: 10px 12px;
   background: var(--card);
-  border-radius: 12px;
+  border-radius: 4px;
 }
 .bcd b {
   color: var(--tx);
@@ -4079,7 +4021,7 @@ h4 {
   margin-top: 14px;
   padding: 12px 14px;
   background: var(--card);
-  border-radius: 12px;
+  border-radius: 4px;
   font-size: 13.5px;
   color: var(--tx2);
 }
@@ -4216,7 +4158,7 @@ h4 {
 .rkc {
   margin-top: 12px;
   padding: 14px 16px;
-  border-radius: 20px;
+  border-radius: 2px;
   background: var(--card);
 }
 .rkh {
@@ -4296,7 +4238,7 @@ h4 {
 }
 .svr .cu {
   border: 0;
-  border-radius: 12px;
+  border-radius: 4px;
   background: var(--card);
   font: inherit;
   font-weight: 700;
@@ -4311,7 +4253,7 @@ h4 {
 /* ===== Calendar week summary, consensus pills, Share-Safe Mode ===== */
 .csum {
   background: var(--card);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 14px 14px 12px;
   margin: 8px 0 10px;
 }
@@ -4333,7 +4275,7 @@ h4 {
 }
 .csumg div {
   background: var(--bg);
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 10px 10px 8px;
 }
 .csumg small {
@@ -4393,7 +4335,7 @@ h4 {
   color: var(--key-tx);
   text-decoration: none;
   background: var(--key-soft);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 4px 9px;
 }
 .cmac .in {
@@ -4410,7 +4352,7 @@ h4 {
   margin: 0 20px 10px;
   background: var(--key-soft);
   color: var(--key-tx);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 8px 8px 8px 14px;
   align-items: center;
   justify-content: space-between;
@@ -4422,7 +4364,7 @@ h4 {
   border: 0;
   background: var(--bg);
   color: var(--tx);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 6px 10px;
   font-size: 12px;
   font-weight: 800;
@@ -4469,13 +4411,660 @@ h4 {
 #ph.share .scroll {
   padding-bottom: calc(120px + env(safe-area-inset-bottom));
 }
+
+/* ===== Palantir light-mode system ===== */
+.brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.chev {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-top: 8px;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid var(--accent);
+  flex: 0 0 auto;
+}
+.idx {
+  margin-left: auto;
+  color: var(--silver);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+}
+.mk {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 8px;
+  vertical-align: 1px;
+}
+.sh h2:before,
+.grp:before,
+.calh h2:before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 8px;
+  vertical-align: 1px;
+}
+.grp:before {
+  display: none;
+}
+.grp {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.sh {
+  gap: 8px;
+}
+.sh h2,
+.top h1,
+.hero .v,
+.mini b,
+.acct b,
+.gtop b,
+.sgb,
+.ob h2,
+.sheet h3,
+.hcz b {
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.hero .v,
+.mini b,
+.rt b,
+.rt span,
+.kv b,
+.acct b,
+.av b,
+.gtop b,
+.mini em,
+.cap,
+.cdh span,
+.nl span,
+.ce div span {
+  font-variant-numeric: tabular-nums;
+}
+.phone {
+  background: var(--canvas);
+  border-left: 1px solid var(--hairline-soft);
+  border-right: 1px solid var(--hairline-soft);
+}
+.top {
+  background: var(--canvas);
+  border-bottom: 1px solid var(--hairline-soft);
+  padding-bottom: 12px;
+}
+.top h1 {
+  font-weight: 700;
+}
+.top small {
+  max-width: 220px;
+}
+.ic {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+}
+.hero {
+  background: var(--canvas);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+}
+.hero .l,
+.hero .k,
+.today,
+.cap {
+  color: var(--graphite);
+  opacity: 1;
+}
+.hero .v {
+  color: var(--ink);
+  font-weight: 700;
+}
+.hchips .pill,
+.hchips .today,
+.pill {
+  background: var(--canvas-soft);
+  color: var(--ink);
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+.pill.pu {
+  background: var(--canvas-soft);
+  color: #e0263a;
+}
+.pill.pd {
+  background: var(--canvas-soft);
+  color: #1b64da;
+}
+.today b.tu {
+  color: #c81e30;
+}
+.today b.td {
+  color: #0b4fc0;
+}
+.spm button {
+  background: var(--canvas-soft);
+  color: var(--ink);
+  border: 0;
+  border-radius: 4px;
+  min-height: 32px;
+  opacity: 1;
+}
+.spm button.on {
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+}
+.mini {
+  background: var(--canvas-soft);
+  border: 1px solid var(--hairline-soft);
+  border-radius: 2px;
+}
+.eye {
+  border-radius: 4px;
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--ink);
+}
+.sg,
+.rkc,
+.det,
+.hc,
+.rs,
+.gcalc,
+.ad,
+.csum,
+.dxm div,
+.ec,
+.tpw,
+.srow,
+.ptc,
+.rcard,
+.bd,
+.note,
+.bcd,
+.bpv,
+.lvd,
+.cck,
+.yoy div {
+  background: var(--canvas-soft);
+  border: 1px solid var(--hairline-soft);
+  border-radius: 2px;
+  box-shadow: none;
+}
+.sgb,
+.gtop em,
+.ptn,
+.glk,
+.lvt u,
+.sgd summary,
+.addw,
+.ygn,
+.dxlnk a,
+.cmac a,
+.cnext span,
+.cd.today .cdh span {
+  color: var(--ink);
+}
+.chip,
+.ck,
+.tk button,
+.tyc button,
+.grc button,
+.gedit,
+.pedit,
+.seg button {
+  border-radius: 4px;
+  min-height: 40px;
+}
+.chip,
+.ck {
+  background: var(--canvas-soft);
+  color: var(--ink);
+  border: 1px solid transparent;
+}
+.chip.on,
+.ck.on,
+.grc button.on,
+.tk button.on,
+.tyc button.on,
+.svr .cu.on {
+  background: var(--canvas);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+}
+.seg {
+  background: var(--canvas-soft);
+  border-radius: 4px;
+  padding: 4px;
+}
+.seg button.on {
+  background: var(--canvas);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  box-shadow: none;
+}
+.in,
+.dxs .in {
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  min-height: 48px;
+}
+.in:focus,
+.dxs .in:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 0;
+  border-color: var(--ink);
+}
+.cta,
+.fab,
+.sgx,
+.dxs button {
+  background: var(--ink);
+  color: var(--on-dark);
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  min-height: 48px;
+  box-shadow: none;
+}
+.cta.ghost,
+.cta.ghost2,
+.addw,
+.gnone,
+.ygn {
+  background: var(--canvas);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+}
+.cta.dgr {
+  background: var(--up);
+  color: #fff;
+  border-color: var(--up);
+}
+.fab {
+  padding: 12px 16px;
+}
+.tb {
+  background: var(--canvas);
+  border-top: 1px solid var(--hairline);
+}
+.tb button {
+  min-height: 44px;
+  color: var(--graphite);
+}
+.tb button.on {
+  color: var(--ink);
+}
+.tb button.on svg {
+  color: var(--ink);
+}
+.tb button.on:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  position: absolute;
+  top: 2px;
+}
+.tb button {
+  position: relative;
+}
+.tb .idx {
+  margin: 0;
+  font-size: 10px;
+  color: var(--silver);
+}
+.lg,
+.ce .cic,
+.ninfo img {
+  border-radius: 2px;
+}
+.lg {
+  background: var(--canvas-soft);
+  color: var(--ink);
+  border: 1px solid var(--hairline-soft);
+}
+.tag,
+.nl em,
+.ce b em,
+.wty,
+.bing,
+.hb,
+.rsn,
+.lt i,
+.chgbd {
+  background: var(--canvas);
+  color: var(--ink);
+  border: 1px solid var(--hairline-soft);
+  border-radius: 4px;
+}
+.hb.r,
+.cck .no,
+.rkr.warn b {
+  color: var(--up);
+}
+.hb.g,
+.cck .ok {
+  color: var(--ink);
+}
+.top small i.lv,
+.rkr i,
+.lad .mk.hit i,
+.dots i {
+  background: var(--accent);
+}
+.rkr.warn i {
+  background: var(--up);
+}
+.rkr.go i {
+  background: var(--down);
+}
+.rkr.mu i {
+  background: var(--silver);
+}
+.qt {
+  border-left: 1px solid var(--hairline);
+}
+.band {
+  height: 1px;
+  background: var(--hairline);
+  margin: 22px 0;
+}
+#accW,
+#savW,
+#budW,
+#insW {
+  border-top: 1px solid var(--hairline);
+}
+.sheet {
+  border-top: 1px solid var(--hairline);
+  border-radius: 2px 2px 0 0;
+}
+.grab {
+  background: var(--silver);
+}
+.ob,
+.spl {
+  background: var(--canvas);
+}
+.obkicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--graphite);
+  font-weight: 600;
+}
+.obkicker .chev {
+  margin-top: 0;
+}
+.ob h2 {
+  font-weight: 700;
+  color: var(--silver);
+  letter-spacing: -0.05em;
+}
+.ob .obc,
+.spl .obc {
+  height: 42%;
+  opacity: 0.92;
+}
+.pin i {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--canvas-soft);
+  border: 1px solid var(--hairline);
+}
+.pin i.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  transform: none;
+}
+.obx {
+  border-radius: 4px;
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+}
+.toast {
+  background: var(--ink);
+  color: var(--on-dark);
+  border-radius: 4px;
+}
+.err {
+  background: var(--canvas-soft);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+}
+.err button {
+  background: var(--canvas);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  min-height: 40px;
+}
+.sharebar {
+  background: var(--canvas-soft);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+}
+.sharebar button {
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  background: var(--canvas);
+  color: var(--ink);
+}
+#shareBtn.on {
+  background: var(--canvas);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.bcard {
+  background: var(--canvas-soft);
+}
+.bd.on {
+  background: var(--canvas);
+  border-color: var(--hairline);
+}
+.bd.nw {
+  outline: 1px solid var(--ink);
+}
+.ld .hero .v,
+.ld .hero .k,
+.ld .hero .pill,
+.ld .hero .today,
+.ld .mini b,
+.ld .mini em,
+.ld .sgb,
+.ld .sgs {
+  background: var(--canvas-soft);
+  color: transparent !important;
+}
+.ht {
+  border-radius: 2px;
+  border: 1px solid var(--hairline-soft);
+}
+.wbar,
+.bbar,
+.gbar,
+.ptb,
+.ab,
+.rsbar {
+  border-radius: 2px;
+}
+.gbar i,
+.ptb i,
+.rsbar i {
+  background: var(--ink);
+  border-radius: 2px;
+}
+.ptb i.irp {
+  background: var(--graphite);
+}
+.ygm span i,
+.ygm .cur span i {
+  background: var(--silver);
+  border-radius: 2px 2px 0 0;
+}
+.ygm .cur span i {
+  background: var(--ink);
+}
+.ygm .cur small {
+  color: var(--ink);
+}
+.lad .cur:after {
+  background: var(--ink);
+  border: 2px solid var(--canvas);
+  box-shadow: none;
+}
+.lad .cur span,
+.lad .mk.hit {
+  color: var(--ink);
+}
+.stp li.done .n {
+  background: var(--ink);
+  color: var(--on-dark);
+}
+.stp li.done em {
+  background: var(--canvas);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+}
+.bub {
+  border: 1px solid var(--hairline-soft);
+  border-radius: 2px;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.calh {
+  margin-top: 4px;
+}
+@media (min-width: 900px) {
+  .phone {
+    max-width: 1120px;
+    border-left: 1px solid var(--hairline);
+    border-right: 1px solid var(--hairline);
+  }
+  .scroll {
+    padding-left: 92px;
+    padding-bottom: 48px;
+  }
+  .top,
+  .pad,
+  .hero,
+  .minis,
+  .buddy,
+  .err,
+  .sharebar,
+  .qt,
+  .rcard,
+  .foot,
+  .sharefoot {
+    margin-left: 0;
+  }
+  .top {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+  .hero,
+  .minis,
+  .buddy {
+    margin-left: 28px;
+    margin-right: 28px;
+  }
+  .pad,
+  .err,
+  .sharebar,
+  .foot,
+  .sharefoot {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+  .qt,
+  .rcard {
+    width: calc(100% - 56px);
+    margin-left: 28px;
+    margin-right: 28px;
+  }
+  .tb {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: 92px;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 4px;
+    border-top: 0;
+    border-right: 1px solid var(--hairline);
+    padding: 24px 8px;
+  }
+  .tb button {
+    flex: 0 0 auto;
+    padding: 10px 4px;
+  }
+  .fab {
+    right: 28px;
+    bottom: 28px;
+  }
+  .minis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .heat {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .md {
+    align-items: center;
+    justify-content: center;
+    padding: 24px 24px 24px 116px;
+  }
+  .sheet {
+    width: min(560px, 100%);
+    max-height: 88%;
+    border: 1px solid var(--hairline);
+    border-radius: 2px;
+  }
+  .md.full .sheet {
+    width: min(720px, 100%);
+  }
+}
+@media (max-width: 420px) {
+  .tb .idx {
+    display: none;
+  }
+}
 </style>
 </head>
 <body>
 <div class="phone" id="ph">
   <div class="scroll" id="sc">
     <div class="top">
-      <div><h1 id="ttl">포트폴리오</h1><small id="stt"><i class="lv"></i>불러오는 중…</small></div>
+      <div class="brand"><i class="chev" aria-hidden="true"></i><div><h1 id="ttl">포트폴리오</h1><small id="stt"><i class="lv"></i>불러오는 중…</small></div></div>
       <div style="display:flex;gap:8px"><button class="ic" id="shareBtn" aria-label="공유 안심 모드" aria-pressed="false" onclick="togShare()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></button><button class="ic" aria-label="설정" onclick="openSet()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       <button class="ic" id="rf" aria-label="새로고침" onclick="quick()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button></div>
     </div>
@@ -4485,7 +5074,7 @@ h4 {
 
     <!-- HOME -->
     <section class="pg on" id="p_home">
-      <div class="buddy" aria-hidden="true"><div class="bub" id="bub"></div><svg class="bsvg" viewBox="0 0 100 84"><circle cx="50" cy="92" r="50" fill="#1E9E4C"/><circle cx="50" cy="92" r="45" fill="#3BE477"/><g id="bEye"></g></svg></div>
+      <div class="buddy" aria-hidden="true"><div class="bub" id="bub"></div><svg class="bsvg" viewBox="0 0 100 84"><circle cx="50" cy="92" r="50" fill="#1e2124"/><circle cx="50" cy="92" r="45" fill="#3d4146"/><g id="bEye"></g></svg></div>
       <div class="hero">
         <button class="eye" id="eye" onclick="togPriv(event)" aria-label="금액 가리기"></button>
         <div class="l" id="hL">총 평가금액</div>
@@ -4513,7 +5102,7 @@ h4 {
           <div class="lad" id="lad"></div>
           <details class="sgd"><summary>자세히 보기</summary>
             <div class="sgc"><svg id="sgc" viewBox="0 0 320 120" preserveAspectRatio="none"></svg><div class="tip2" id="tip2"></div></div>
-            <div class="sgl"><span><i style="background:var(--tx)"></i>나스닥</span><span><i style="background:var(--key)"></i>50주선</span><span><i style="background:#B8BEC7"></i>120주선</span><span class="mu2">최근 60주</span></div>
+            <div class="sgl"><span><i style="background:var(--tx)"></i>나스닥</span><span><i style="background:var(--ink)"></i>50주선</span><span><i style="background:#aaaaaa"></i>120주선</span><span class="mu2">최근 60주</span></div>
             <ul class="stp" id="stp"></ul>
             <p class="sgf">내가 정한 규칙 · 주봉 확정 종가 기준 · 매매 신호 아님<br>매수 구간에서 잔고 업데이트로 QLD를 사면 단계가 자동 체크돼요</p>
           </details>
@@ -4522,11 +5111,11 @@ h4 {
       </div>
       <button class="rcard bcard" id="bcard" style="display:none" onclick="openBadges()"><span><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><div><b id="bcT"></b><small>눌러서 내 뱃지 보기</small></div><em>›</em></button>
       <button class="rcard" id="rcard" style="display:none" onclick="openRpt(this.dataset.ym)"><span><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b id="rcT"></b><small>지난달 수익률과 QQQ 비교, 다음 달 일정</small></div><em>›</em></button>
-      <div class="pad hmap"><div class="sh"><h2>섹터 히트맵</h2><span class="mu2">오늘 미국 섹터 ETF</span></div><div class="heat" id="heat"></div></div>
+      <div class="pad hmap"><div class="sh"><h2>섹터 히트맵</h2><span class="idx">/0.1</span><span class="mu2">오늘 미국 섹터 ETF</span></div><div class="heat" id="heat"></div></div>
       <div class="band"></div>
-      <div class="pad"><p class="grp">내 자산 현황</p></div>
+      <div class="pad"><p class="grp"><i class="mk" aria-hidden="true"></i>내 자산 현황<span class="idx">/0.2</span></p></div>
       <div class="pad">
-        <div class="sh"><h2>비중</h2></div>
+        <div class="sh"><h2>비중</h2><span class="idx">/0.3</span></div>
         <div class="chips" id="wch"><button class="chip on" data-k="th">테마별</button><button class="chip" data-k="rl">역할별</button></div>
         <div class="wbar" id="wbar"></div>
         <ul class="leg" id="leg"></ul>
@@ -4572,7 +5161,7 @@ h4 {
       <div class="pad gtabw" id="gtabw" style="display:none"><div class="seg" id="gtab"><button data-v="g">목표 자산</button><button data-v="y" id="gtabY">연간 수익</button></div></div>
       <div class="pad goal" id="goalW"></div>
       <div class="pad goal" id="ygW" style="display:none"></div>
-      <div class="pad acc" id="accW" style="display:none"><div class="sh"><h2>투자 자산</h2><span class="mu2" id="accT"></span></div><div class="acct" id="accTot"></div><div class="wbar" id="accBar"></div><div id="accL"></div><button class="ptc" id="ptc" onclick="ptcOpen()"></button></div>
+      <div class="pad acc" id="accW" style="display:none"><div class="sh"><h2>투자 자산</h2><span class="idx">/0.1</span><span class="mu2" id="accT"></span></div><div class="acct" id="accTot"></div><div class="wbar" id="accBar"></div><div id="accL"></div><button class="ptc" id="ptc" onclick="ptcOpen()"></button></div>
       <div class="pad goal" id="savW"></div>
       <div class="pad goal" id="budW"></div>
       <div class="pad goal" id="insW"></div>
@@ -4582,6 +5171,7 @@ h4 {
     <!-- CALENDAR -->
     <section class="pg" id="p_cal">
       <div class="pad">
+        <div class="sh calh"><h2>일정</h2><span class="idx">/0.4</span></div>
         <div class="chips" id="cch"><button class="chip on" data-k="all">전체</button><button class="chip" data-k="earn">실적</button><button class="chip" data-k="macro">경제지표</button><button class="chip" data-k="etc">휴장·만기</button></div>
         <div id="cal"></div>
         <p class="foot" style="padding:14px 0 0">시간은 모두 한국 시간 · 실적 시간은 장 전 07:00·장 후 16:30(미국 동부) 기준 추정 · 경제지표는 연준·노동부·상무부 공식 일정</p>
@@ -4591,6 +5181,7 @@ h4 {
     <!-- NEWS -->
     <section class="pg" id="p_nws">
       <div class="pad">
+        <div class="sh"><h2>뉴스</h2><span class="idx">/0.5</span></div>
         <div class="chips" id="nch"></div>
         <ul class="nl" id="nws"></ul>
         <p class="foot" style="padding:14px 0 0">구글 뉴스 해외 기사 · 제목 자동 번역 · 약 30분마다 갱신</p>
@@ -4602,11 +5193,11 @@ h4 {
   <button class="fab" id="fab" onclick="op()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>잔고 업데이트</button>
 
   <nav class="tb" id="tb">
-    <button class="on" data-p="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</button>
-    <button data-p="stk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-7"/></svg>종목</button>
-    <button data-p="ast"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg>자산</button>
-    <button data-p="cal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>일정</button>
-    <button data-p="nws"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg>뉴스</button>
+    <button class="on" data-p="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈<span class="idx">/0.1</span></button>
+    <button data-p="stk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-7"/></svg>종목<span class="idx">/0.2</span></button>
+    <button data-p="ast"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></svg>자산<span class="idx">/0.3</span></button>
+    <button data-p="cal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>일정<span class="idx">/0.4</span></button>
+    <button data-p="nws"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg>뉴스<span class="idx">/0.5</span></button>
   </nav>
 
   <div class="md" id="md" onclick="if(event.target===this)cl()">
@@ -4779,6 +5370,7 @@ h4 {
 
   <div class="ob" id="ob">
     <button class="obx" id="obX" onclick="closeChg()" aria-label="닫기">✕</button>
+    <p class="obkicker"><i class="chev" aria-hidden="true"></i>LIMEPORT · BRIEFING</p>
     <h2>라임</h2>
     <p id="obP">급할 것 없어요, <b>긴 항해니까</b></p>
     <label class="pin" id="pin" for="obk"><i></i><i></i><i></i><i></i><i></i><i></i></label>
@@ -4786,19 +5378,19 @@ h4 {
     <div class="obmsg" id="obM"></div>
     <small id="obS">비밀번호 6자리</small>
     <svg class="obc" viewBox="112 50 210 250" preserveAspectRatio="xMidYMax meet">
-      <circle cx="250" cy="342" r="236" fill="#1E9E4C"/>
-      <circle cx="250" cy="342" r="218" fill="#3BE477"/>
-      <rect x="150" y="196" width="22" height="46" rx="11" fill="#0B1F12"/>
-      <rect x="226" y="176" width="22" height="46" rx="11" fill="#0B1F12"/>
+      <circle cx="250" cy="342" r="236" fill="#1e2124"/>
+      <circle cx="250" cy="342" r="218" fill="#3d4146"/>
+      <rect x="150" y="196" width="22" height="46" rx="2" fill="#ffffff"/>
+      <rect x="226" y="176" width="22" height="46" rx="2" fill="#ffffff"/>
     </svg>
   </div>
 
   <div class="spl" id="spl" onclick="hideSplash()">
     <div class="spq"><p id="splT"></p><small id="splA"></small></div>
     <svg class="obc" viewBox="112 50 210 250" preserveAspectRatio="xMidYMax meet">
-      <circle cx="250" cy="342" r="236" fill="#1E9E4C"/>
-      <circle cx="250" cy="342" r="218" fill="#3BE477"/>
-      <g id="splE"><rect x="150" y="196" width="22" height="46" rx="11" fill="#0B1F12"/><rect x="226" y="176" width="22" height="46" rx="11" fill="#0B1F12"/></g>
+      <circle cx="250" cy="342" r="236" fill="#1e2124"/>
+      <circle cx="250" cy="342" r="218" fill="#3d4146"/>
+      <g id="splE"><rect x="150" y="196" width="22" height="46" rx="2" fill="#ffffff"/><rect x="226" y="176" width="22" height="46" rx="2" fill="#ffffff"/></g>
     </svg>
   </div>
   <div class="md" id="mdq" onclick="if(event.target===this)this.classList.remove('on')">
@@ -4820,7 +5412,7 @@ var MODE = 'login',
   PIN1 = null,
   BUSY = false,
   liveTimer = null;
-var COLS = ['#0E8A3E', '#3BE477', '#A3EFBC', '#9AA1AB', '#C3C8CF', '#E2E5E9', '#EEF0F2'];
+var COLS = ['#1e2124', '#3d4146', '#767676', '#aaaaaa', '#c8c8c8', '#e5e5e5', '#f7f7f7'];
 var TT = { home: '포트폴리오', stk: '종목', ast: '자산', cal: '일정', nws: '뉴스' };
 function $(i) {
   return document.getElementById(i);
@@ -5592,8 +6184,8 @@ function accounts(m) {
   ptcRender();
   var us = m.tv * m.fx,
     usd = m.day * m.fx,
-    rows = [{ n: '미국주식', co: '미래에셋', v: us, ret: m.ret, dp: m.dayP / 100, col: '#3BE477' }],
-    cols = ['#191F28', '#8B95A1', '#B8BEC7'];
+    rows = [{ n: '미국주식', co: '미래에셋', v: us, ret: m.ret, dp: m.dayP / 100, col: '#1e2124' }],
+    cols = ['#3d4146', '#767676', '#aaaaaa'];
   P.forEach(function (a, i) {
     var k = penCalc(a);
     rows.push({ n: a.n, co: a.co, v: k.v, ret: k.ret, dp: k.dp, col: cols[i % 3], a: a, k: k });
@@ -5985,7 +6577,7 @@ function goal(m) {
   var need =
     left > 0 ? ((g.amt - cur * Math.pow(1 + i, left)) * i) / (Math.pow(1 + i, left) - 1) : null;
   var h =
-    '<div class="sh"><h2>목표 자산</h2><button class="gedit" onclick="goalOpen()">수정</button></div>' +
+    '<div class="sh"><h2>목표 자산</h2><span class="idx">/0.2</span><button class="gedit" onclick="goalOpen()">수정</button></div>' +
     '<div class="gtop"><b>' +
     won(cur) +
     '</b><span>/ ' +
@@ -6289,7 +6881,7 @@ function sparkCmp() {
     Y(0).toFixed(1) +
     '" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/><path d="' +
     pth(bn) +
-    '" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="' +
+    '" fill="none" stroke="#aaaaaa" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="' +
     pth(me) +
     '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><line id="xh" y1="0" y2="' +
     H +
@@ -6670,9 +7262,9 @@ function plan() {
   svg.innerHTML =
     '<path d="' +
     pth(3) +
-    '" fill="none" stroke="#B8BEC7" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="' +
+    '" fill="none" stroke="#aaaaaa" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="' +
     pth(2) +
-    '" fill="none" stroke="var(--key)" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="' +
+    '" fill="none" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="' +
     pth(1) +
     '" fill="none" stroke="var(--tx)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><line id="xh2" y1="0" y2="' +
     Hh +
@@ -7077,7 +7669,7 @@ function mini(h) {
     W +
     '" cy="' +
     Y(v[v.length - 1]).toFixed(1) +
-    '" r="3.5" fill="var(--key)"/></svg>';
+    '" r="3.5" fill="var(--ink)"/></svg>';
   return (
     '<div class="mcw"><div class="mch"><span>최근 3개월</span><span class="mcl"><i style="background:rgba(59,228,119,.5)"></i>지지 <i style="background:rgba(240,68,82,.35)"></i>저항' +
     (avgIn ? ' <i class="ds"></i>평단' : '') +
@@ -7195,7 +7787,7 @@ function hCard(h, x, dd, sub) {
       tt +
       '명</span><span class="ab"><span style="flex:' +
       (r.b || 0.01) +
-      ';background:var(--key)"></span><span style="flex:' +
+      ';background:var(--ink)"></span><span style="flex:' +
       (r.h || 0.01) +
       ';background:#C3C8CF"></span><span style="flex:' +
       (r.s || 0.01) +
@@ -8039,7 +8631,7 @@ function calWeekCard(all) {
   var dd = next ? ymdDiff(next.d, today) : null,
     dlab = dd == null ? '' : dd === 0 ? '오늘' : dd === 1 ? '내일' : 'D-' + dd;
   return (
-    '<div class="csum"><div class="sh"><h2>이번 주 핵심 일정 요약</h2><span class="mu2">앞으로 7일 · 한국 시간</span></div>' +
+    '<div class="csum"><div class="sh"><h2>이번 주 핵심 일정 요약</h2><span class="idx">/0.1</span><span class="mu2">앞으로 7일 · 한국 시간</span></div>' +
     '<div class="csumg"><div><small>경제지표</small><b>' +
     macro +
     '</b></div><div><small>휴장·만기</small><b>' +
@@ -8333,7 +8925,7 @@ function wDet(w, i) {
       W +
       '" cy="' +
       ((1 - (v[v.length - 1] - lo) / (hi - lo)) * H).toFixed(1) +
-      '" r="3.5" fill="var(--key)"/></svg></div>';
+      '" r="3.5" fill="var(--ink)"/></svg></div>';
   } else b += '<p class="mcn">차트는 추가 후 몇 분 뒤에 나와요</p>';
   if (w.lo && w.hi && w.p) {
     var pos = Math.max(0, Math.min(1, (w.p - w.lo) / (w.hi - w.lo))) * 100;
@@ -8940,7 +9532,7 @@ function face() {
   var dp = m ? m.dayP : 0,
     v = m && m.idx && m.idx.vix && m.idx.vix.p,
     k = 'n',
-    I = '#0B1F12';
+    I = '#ffffff';
   if (dp >= 2) k = 'h';
   else if (dp <= -2) k = 'w';
   else if (v && v >= 30) k = 's';
@@ -9263,7 +9855,7 @@ function renderDX() {
   var nlb = d.br && d.br.length > 1 ? d.br[d.br.length - 2].nl : null,
     dl = nlb != null ? d.nl - nlb : null;
   h +=
-    '<div class="dxsec"><div class="sh"><h2>시장 체력</h2><span class="mu2">' +
+    '<div class="dxsec"><div class="sh"><h2>시장 체력</h2><span class="idx">/0.1</span><span class="mu2">' +
     esc(d.at) +
     ' 기준</span></div><div class="dxm"><div><small>주도주 수</small><b>' +
     d.nl +
@@ -9285,7 +9877,7 @@ function renderDX() {
         : [];
     saveDiscSnap(d.five);
     h +=
-      '<div class="dxsec"><div class="sh"><h2>이번 주 발굴 5선</h2><span class="mu2">렌즈 점수순 · 같은 업종 최대 2개</span></div>' +
+      '<div class="dxsec"><div class="sh"><h2>이번 주 발굴 5선</h2><span class="idx">/0.2</span><span class="mu2">렌즈 점수순 · 같은 업종 최대 2개</span></div>' +
       d.five
         .map(function (t, i) {
           return (
@@ -9305,7 +9897,7 @@ function renderDX() {
   }
   if (d.inds.length)
     h +=
-      '<div class="dxsec"><div class="sh"><h2>주도 업종</h2><span class="mu2">업종 주도력 중앙값</span></div>' +
+      '<div class="dxsec"><div class="sh"><h2>주도 업종</h2><span class="idx">/0.3</span><span class="mu2">업종 주도력 중앙값</span></div>' +
       d.inds
         .map(function (x, i) {
           return (
@@ -9343,7 +9935,7 @@ function renderDX() {
       });
   if (my.length)
     h +=
-      '<div class="dxsec"><div class="sh"><h2>내 종목 주도력</h2><span class="mu2">높을수록 시장보다 강함</span></div>' +
+      '<div class="dxsec"><div class="sh"><h2>내 종목 주도력</h2><span class="idx">/0.4</span><span class="mu2">높을수록 시장보다 강함</span></div>' +
       my
         .map(function (t) {
           var o = d.I[t];
@@ -9382,7 +9974,7 @@ function renderDX() {
   if (ks.indexOf(DXL) < 0) DXL = 'lead';
   var lst = DXL === 'nw' ? d.nw : DXL === 'out' ? d.out : d.lens[DXL] || [];
   h +=
-    '<div class="dxsec"><div class="sh"><h2>렌즈로 찾기</h2></div><div class="chips wrap" id="dxC">' +
+    '<div class="dxsec"><div class="sh"><h2>렌즈로 찾기</h2><span class="idx">/0.5</span></div><div class="chips wrap" id="dxC">' +
     ks
       .map(function (k) {
         return (
@@ -9583,7 +10175,7 @@ function dxDet() {
       tt +
       '명</span><span class="ab"><span style="flex:' +
       (r.b || 0.01) +
-      ';background:var(--key)"></span><span style="flex:' +
+      ';background:var(--ink)"></span><span style="flex:' +
       (r.h || 0.01) +
       ';background:#C3C8CF"></span><span style="flex:' +
       (r.s || 0.01) +
@@ -9650,7 +10242,7 @@ function dxAdd() {
 /* ===== Home buddy speech bubble (wraps renderHome) ===== */
 /* 시안 B · 라임이 표정과 한마디 */
 (function () {
-  var I = '#0B1F12';
+  var I = '#ffffff';
   var EY = {
     n:
       '<rect x="33" y="50" width="8" height="17" rx="4" fill="' +
@@ -9856,7 +10448,7 @@ function ygCard() {
     h =
       '<div class="sh"><h2>' +
       y +
-      ' 투자 수익</h2><button class="gedit" onclick="ygOpen()">' +
+      ' 투자 수익</h2><span class="idx">/0.3</span><button class="gedit" onclick="ygOpen()">' +
       (a ? '수정' : '목표 정하기') +
       '</button></div>';
   h +=
@@ -9998,8 +10590,8 @@ function ygGo() {
 /* 월 돈 흐름 */
 var BK = [
   ['live', '생활비', 'var(--mu)'],
-  ['save', '적금', '#8B6FE8'],
-  ['inv', '투자', 'var(--key)'],
+  ['save', '적금', '#767676'],
+  ['inv', '투자', 'var(--ink)'],
   ['emg', '비상금', 'var(--s4)']
 ];
 var LVOP = false,
@@ -10040,7 +10632,7 @@ function budCard() {
       mo +
       '월 월급 돈 흐름' +
       (ym === cur ? ' <span class="bing">진행 중</span>' : '') +
-      '</h2><button class="gedit" onclick="budOpen()">' +
+      '</h2><span class="idx">/0.5</span><button class="gedit" onclick="budOpen()">' +
       (r && !old ? '수정' : '기록') +
       '</button></div><p class="bsp">' +
       ymSpan(ym) +
@@ -10548,7 +11140,7 @@ function insCard() {
     if (d != null && d >= 0 && (!nx || d < nx[1])) nx = [x, d];
   });
   var h =
-    '<div class="sh"><h2>내 보험</h2><button class="gedit" onclick="insOpen()">수정</button></div>';
+    '<div class="sh"><h2>내 보험</h2><span class="idx">/0.6</span><button class="gedit" onclick="insOpen()">수정</button></div>';
   if (!L.length) {
     w.innerHTML =
       h +
@@ -10697,7 +11289,7 @@ function savCard() {
   var w = $('savW'),
     S = D && D.sav,
     h =
-      '<div class="sh"><h2>적금·예금</h2><button class="gedit" onclick="savOpen()">' +
+      '<div class="sh"><h2>적금·예금</h2><span class="idx">/0.4</span><button class="gedit" onclick="savOpen()">' +
       (S && S.list.length ? '수정' : '추가') +
       '</button></div>';
   if (!S || !S.list.length) {

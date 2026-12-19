@@ -1,7 +1,7 @@
 <div class="phone" id="ph">
   <div class="scroll" id="sc">
     <div class="top">
-      <div><h1 id="ttl">포트폴리오</h1><small id="stt"><i class="lv"></i>불러오는 중…</small></div>
+      <div class="brand"><i class="chev" aria-hidden="true"></i><div><h1 id="ttl">포트폴리오</h1><small id="stt"><i class="lv"></i>불러오는 중…</small></div></div>
       <div style="display:flex;gap:8px"><button class="ic" id="shareBtn" aria-label="공유 안심 모드" aria-pressed="false" onclick="togShare()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></button><button class="ic" aria-label="설정" onclick="openSet()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       <button class="ic" id="rf" aria-label="새로고침" onclick="quick()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button></div>
     </div>
@@ -11,7 +11,7 @@
 
     <!-- HOME -->
     <section class="pg on" id="p_home">
-      <div class="buddy" aria-hidden="true"><div class="bub" id="bub"></div><svg class="bsvg" viewBox="0 0 100 84"><circle cx="50" cy="92" r="50" fill="#1E9E4C"/><circle cx="50" cy="92" r="45" fill="#3BE477"/><g id="bEye"></g></svg></div>
+      <div class="buddy" aria-hidden="true"><div class="bub" id="bub"></div><svg class="bsvg" viewBox="0 0 100 84"><circle cx="50" cy="92" r="50" fill="#1e2124"/><circle cx="50" cy="92" r="45" fill="#3d4146"/><g id="bEye"></g></svg></div>
       <div class="hero">
         <button class="eye" id="eye" onclick="togPriv(event)" aria-label="금액 가리기"></button>
         <div class="l" id="hL">총 평가금액</div>
@@ -39,7 +39,7 @@
           <div class="lad" id="lad"></div>
           <details class="sgd"><summary>자세히 보기</summary>
             <div class="sgc"><svg id="sgc" viewBox="0 0 320 120" preserveAspectRatio="none"></svg><div class="tip2" id="tip2"></div></div>
-            <div class="sgl"><span><i style="background:var(--tx)"></i>나스닥</span><span><i style="background:var(--key)"></i>50주선</span><span><i style="background:#B8BEC7"></i>120주선</span><span class="mu2">최근 60주</span></div>
+            <div class="sgl"><span><i style="background:var(--tx)"></i>나스닥</span><span><i style="background:var(--ink)"></i>50주선</span><span><i style="background:#aaaaaa"></i>120주선</span><span class="mu2">최근 60주</span></div>
             <ul class="stp" id="stp"></ul>
             <p class="sgf">내가 정한 규칙 · 주봉 확정 종가 기준 · 매매 신호 아님<br>매수 구간에서 잔고 업데이트로 QLD를 사면 단계가 자동 체크돼요</p>
           </details>
@@ -48,11 +48,11 @@
       </div>
       <button class="rcard bcard" id="bcard" style="display:none" onclick="openBadges()"><span><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><div><b id="bcT"></b><small>눌러서 내 뱃지 보기</small></div><em>›</em></button>
       <button class="rcard" id="rcard" style="display:none" onclick="openRpt(this.dataset.ym)"><span><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b id="rcT"></b><small>지난달 수익률과 QQQ 비교, 다음 달 일정</small></div><em>›</em></button>
-      <div class="pad hmap"><div class="sh"><h2>섹터 히트맵</h2><span class="mu2">오늘 미국 섹터 ETF</span></div><div class="heat" id="heat"></div></div>
+      <div class="pad hmap"><div class="sh"><h2>섹터 히트맵</h2><span class="idx">/0.1</span><span class="mu2">오늘 미국 섹터 ETF</span></div><div class="heat" id="heat"></div></div>
       <div class="band"></div>
-      <div class="pad"><p class="grp">내 자산 현황</p></div>
+      <div class="pad"><p class="grp"><i class="mk" aria-hidden="true"></i>내 자산 현황<span class="idx">/0.2</span></p></div>
       <div class="pad">
-        <div class="sh"><h2>비중</h2></div>
+        <div class="sh"><h2>비중</h2><span class="idx">/0.3</span></div>
         <div class="chips" id="wch"><button class="chip on" data-k="th">테마별</button><button class="chip" data-k="rl">역할별</button></div>
         <div class="wbar" id="wbar"></div>
         <ul class="leg" id="leg"></ul>
@@ -98,7 +98,7 @@
       <div class="pad gtabw" id="gtabw" style="display:none"><div class="seg" id="gtab"><button data-v="g">목표 자산</button><button data-v="y" id="gtabY">연간 수익</button></div></div>
       <div class="pad goal" id="goalW"></div>
       <div class="pad goal" id="ygW" style="display:none"></div>
-      <div class="pad acc" id="accW" style="display:none"><div class="sh"><h2>투자 자산</h2><span class="mu2" id="accT"></span></div><div class="acct" id="accTot"></div><div class="wbar" id="accBar"></div><div id="accL"></div><button class="ptc" id="ptc" onclick="ptcOpen()"></button></div>
+      <div class="pad acc" id="accW" style="display:none"><div class="sh"><h2>투자 자산</h2><span class="idx">/0.1</span><span class="mu2" id="accT"></span></div><div class="acct" id="accTot"></div><div class="wbar" id="accBar"></div><div id="accL"></div><button class="ptc" id="ptc" onclick="ptcOpen()"></button></div>
       <div class="pad goal" id="savW"></div>
       <div class="pad goal" id="budW"></div>
       <div class="pad goal" id="insW"></div>
@@ -108,6 +108,7 @@
     <!-- CALENDAR -->
     <section class="pg" id="p_cal">
       <div class="pad">
+        <div class="sh calh"><h2>일정</h2><span class="idx">/0.4</span></div>
         <div class="chips" id="cch"><button class="chip on" data-k="all">전체</button><button class="chip" data-k="earn">실적</button><button class="chip" data-k="macro">경제지표</button><button class="chip" data-k="etc">휴장·만기</button></div>
         <div id="cal"></div>
         <p class="foot" style="padding:14px 0 0">시간은 모두 한국 시간 · 실적 시간은 장 전 07:00·장 후 16:30(미국 동부) 기준 추정 · 경제지표는 연준·노동부·상무부 공식 일정</p>
@@ -117,6 +118,7 @@
     <!-- NEWS -->
     <section class="pg" id="p_nws">
       <div class="pad">
+        <div class="sh"><h2>뉴스</h2><span class="idx">/0.5</span></div>
         <div class="chips" id="nch"></div>
         <ul class="nl" id="nws"></ul>
         <p class="foot" style="padding:14px 0 0">구글 뉴스 해외 기사 · 제목 자동 번역 · 약 30분마다 갱신</p>
@@ -128,11 +130,11 @@
   <button class="fab" id="fab" onclick="op()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>잔고 업데이트</button>
 
   <nav class="tb" id="tb">
-    <button class="on" data-p="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</button>
-    <button data-p="stk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-7"/></svg>종목</button>
-    <button data-p="ast"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg>자산</button>
-    <button data-p="cal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>일정</button>
-    <button data-p="nws"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg>뉴스</button>
+    <button class="on" data-p="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈<span class="idx">/0.1</span></button>
+    <button data-p="stk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-7"/></svg>종목<span class="idx">/0.2</span></button>
+    <button data-p="ast"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></svg>자산<span class="idx">/0.3</span></button>
+    <button data-p="cal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>일정<span class="idx">/0.4</span></button>
+    <button data-p="nws"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg>뉴스<span class="idx">/0.5</span></button>
   </nav>
 
   <div class="md" id="md" onclick="if(event.target===this)cl()">
@@ -305,6 +307,7 @@
 
   <div class="ob" id="ob">
     <button class="obx" id="obX" onclick="closeChg()" aria-label="닫기">✕</button>
+    <p class="obkicker"><i class="chev" aria-hidden="true"></i>LIMEPORT · BRIEFING</p>
     <h2>라임</h2>
     <p id="obP">급할 것 없어요, <b>긴 항해니까</b></p>
     <label class="pin" id="pin" for="obk"><i></i><i></i><i></i><i></i><i></i><i></i></label>
@@ -312,19 +315,19 @@
     <div class="obmsg" id="obM"></div>
     <small id="obS">비밀번호 6자리</small>
     <svg class="obc" viewBox="112 50 210 250" preserveAspectRatio="xMidYMax meet">
-      <circle cx="250" cy="342" r="236" fill="#1E9E4C"/>
-      <circle cx="250" cy="342" r="218" fill="#3BE477"/>
-      <rect x="150" y="196" width="22" height="46" rx="11" fill="#0B1F12"/>
-      <rect x="226" y="176" width="22" height="46" rx="11" fill="#0B1F12"/>
+      <circle cx="250" cy="342" r="236" fill="#1e2124"/>
+      <circle cx="250" cy="342" r="218" fill="#3d4146"/>
+      <rect x="150" y="196" width="22" height="46" rx="2" fill="#ffffff"/>
+      <rect x="226" y="176" width="22" height="46" rx="2" fill="#ffffff"/>
     </svg>
   </div>
 
   <div class="spl" id="spl" onclick="hideSplash()">
     <div class="spq"><p id="splT"></p><small id="splA"></small></div>
     <svg class="obc" viewBox="112 50 210 250" preserveAspectRatio="xMidYMax meet">
-      <circle cx="250" cy="342" r="236" fill="#1E9E4C"/>
-      <circle cx="250" cy="342" r="218" fill="#3BE477"/>
-      <g id="splE"><rect x="150" y="196" width="22" height="46" rx="11" fill="#0B1F12"/><rect x="226" y="176" width="22" height="46" rx="11" fill="#0B1F12"/></g>
+      <circle cx="250" cy="342" r="236" fill="#1e2124"/>
+      <circle cx="250" cy="342" r="218" fill="#3d4146"/>
+      <g id="splE"><rect x="150" y="196" width="22" height="46" rx="2" fill="#ffffff"/><rect x="226" y="176" width="22" height="46" rx="2" fill="#ffffff"/></g>
     </svg>
   </div>
   <div class="md" id="mdq" onclick="if(event.target===this)this.classList.remove('on')">

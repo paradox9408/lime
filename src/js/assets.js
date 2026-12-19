@@ -19,7 +19,7 @@ function ygCard() {
     h =
       '<div class="sh"><h2>' +
       y +
-      ' 투자 수익</h2><button class="gedit" onclick="ygOpen()">' +
+      ' 투자 수익</h2><span class="idx">/0.3</span><button class="gedit" onclick="ygOpen()">' +
       (a ? '수정' : '목표 정하기') +
       '</button></div>';
   h +=
@@ -161,8 +161,8 @@ function ygGo() {
 /* 월 돈 흐름 */
 var BK = [
   ['live', '생활비', 'var(--mu)'],
-  ['save', '적금', '#8B6FE8'],
-  ['inv', '투자', 'var(--key)'],
+  ['save', '적금', '#767676'],
+  ['inv', '투자', 'var(--ink)'],
   ['emg', '비상금', 'var(--s4)']
 ];
 var LVOP = false,
@@ -203,7 +203,7 @@ function budCard() {
       mo +
       '월 월급 돈 흐름' +
       (ym === cur ? ' <span class="bing">진행 중</span>' : '') +
-      '</h2><button class="gedit" onclick="budOpen()">' +
+      '</h2><span class="idx">/0.5</span><button class="gedit" onclick="budOpen()">' +
       (r && !old ? '수정' : '기록') +
       '</button></div><p class="bsp">' +
       ymSpan(ym) +
@@ -711,7 +711,7 @@ function insCard() {
     if (d != null && d >= 0 && (!nx || d < nx[1])) nx = [x, d];
   });
   var h =
-    '<div class="sh"><h2>내 보험</h2><button class="gedit" onclick="insOpen()">수정</button></div>';
+    '<div class="sh"><h2>내 보험</h2><span class="idx">/0.6</span><button class="gedit" onclick="insOpen()">수정</button></div>';
   if (!L.length) {
     w.innerHTML =
       h +
@@ -860,7 +860,7 @@ function savCard() {
   var w = $('savW'),
     S = D && D.sav,
     h =
-      '<div class="sh"><h2>적금·예금</h2><button class="gedit" onclick="savOpen()">' +
+      '<div class="sh"><h2>적금·예금</h2><span class="idx">/0.4</span><button class="gedit" onclick="savOpen()">' +
       (S && S.list.length ? '수정' : '추가') +
       '</button></div>';
   if (!S || !S.list.length) {

@@ -33,8 +33,8 @@ function accounts(m) {
   ptcRender();
   var us = m.tv * m.fx,
     usd = m.day * m.fx,
-    rows = [{ n: '미국주식', co: '미래에셋', v: us, ret: m.ret, dp: m.dayP / 100, col: '#3BE477' }],
-    cols = ['#191F28', '#8B95A1', '#B8BEC7'];
+    rows = [{ n: '미국주식', co: '미래에셋', v: us, ret: m.ret, dp: m.dayP / 100, col: '#1e2124' }],
+    cols = ['#3d4146', '#767676', '#aaaaaa'];
   P.forEach(function (a, i) {
     var k = penCalc(a);
     rows.push({ n: a.n, co: a.co, v: k.v, ret: k.ret, dp: k.dp, col: cols[i % 3], a: a, k: k });
